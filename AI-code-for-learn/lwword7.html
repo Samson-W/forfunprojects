@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>单词魔法屋 - 二年级趣味记单词</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(180deg, #fffbeb 0%, #fef3c7 45%, #fde68a 100%);
+      --card: #ffffff;
+      --primary: #7c3aed;
+      --primary-gradient: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      --primary-light: #f3e8ff;
+      --coral: #ff6b6b;
+      --coral-light: #fff0f0;
+      --mint: #10b981;
+      --mint-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+      --mint-light: #ecfdf5;
+      --sunny: #f59e0b;
+      --sunny-light: #fef3c7;
+      --sky: #0ea5e9;
+      --sky-light: #e0f2fe;
+      --text: #33272a;
+      --muted: #786c70;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, select {
+      user-select: text;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text);
+      height: 100dvh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 520px;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 8px 10px env(safe-area-inset-bottom, 8px);
+      gap: 7px;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 8px 12px;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-size: 17px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .btn-sm {
+      border: none;
+      border-radius: 10px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: transform 0.12s;
+    }
+
+    .btn-sm:active {
+      transform: scale(0.95);
+    }
+
+    .btn-add {
+      background: var(--primary-gradient);
+      color: #fff;
+    }
+
+    .btn-mistake {
+      background: var(--coral-light);
+      color: #e11d48;
+      border: 1px solid #fda4af;
+    }
+
+    .btn-backup {
+      background: var(--sunny-light);
+      color: #b45309;
+      border: 1px solid #fcd34d;
+    }
+
+    .unit-bar {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .unit-select {
+      flex: 1;
+      height: 34px;
+      border-radius: 10px;
+      border: 1.5px solid #fde68a;
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      background: #fffbeb;
+      min-width: 0;
+    }
+
+    .unit-select.mistake-mode {
+      border-color: #fda4af;
+      background: #fff1f2;
+      color: #be123c;
+    }
+
+    .toggle-btn {
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 10px;
+      border: 1.5px solid #e5e7eb;
+      background: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .toggle-btn.active {
+      border-color: #fda4af;
+      background: var(--coral-light);
+      color: #e11d48;
+    }
+
+    .toggle-btn.sfx-active {
+      border-color: #7dd3fc;
+      background: var(--sky-light);
+      color: #0369a1;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 2px solid #fde68a;
+      padding: 5px;
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 5px 2px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .mode-btn .icon {
+      font-size: 16px;
+    }
+
+    .mode-btn.active {
+      background: var(--primary-gradient);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(124, 58, 237, 0.25);
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 4px;
+      font-size: 12px;
+      color: #92400e;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1.5px solid #fcd34d;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b 0%, #10b981 100%);
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.25s ease;
+    }
+
+    .stage-card {
+      flex: 1;
+      background: var(--card);
+      border: 2.5px solid #fde68a;
+      border-radius: 22px;
+      padding: 36px 14px 12px;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+      position: relative;
+      min-height: 0;
+    }
+
+    .stage-card.mistake-card {
+      border-color: #fda4af;
+    }
+
+    .mode-badge {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .status-badges {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .mistake-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 99px;
+      background: var(--coral-light);
+      color: #e11d48;
+      border: 1px solid #fecdd3;
+    }
+
+    .star-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--sunny-light);
+      color: #d97706;
+    }
+
+    .unit-origin-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #9ca3af;
+    }
+
+    .card-center-body {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .word-display {
+      font-size: 46px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 4px 0;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    .vowel {
+      color: #ff4757;
+      text-decoration: underline;
+      text-decoration-color: #ff6b81;
+      text-decoration-thickness: 3.5px;
+      text-underline-offset: 6px;
+    }
+
+    .meaning-display {
+      font-size: 20px;
+      font-weight: 800;
+      color: #4b5563;
+      margin: 2px 0;
+    }
+
+    .meaning-missing {
+      color: #b45309;
+      font-size: 13px;
+      background: var(--sunny-light);
+      border: 1px dashed #f59e0b;
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .audio-controls {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    .speak-btn {
+      border: none;
+      border-radius: 12px;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--sky-light);
+      color: #0369a1;
+      box-shadow: 0 2px 0 #bae6fd;
+    }
+
+    .speak-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .speak-btn.slow {
+      background: var(--sunny-light);
+      color: #b45309;
+      box-shadow: 0 2px 0 #fde68a;
+    }
+
+    .dictation-box {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .spell-slot {
+      width: 100%;
+      height: 50px;
+      border: 2.5px solid #c4b5fd;
+      border-radius: 14px;
+      background: #faf5ff;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 12px;
+      color: var(--primary);
+    }
+
+    .spell-slot.correct {
+      border-color: var(--mint);
+      background: var(--mint-light);
+      color: #047857;
+    }
+
+    .spell-slot.wrong {
+      border-color: var(--coral);
+      background: var(--coral-light);
+      color: #be123c;
+    }
+
+    .feedback-msg {
+      font-size: 13px;
+      font-weight: 800;
+      min-height: 18px;
+      line-height: 1.3;
+    }
+
+    .nav-bar {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1.45fr 1fr;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .nav-btn {
+      height: 44px;
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      background: #fffbeb;
+      color: var(--text);
+      box-shadow: 0 3px 0 #fcd34d;
+    }
+
+    .nav-btn.primary {
+      border: none;
+      background: var(--mint-gradient);
+      color: #fff;
+      font-size: 15px;
+      box-shadow: 0 3px 0 #047857;
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px);
+      box-shadow: none;
+    }
+
+    .virtual-kb {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid #fde68a;
+      border-radius: 16px;
+      padding: 7px 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .kb-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+    }
+
+    .kb-key {
+      flex: 1;
+      height: 48px;
+      border: 1.5px solid #e9d5ff;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 20px;
+      font-weight: 800;
+      color: #4c1d95;
+      box-shadow: 0 2px 0 #ddd6fe;
+      cursor: pointer;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .kb-key:active {
+      background: var(--primary);
+      color: #fff;
+      transform: translateY(1px);
+    }
+
+    .kb-key.wide {
+      flex: 1.45;
+      font-size: 14px;
+      background: var(--sunny-light);
+      border-color: #fcd34d;
+      color: #92400e;
+      box-shadow: 0 2px 0 #fcd34d;
+    }
+
+    .modal-mask {
+      position: fixed;
+      inset: 0;
+      background: rgba(51, 39, 42, 0.45);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .modal-mask.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 90dvh;
+      background: #fffdf7;
+      border-top: 3px solid #fde68a;
+      border-radius: 26px 26px 0 0;
+      padding: 18px 16px env(safe-area-inset-bottom, 18px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .close-btn {
+      border: none;
+      background: var(--sunny-light);
+      color: #92400e;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 20px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .format-notice {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #92400e;
+    }
+
+    .form-input, .form-textarea {
+      width: 100%;
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 15px;
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .form-textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .preview-box {
+      border: 2px solid #fde68a;
+      border-radius: 14px;
+      padding: 10px;
+      background: #fff;
+      max-height: 210px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-summary {
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .preview-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #f9fafb;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      font-size: 14px;
+    }
+
+    .preview-item.missing {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .preview-word {
+      font-weight: 800;
+      min-width: 85px;
+      color: var(--primary);
+    }
+
+    .preview-meaning-input {
+      flex: 1;
+      border: 1.5px solid #fcd34d;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+
+    .footer-credit {
+      text-align: center;
+      font-size: 10px;
+      color: #b45309;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="header">
+    <div class="header-top">
+      <div class="brand">🪄 单词魔法屋</div>
+      <div class="header-actions">
+        <button class="btn-sm btn-mistake" id="quickMistakeBtn" onclick="jumpToMistakeBook()">📕 错题(0)</button>
+        <button class="btn-sm btn-add" onclick="openAddModal()">➕ 新词</button>
+        <button class="btn-sm btn-backup" onclick="openBackupModal()">💾</button>
+      </div>
+    </div>
+    <div class="unit-bar">
+      <select id="unitSelect" class="unit-select" onchange="switchUnit(this.value)"></select>
+      <button id="sfxToggleBtn" class="toggle-btn sfx-active" onclick="toggleSfx()">音效:开</button>
+      <button id="vowelToggleBtn" class="toggle-btn active" onclick="toggleVowels()">元音:开</button>
+    </div>
+  </div>
+
+  <div class="mode-grid">
+    <button class="mode-btn active" data-mode="listen" onclick="setMode('listen')">
+      <span class="icon">👂</span>
+      <span>磨耳朵</span>
+    </button>
+    <button class="mode-btn" data-mode="read" onclick="setMode('read')">
+      <span class="icon">🗣️</span>
+      <span>大声跟读</span>
+    </button>
+    <button class="mode-btn" data-mode="dictation_en" onclick="setMode('dictation_en')">
+      <span class="icon">✍️</span>
+      <span>听英写词</span>
+    </button>
+    <button class="mode-btn" data-mode="dictation_cn" onclick="setMode('dictation_cn')">
+      <span class="icon">🧠</span>
+      <span>听中写词</span>
+    </button>
+  </div>
+
+  <div class="progress-row">
+    <span id="progressText">1 / 27</span>
+    <div class="progress-track">
+      <div id="progressFill" class="progress-fill"></div>
+    </div>
+    <span id="starTotal">⭐ 0</span>
+  </div>
+
+  <div class="stage-card" id="stageCard">
+    <div class="mode-badge" id="modeBadge">磨耳朵模式</div>
+    <div class="status-badges">
+      <span class="mistake-badge" id="mistakeBadge" style="display:none;">❌ 错1次</span>
+      <span class="star-badge" id="wordStar">☆ 待练习</span>
+    </div>
+
+    <div class="card-center-body">
+      <div class="unit-origin-tag" id="unitOriginTag" style="display:none;"></div>
+      <div class="word-display" id="wordDisplay">could</div>
+      <div class="meaning-display" id="meaningDisplay">能够，可以</div>
+
+      <div class="audio-controls" id="audioControls">
+        <button class="speak-btn" onclick="playCurrentAudio(1.0)">🔊 标准朗读</button>
+        <button class="speak-btn slow" onclick="playCurrentAudio(0.65)">🐢 慢速跟读</button>
+      </div>
+
+      <div class="dictation-box" id="dictationBox" style="display:none;">
+        <div class="spell-slot" id="spellSlot"></div>
+        <div class="feedback-msg" id="feedbackMsg"></div>
+      </div>
+    </div>
+
+    <div class="nav-bar">
+      <button class="nav-btn" onclick="prevWord()">⬅️ 上一个</button>
+      <button class="nav-btn primary" id="mainActionBtn" onclick="handleMainAction()">⭐ 我学会啦</button>
+      <button class="nav-btn" onclick="nextWord()">下一个 ➡️</button>
+    </div>
+  </div>
+
+  <div class="virtual-kb" id="virtualKb" style="display:none;">
+    <div class="kb-row" id="kbRow1"></div>
+    <div class="kb-row" id="kbRow2"></div>
+    <div class="kb-row" id="kbRow3"></div>
+  </div>
+
+  <div class="footer-credit">程序员爸妈科技带娃系列 · 作者：野生极客老文</div>
+</div>
+
+<!-- 新增单元弹窗 -->
+<div class="modal-mask" id="addModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">➕ 导入新单元单词</div>
+      <button class="close-btn" onclick="closeAddModal()">×</button>
+    </div>
+
+    <div class="format-notice">
+      <strong>📋 导入格式说明（防中文翻译缺失）：</strong><br/>
+      1. <b>推荐格式</b>：<code>单词 - 中文意思</code>（每行1个，如 <code>apple - 苹果</code>），可完美支持“听中写词”模式。<br/>
+      2. <b>纯英文粘贴</b>：若直接粘贴 <code>word1; word2;</code>，仅常见基础词会自动匹配中文；<b>生僻词或人名若无中文翻译，请在下方预览列表顺手补全</b>，否则“听中写词”将无法提示中文。
+    </div>
+
+    <div style="display:flex; gap:8px;">
+      <input type="text" id="unitNameInput" class="form-input" placeholder="输入单元名，如：周三新词 12.10" />
+      <button class="btn-sm btn-backup" style="white-space:nowrap;" onclick="fillSampleText()">填入示例</button>
+    </div>
+
+    <textarea id="wordsRawInput" class="form-textarea" placeholder="在此粘贴单词，支持以下混排格式：
+apple - 苹果
+banana - 香蕉
+dig; dish; shack;" oninput="parsePreviewWords()"></textarea>
+
+    <div class="preview-box" id="previewBox" style="display:none;">
+      <div class="preview-summary" id="previewSummary"></div>
+      <div id="previewList" style="display:flex; flex-direction:column; gap:6px;"></div>
+    </div>
+
+    <button class="nav-btn primary" style="width:100%;" onclick="saveNewUnit()">✅ 确认保存单元</button>
+  </div>
+</div>
+
+<!-- 备份与管理弹窗 -->
+<div class="modal-mask" id="backupModal">
+  <div class="modal-sheet">
+    <div class="modal-header">
+      <div class="modal-title">💾 词库备份与错题管理</div>
+      <button class="close-btn" onclick="closeBackupModal()">×</button>
+    </div>
+    <p style="font-size:13px; color:var(--muted); margin:0; line-height:1.5;">
+      所有新增单元、星星和错题记录均保存在本地。听写拼错会自动进入“听写错题本”，在错题本中拼对即可消除。
+    </p>
+    <button class="nav-btn primary" style="width:100%;" onclick="exportJSON()">📤 导出 JSON 词库备份</button>
+    <label class="nav-btn" style="width:100%; display:flex; align-items:center; justify-content:center;">
+      📥 导入 JSON 备份恢复
+      <input type="file" accept=".json" style="display:none;" onchange="importJSON(event)" />
+    </label>
+    <button class="nav-btn" style="width:100%; color:#d97706;" onclick="clearAllMistakes()">🧹 一键清空错题本记录</button>
+    <button class="nav-btn" style="width:100%; color:#e11d48;" onclick="deleteCurrentUnit()">🗑️ 删除当前选中单元</button>
+  </div>
+</div>
+
+<script>
+  // ==================== Web Audio API 合成音效引擎 ====================
+  let audioCtx = null;
+  let sfxEnabled = true;
+
+  function ensureAudioCtx() {
+    if (!sfxEnabled) return null;
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === "suspended") {
+      audioCtx.resume();
+    }
+    return audioCtx;
+  }
+
+  function playKeySound(type = "letter") {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    if (type === "backspace") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(420, now);
+      osc.frequency.exponentialRampToValueAtTime(240, now + 0.045);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.05);
+    } else if (type === "shift") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(620, now);
+      osc.frequency.exponentialRampToValueAtTime(780, now + 0.035);
+      gain.gain.setValueAtTime(0.14, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.04);
+    } else {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(880, now);
+      osc.frequency.exponentialRampToValueAtTime(1280, now + 0.028);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.035);
+    }
+  }
+
+  function playSuccessSound() {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+
+    const notes = [523.25, 659.25, 783.99, 1046.50];
+    notes.forEach((freq, idx) => {
+      const startTime = ctx.currentTime + idx * 0.065;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.22, startTime + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.22);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.24);
+    });
+  }
+
+  function playErrorSound() {
+    const ctx = ensureAudioCtx();
+    if (!ctx) return;
+
+    const notes = [196.00, 146.83];
+    notes.forEach((freq, idx) => {
+      const startTime = ctx.currentTime + idx * 0.13;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      gain.gain.setValueAtTime(0.001, startTime);
+      gain.gain.linearRampToValueAtTime(0.24, startTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.18);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(startTime);
+      osc.stop(startTime + 0.2);
+    });
+  }
+
+  function toggleSfx() {
+    sfxEnabled = !sfxEnabled;
+    const btn = document.getElementById("sfxToggleBtn");
+    btn.textContent = sfxEnabled ? "音效:开" : "音效:关";
+    btn.classList.toggle("sfx-active", sfxEnabled);
+    if (sfxEnabled) playKeySound("letter");
+  }
+
+  // ==================== 系统默认高清声线 TTS 引擎 ====================
+  let activeTimers = [];
+
+  function clearAllTimers() {
+    activeTimers.forEach(id => clearTimeout(id));
+    activeTimers = [];
+  }
+
+  function scheduleTask(fn, delay) {
+    const id = setTimeout(fn, delay);
+    activeTimers.push(id);
+    return id;
+  }
+
+  // 不再强制绑定旧版 Samantha/Alex，交由 iPhone 系统默认高清美式声线自动发声
+  function playCurrentAudio(rate = 1.0) {
+    clearAllTimers();
+    if (!("speechSynthesis" in window)) return;
+
+    window.speechSynthesis.cancel();
+
+    const unit = getCurrentUnit();
+    const item = unit.words[currentIndex];
+    if (!item) return;
+
+    const rawWord = item.en.trim();
+    const spokenEn = rawWord === "I" ? "eye" : rawWord;
+    const cleanCn = (item.cn || "").replace(/（.*?）/g, "").replace(/\(.*?\)/g, "").trim();
+
+    const makeEn = () => {
+      const u = new SpeechSynthesisUtterance(spokenEn);
+      u.lang = "en-US";
+      u.rate = rate;
+      return u;
+    };
+
+    const makeCn = () => {
+      const u = new SpeechSynthesisUtterance(cleanCn);
+      u.lang = "zh-CN";
+      u.rate = 1.0;
+      return u;
+    };
+
+    if (currentMode === "listen") {
+      window.speechSynthesis.speak(makeEn());
+      if (cleanCn) {
+        window.speechSynthesis.speak(makeCn());
+      }
+    } else if (currentMode === "dictation_cn") {
+      if (cleanCn) {
+        window.speechSynthesis.speak(makeCn());
+      } else {
+        window.speechSynthesis.speak(makeEn());
+      }
+    } else {
+      window.speechSynthesis.speak(makeEn());
+    }
+  }
+
+  // ==================== 词库与业务逻辑 ====================
+  const MINI_DICT = {
+    "could": "能够，可以",
+    "makes": "制作，使",
+    "make": "制作，做",
+    "said": "说（say的过去式）",
+    "say": "说",
+    "the": "这，那（定冠词）",
+    "to": "向，去，到",
+    "dig": "挖，掘",
+    "dish": "盘子，菜肴",
+    "dug": "挖（dig的过去式）",
+    "fast": "快的，迅速地",
+    "fished": "钓鱼（fish的过去式）",
+    "fish": "鱼，钓鱼",
+    "for": "为了，给",
+    "fresh": "新鲜的",
+    "get": "得到，获取",
+    "grab": "抓住，抓取",
+    "grilled": "烧烤（grill的过去式）",
+    "i": "我",
+    "hit": "击打，碰撞",
+    "in": "在……里面",
+    "is": "是",
+    "nat": "纳特（人名）",
+    "nat's": "纳特的",
+    "nets": "网（net的复数）",
+    "net": "网",
+    "shore": "海岸，湖滨",
+    "rush": "冲，奔跑",
+    "sand": "沙子",
+    "shack": "小木屋",
+    "ship": "大船，轮船",
+    "apple": "苹果",
+    "banana": "香蕉",
+    "cat": "猫",
+    "dog": "狗",
+    "run": "跑",
+    "jump": "跳",
+    "red": "红色的",
+    "blue": "蓝色的",
+    "big": "大的",
+    "small": "小的",
+    "good": "好的",
+    "book": "书",
+    "pen": "钢笔",
+    "sun": "太阳",
+    "moon": "月亮",
+    "star": "星星",
+    "water": "水",
+    "milk": "牛奶",
+    "egg": "鸡蛋",
+    "bread": "面包"
+  };
+
+  const DEFAULT_DATA = [
+    {
+      id: "unit_26_12_6",
+      name: "26.12.6 未思途 S1 Rhoebe",
+      words: [
+        { en: "could", cn: "能够，可以", stars: 0, wrongCount: 0 },
+        { en: "makes", cn: "制作，使", stars: 0, wrongCount: 0 },
+        { en: "said", cn: "说（say的过去式）", stars: 0, wrongCount: 0 },
+        { en: "the", cn: "这，那", stars: 0, wrongCount: 0 },
+        { en: "to", cn: "向，去，到", stars: 0, wrongCount: 0 },
+        { en: "dig", cn: "挖，掘", stars: 0, wrongCount: 0 },
+        { en: "dish", cn: "盘子，菜肴", stars: 0, wrongCount: 0 },
+        { en: "dug", cn: "挖（dig的过去式）", stars: 0, wrongCount: 0 },
+        { en: "fast", cn: "快的，迅速地", stars: 0, wrongCount: 0 },
+        { en: "fished", cn: "钓鱼（fish的过去式）", stars: 0, wrongCount: 0 },
+        { en: "for", cn: "为了，给", stars: 0, wrongCount: 0 },
+        { en: "fresh", cn: "新鲜的", stars: 0, wrongCount: 0 },
+        { en: "get", cn: "得到，获取", stars: 0, wrongCount: 0 },
+        { en: "grab", cn: "抓住，抓取", stars: 0, wrongCount: 0 },
+        { en: "grilled", cn: "烧烤（grill的过去式）", stars: 0, wrongCount: 0 },
+        { en: "I", cn: "我", stars: 0, wrongCount: 0 },
+        { en: "hit", cn: "击打，碰撞", stars: 0, wrongCount: 0 },
+        { en: "in", cn: "在……里面", stars: 0, wrongCount: 0 },
+        { en: "is", cn: "是", stars: 0, wrongCount: 0 },
+        { en: "Nat", cn: "纳特（人名）", stars: 0, wrongCount: 0 },
+        { en: "Nat's", cn: "纳特的", stars: 0, wrongCount: 0 },
+        { en: "nets", cn: "网（net的复数）", stars: 0, wrongCount: 0 },
+        { en: "shore", cn: "海岸，湖滨", stars: 0, wrongCount: 0 },
+        { en: "rush", cn: "冲，奔跑", stars: 0, wrongCount: 0 },
+        { en: "sand", cn: "沙子", stars: 0, wrongCount: 0 },
+        { en: "shack", cn: "小木屋", stars: 0, wrongCount: 0 },
+        { en: "ship", cn: "大船，轮船", stars: 0, wrongCount: 0 }
+      ]
+    }
+  ];
+
+  const MISTAKE_UNIT_ID = "__MISTAKE_BOOK__";
+  const STORAGE_KEY = "word_magic_house_v2";
+  let units = [];
+  let currentUnitId = "";
+  let currentIndex = 0;
+  let currentMode = "listen";
+  let highlightVowels = true;
+  let userTyped = "";
+  let isUpper = false;
+  let parsedDraftWords = [];
+
+  function init() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      try {
+        units = JSON.parse(saved);
+      } catch (e) {
+        units = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+    } else {
+      units = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveToStorage();
+    }
+    if (!units.length) {
+      units = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+    units.forEach(u => {
+      u.words.forEach(w => {
+        if (typeof w.wrongCount !== "number") w.wrongCount = 0;
+      });
+    });
+
+    currentUnitId = units[0].id;
+    buildVirtualKeyboard();
+    renderUnitSelect();
+    renderStage();
+  }
+
+  function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(units));
+  }
+
+  function getMistakeWords() {
+    const list = [];
+    units.forEach(u => {
+      u.words.forEach(w => {
+        if (w.wrongCount && w.wrongCount > 0) {
+          list.push({
+            ...w,
+            _ref: w,
+            _unitName: u.name
+          });
+        }
+      });
+    });
+    list.sort((a, b) => b.wrongCount - a.wrongCount);
+    return list;
+  }
+
+  function getCurrentUnit() {
+    if (currentUnitId === MISTAKE_UNIT_ID) {
+      return {
+        id: MISTAKE_UNIT_ID,
+        name: "📕 听写错题本",
+        isMistakeBook: true,
+        words: getMistakeWords()
+      };
+    }
+    return units.find(u => u.id === currentUnitId) || units[0];
+  }
+
+  function renderUnitSelect() {
+    const sel = document.getElementById("unitSelect");
+    const mistakes = getMistakeWords();
+    const quickBtn = document.getElementById("quickMistakeBtn");
+    quickBtn.textContent = `📕 错题(${mistakes.length})`;
+
+    let optionsHTML = "";
+    if (mistakes.length > 0) {
+      optionsHTML += `<option value="${MISTAKE_UNIT_ID}" ${currentUnitId === MISTAKE_UNIT_ID ? "selected" : ""}>📕 听写错题本 (${mistakes.length}词待攻克)</option>`;
+    }
+
+    optionsHTML += units.map(u => 
+      `<option value="${u.id}" ${u.id === currentUnitId ? "selected" : ""}>${u.name} (${u.words.length}词)</option>`
+    ).join("");
+
+    sel.innerHTML = optionsHTML;
+    sel.classList.toggle("mistake-mode", currentUnitId === MISTAKE_UNIT_ID);
+  }
+
+  function jumpToMistakeBook() {
+    clearAllTimers();
+    const mistakes = getMistakeWords();
+    if (mistakes.length === 0) {
+      alert("🎉 太棒了！目前听写错题本是空的，没有任何错题哦！");
+      return;
+    }
+    currentUnitId = MISTAKE_UNIT_ID;
+    currentIndex = 0;
+    userTyped = "";
+    renderUnitSelect();
+    renderStage();
+  }
+
+  function switchUnit(id) {
+    clearAllTimers();
+    currentUnitId = id;
+    currentIndex = 0;
+    userTyped = "";
+    renderUnitSelect();
+    renderStage();
+  }
+
+  function toggleVowels() {
+    highlightVowels = !highlightVowels;
+    const btn = document.getElementById("vowelToggleBtn");
+    btn.textContent = highlightVowels ? "元音:开" : "元音:关";
+    btn.classList.toggle("active", highlightVowels);
+    renderStage();
+  }
+
+  function formatWordHTML(word) {
+    if (!highlightVowels) return escapeHTML(word);
+    return word.split("").map(ch => {
+      if (/[aeiouAEIOU]/.test(ch)) {
+        return `<span class="vowel">${escapeHTML(ch)}</span>`;
+      }
+      return escapeHTML(ch);
+    }).join("");
+  }
+
+  function escapeHTML(str) {
+    return str.replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function setMode(mode) {
+    clearAllTimers();
+    currentMode = mode;
+    userTyped = "";
+    document.querySelectorAll(".mode-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.mode === mode);
+    });
+    renderStage();
+    playCurrentAudio(1.0);
+  }
+
+  function renderStage() {
+    const unit = getCurrentUnit();
+    const stageCard = document.getElementById("stageCard");
+    stageCard.classList.toggle("mistake-card", !!unit.isMistakeBook);
+
+    if (unit.isMistakeBook && unit.words.length === 0) {
+      alert("🎊 恭喜！错题本里的单词已经全部攻克清零啦！");
+      currentUnitId = units[0].id;
+      currentIndex = 0;
+      renderUnitSelect();
+      renderStage();
+      return;
+    }
+
+    if (!unit || !unit.words.length) return;
+    if (currentIndex >= unit.words.length) currentIndex = 0;
+
+    const item = unit.words[currentIndex];
+    const total = unit.words.length;
+    const masteredCount = unit.words.filter(w => w.stars > 0).length;
+
+    document.getElementById("progressText").textContent = `${currentIndex + 1} / ${total}`;
+    document.getElementById("progressFill").style.width = `${((currentIndex + 1) / total) * 100}%`;
+    document.getElementById("starTotal").textContent = unit.isMistakeBook 
+      ? `📕 剩余${total}错题` 
+      : `⭐ ${masteredCount}/${total}`;
+
+    const mistakeBadge = document.getElementById("mistakeBadge");
+    if (item.wrongCount && item.wrongCount > 0) {
+      mistakeBadge.style.display = "inline-block";
+      mistakeBadge.textContent = `❌ 错${item.wrongCount}次`;
+    } else {
+      mistakeBadge.style.display = "none";
+    }
+
+    document.getElementById("wordStar").textContent = item.stars > 0 ? `⭐ 已掌握 (${item.stars})` : "☆ 待练习";
+
+    const originTag = document.getElementById("unitOriginTag");
+    if (unit.isMistakeBook && item._unitName) {
+      originTag.style.display = "block";
+      originTag.textContent = `来自单元：${item._unitName}`;
+    } else {
+      originTag.style.display = "none";
+    }
+
+    const modeBadge = document.getElementById("modeBadge");
+    const wordDisplay = document.getElementById("wordDisplay");
+    const meaningDisplay = document.getElementById("meaningDisplay");
+    const dictationBox = document.getElementById("dictationBox");
+    const virtualKb = document.getElementById("virtualKb");
+    const mainBtn = document.getElementById("mainActionBtn");
+    const spellSlot = document.getElementById("spellSlot");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    spellSlot.className = "spell-slot";
+    feedbackMsg.textContent = "";
+
+    const hasCn = item.cn && item.cn.trim().length > 0;
+    const cnHTML = hasCn 
+      ? escapeHTML(item.cn) 
+      : `<span class="meaning-missing">⚠️ 暂无中文释义</span>`;
+
+    if (currentMode === "listen") {
+      modeBadge.textContent = "👂 磨耳朵（英+中连播）";
+      wordDisplay.style.display = "block";
+      wordDisplay.innerHTML = formatWordHTML(item.en);
+      meaningDisplay.style.display = "block";
+      meaningDisplay.innerHTML = cnHTML;
+      dictationBox.style.display = "none";
+      virtualKb.style.display = "none";
+      mainBtn.textContent = "🔊 再听一遍";
+    } else if (currentMode === "read") {
+      modeBadge.textContent = "🗣️ 大声跟读挑战";
+      wordDisplay.style.display = "block";
+      wordDisplay.innerHTML = formatWordHTML(item.en);
+      meaningDisplay.style.display = "block";
+      meaningDisplay.innerHTML = cnHTML;
+      dictationBox.style.display = "none";
+      virtualKb.style.display = "none";
+      mainBtn.textContent = "⭐ 我读对啦";
+    } else if (currentMode === "dictation_en") {
+      modeBadge.textContent = "✍️ 听英文写单词";
+      wordDisplay.style.display = "none";
+      meaningDisplay.style.display = "block";
+      meaningDisplay.innerHTML = `<span style="font-size:14px;color:var(--muted);">提示：${hasCn ? escapeHTML(item.cn) : "请听发音拼写"}</span>`;
+      dictationBox.style.display = "flex";
+      virtualKb.style.display = "flex";
+      spellSlot.textContent = userTyped || "请点击下方字母拼写";
+      spellSlot.style.fontSize = userTyped ? "28px" : "18px";
+      spellSlot.style.color = userTyped ? "var(--primary)" : "#a78bfa";
+      mainBtn.textContent = "✅ 检查拼写";
+    } else if (currentMode === "dictation_cn") {
+      modeBadge.textContent = "🧠 听中文写单词";
+      wordDisplay.style.display = "none";
+      meaningDisplay.style.display = "block";
+      meaningDisplay.innerHTML = hasCn 
+        ? `<span style="font-size:19px;">${escapeHTML(item.cn)}</span>`
+        : `<span class="meaning-missing">⚠️ 未填中文，请听英文</span>`;
+      dictationBox.style.display = "flex";
+      virtualKb.style.display = "flex";
+      spellSlot.textContent = userTyped || "请写出对应英文";
+      spellSlot.style.fontSize = userTyped ? "28px" : "18px";
+      spellSlot.style.color = userTyped ? "var(--primary)" : "#a78bfa";
+      mainBtn.textContent = "✅ 检查拼写";
+    }
+  }
+
+  function handleMainAction() {
+    const unit = getCurrentUnit();
+    const item = unit.words[currentIndex];
+    const targetObj = item._ref || item;
+
+    if (currentMode === "listen") {
+      playCurrentAudio(1.0);
+    } else if (currentMode === "read") {
+      clearAllTimers();
+      playSuccessSound();
+      targetObj.stars = (targetObj.stars || 0) + 1;
+      saveToStorage();
+      renderStage();
+      scheduleTask(() => nextWord(), 550);
+    } else {
+      checkSpelling();
+    }
+  }
+
+  function checkSpelling() {
+    clearAllTimers();
+    const unit = getCurrentUnit();
+    const item = unit.words[currentIndex];
+    const targetObj = item._ref || item;
+    const spellSlot = document.getElementById("spellSlot");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    const target = item.en.trim();
+    const input = userTyped.trim();
+
+    if (!input) {
+      playErrorSound();
+      feedbackMsg.style.color = "#d97706";
+      feedbackMsg.textContent = "请先输入字母再检查哦~";
+      return;
+    }
+
+    spellSlot.style.fontSize = "28px";
+
+    if (input.toLowerCase() === target.toLowerCase()) {
+      playSuccessSound();
+      playCurrentAudio(1.0);
+
+      spellSlot.className = "spell-slot correct";
+      spellSlot.textContent = target;
+      targetObj.stars = (targetObj.stars || 0) + 1;
+
+      let extraTip = "";
+      if (targetObj.wrongCount && targetObj.wrongCount > 0) {
+        targetObj.wrongCount = Math.max(0, targetObj.wrongCount - 1);
+        extraTip = targetObj.wrongCount === 0 
+          ? "（已移出错题本！）" 
+          : `（还剩${targetObj.wrongCount}次）`;
+      }
+
+      feedbackMsg.style.color = "#059669";
+      feedbackMsg.textContent = `🎉 拼写完全正确！+1⭐ ${extraTip}`;
+      saveToStorage();
+      renderUnitSelect();
+
+      scheduleTask(() => {
+        userTyped = "";
+        if (unit.isMistakeBook && targetObj.wrongCount === 0) {
+          renderStage();
+          playCurrentAudio(1.0);
+        } else {
+          nextWord();
+        }
+      }, 1300);
+    } else {
+      playErrorSound();
+      playCurrentAudio(0.75);
+
+      spellSlot.className = "spell-slot wrong";
+      targetObj.wrongCount = (targetObj.wrongCount || 0) + 1;
+      saveToStorage();
+      renderUnitSelect();
+
+      const mistakeBadge = document.getElementById("mistakeBadge");
+      mistakeBadge.style.display = "inline-block";
+      mistakeBadge.textContent = `❌ 错${targetObj.wrongCount}次`;
+
+      feedbackMsg.style.color = "#e11d48";
+      feedbackMsg.innerHTML = `正确拼写：<u>${escapeHTML(target)}</u>（已记入错题本）`;
+    }
+  }
+
+  function prevWord() {
+    clearAllTimers();
+    const unit = getCurrentUnit();
+    if (!unit.words.length) return;
+    currentIndex = (currentIndex - 1 + unit.words.length) % unit.words.length;
+    userTyped = "";
+    renderStage();
+    playCurrentAudio(1.0);
+  }
+
+  function nextWord() {
+    clearAllTimers();
+    const unit = getCurrentUnit();
+    if (!unit.words.length) return;
+    currentIndex = (currentIndex + 1) % unit.words.length;
+    userTyped = "";
+    renderStage();
+    playCurrentAudio(1.0);
+  }
+
+  function buildVirtualKeyboard() {
+    const r1 = ["q","w","e","r","t","y","u","i","o","p"];
+    const r2 = ["a","s","d","f","g","h","j","k","l","'"];
+    const r3 = ["SHIFT","z","x","c","v","b","n","m","DEL"];
+
+    const renderRow = (keys, elId) => {
+      document.getElementById(elId).innerHTML = keys.map(k => {
+        if (k === "SHIFT") {
+          return `<button class="kb-key wide" onclick="toggleShift()">${isUpper ? "大写" : "小写"}</button>`;
+        }
+        if (k === "DEL") {
+          return `<button class="kb-key wide" onclick="pressBackspace()">⌫</button>`;
+        }
+        const label = isUpper ? k.toUpperCase() : k;
+        return `<button class="kb-key" onclick="pressKey('${label}')">${label}</button>`;
+      }).join("");
+    };
+
+    renderRow(r1, "kbRow1");
+    renderRow(r2, "kbRow2");
+    renderRow(r3, "kbRow3");
+  }
+
+  function toggleShift() {
+    playKeySound("shift");
+    isUpper = !isUpper;
+    buildVirtualKeyboard();
+  }
+
+  function pressKey(ch) {
+    if (currentMode !== "dictation_en" && currentMode !== "dictation_cn") return;
+    playKeySound("letter");
+    userTyped += ch;
+    const slot = document.getElementById("spellSlot");
+    slot.className = "spell-slot";
+    slot.style.fontSize = "28px";
+    slot.style.color = "var(--primary)";
+    slot.textContent = userTyped;
+  }
+
+  function pressBackspace() {
+    playKeySound("backspace");
+    userTyped = userTyped.slice(0, -1);
+    const slot = document.getElementById("spellSlot");
+    slot.className = "spell-slot";
+    if (!userTyped) {
+      slot.style.fontSize = "18px";
+      slot.style.color = "#a78bfa";
+      slot.textContent = currentMode === "dictation_cn" ? "请写出对应英文" : "请点击下方字母拼写";
+    } else {
+      slot.style.fontSize = "28px";
+      slot.textContent = userTyped;
+    }
+  }
+
+  document.addEventListener("keydown", e => {
+    if (document.getElementById("addModal").classList.contains("open")) return;
+    if (currentMode !== "dictation_en" && currentMode !== "dictation_cn") return;
+    if (e.key === "Backspace") {
+      pressBackspace();
+    } else if (e.key === "Enter") {
+      checkSpelling();
+    } else if (/^[a-zA-Z']$/.test(e.key)) {
+      pressKey(e.key);
+    }
+  });
+
+  function openAddModal() {
+    const now = new Date();
+    const defaultTitle = `${now.getMonth()+1}月${now.getDate()}日 新单词`;
+    document.getElementById("unitNameInput").value = defaultTitle;
+    document.getElementById("wordsRawInput").value = "";
+    document.getElementById("previewBox").style.display = "none";
+    parsedDraftWords = [];
+    document.getElementById("addModal").classList.add("open");
+  }
+
+  function closeAddModal() {
+    document.getElementById("addModal").classList.remove("open");
+  }
+
+  function fillSampleText() {
+    document.getElementById("wordsRawInput").value = 
+`apple - 苹果
+banana - 香蕉
+ship - 大船
+fresh; shore; shack;`;
+    parsePreviewWords();
+  }
+
+  function parsePreviewWords() {
+    const raw = document.getElementById("wordsRawInput").value;
+    const previewBox = document.getElementById("previewBox");
+    const previewList = document.getElementById("previewList");
+    const previewSummary = document.getElementById("previewSummary");
+
+    if (!raw.trim()) {
+      previewBox.style.display = "none";
+      parsedDraftWords = [];
+      return;
+    }
+
+    const lines = raw.split(/\n+/);
+    const results = [];
+
+    lines.forEach(line => {
+      const trimmed = line.trim();
+      if (!trimmed) return;
+
+      const match = trimmed.match(/^([a-zA-Z'-]+)\s*[-:：]\s*(.+)$/);
+      if (match) {
+        results.push({
+          en: match[1].trim(),
+          cn: match[2].trim(),
+          stars: 0,
+          wrongCount: 0
+        });
+      } else {
+        const tokens = trimmed.split(/[;；,，\s]+/).filter(Boolean);
+        tokens.forEach(tok => {
+          const cleanEn = tok.replace(/[^a-zA-Z'-]/g, "");
+          if (!cleanEn) return;
+          const autoCn = MINI_DICT[cleanEn.toLowerCase()] || "";
+          results.push({
+            en: cleanEn,
+            cn: autoCn,
+            stars: 0,
+            wrongCount: 0
+          });
+        });
+      }
+    });
+
+    parsedDraftWords = results;
+    if (!results.length) {
+      previewBox.style.display = "none";
+      return;
+    }
+
+    const missingCount = results.filter(r => !r.cn).length;
+    previewBox.style.display = "flex";
+
+    if (missingCount > 0) {
+      previewSummary.innerHTML = `<span style="color:#d97706;">⚠️ 共识别 ${results.length} 词，其中 ${missingCount} 词缺少中文（建议补全）：</span>`;
+    } else {
+      previewSummary.innerHTML = `<span style="color:#059669;">✅ 共识别 ${results.length} 词，中文释义全部完整！</span>`;
+    }
+
+    previewList.innerHTML = results.map((item, idx) => `
+      <div class="preview-item ${item.cn ? "" : "missing"}">
+        <span class="preview-word">${escapeHTML(item.en)}</span>
+        <input 
+          type="text" 
+          class="preview-meaning-input" 
+          value="${escapeHTML(item.cn)}" 
+          placeholder="⚠️ 缺失中文，点此输入..."
+          oninput="updateDraftMeaning(${idx}, this.value)"
+        />
+      </div>
+    `).join("");
+  }
+
+  function updateDraftMeaning(idx, val) {
+    if (parsedDraftWords[idx]) {
+      parsedDraftWords[idx].cn = val.trim();
+      const missingCount = parsedDraftWords.filter(r => !r.cn).length;
+      const previewSummary = document.getElementById("previewSummary");
+      if (missingCount > 0) {
+        previewSummary.innerHTML = `<span style="color:#d97706;">⚠️ 共识别 ${parsedDraftWords.length} 词，其中 ${missingCount} 词缺少中文（建议补全）：</span>`;
+      } else {
+        previewSummary.innerHTML = `<span style="color:#059669;">✅ 共识别 ${parsedDraftWords.length} 词，中文释义全部完整！</span>`;
+      }
+    }
+  }
+
+  function saveNewUnit() {
+    const name = document.getElementById("unitNameInput").value.trim() || "未命名单元";
+    if (!parsedDraftWords.length) {
+      alert("请先输入或粘贴要导入的单词哦！");
+      return;
+    }
+    const newUnit = {
+      id: "unit_" + Date.now(),
+      name: name,
+      words: parsedDraftWords
+    };
+    units.unshift(newUnit);
+    currentUnitId = newUnit.id;
+    currentIndex = 0;
+    saveToStorage();
+    renderUnitSelect();
+    renderStage();
+    closeAddModal();
+  }
+
+  function openBackupModal() {
+    document.getElementById("backupModal").classList.add("open");
+  }
+
+  function closeBackupModal() {
+    document.getElementById("backupModal").classList.remove("open");
+  }
+
+  function exportJSON() {
+    const blob = new Blob([JSON.stringify(units, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `单词魔法屋备份_${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importJSON(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (Array.isArray(data) && data.length > 0 && data[0].words) {
+          units = data;
+          currentUnitId = units[0].id;
+          currentIndex = 0;
+          saveToStorage();
+          renderUnitSelect();
+          renderStage();
+          closeBackupModal();
+          alert("✅ 词库备份与错题记录恢复成功！");
+        } else {
+          alert("文件格式不正确，请选择导出的 JSON 备份文件。");
+        }
+      } catch (err) {
+        alert("解析备份文件失败，请检查文件是否损坏。");
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function clearAllMistakes() {
+    if (confirm("确定要清空所有单词的听写错误记录吗？")) {
+      units.forEach(u => u.words.forEach(w => w.wrongCount = 0));
+      saveToStorage();
+      if (currentUnitId === MISTAKE_UNIT_ID) {
+        currentUnitId = units[0].id;
+        currentIndex = 0;
+      }
+      renderUnitSelect();
+      renderStage();
+      closeBackupModal();
+    }
+  }
+
+  function deleteCurrentUnit() {
+    if (currentUnitId === MISTAKE_UNIT_ID) {
+      alert("听写错题本是自动汇总的虚拟单元，如需清空请点击上方的「一键清空错题本记录」。");
+      return;
+    }
+    if (units.length <= 1) {
+      alert("至少需要保留一个单元哦！");
+      return;
+    }
+    const unit = getCurrentUnit();
+    if (confirm(`确定要删除单元「${unit.name}」吗？`)) {
+      units = units.filter(u => u.id !== currentUnitId);
+      currentUnitId = units[0].id;
+      currentIndex = 0;
+      saveToStorage();
+      renderUnitSelect();
+      renderStage();
+      closeBackupModal();
+    }
+  }
+
+  init();
+</script>
+</body>
+</html>

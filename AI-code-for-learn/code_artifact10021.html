@@ -1,0 +1,1472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  ========================================================================
+  项目名称：九九乘法口诀 · 肌肉记忆勋章特训营 (手机触控极客优化版)
+  开发作者：野生极客老文
+  作品理念：纯前端无服务轻量化架构，尊重隐私，毫秒测速达成大脑肌肉反射。
+  数据机制：浏览器本地沙盒隔离存储（内置极客换机备份码导出/导入同步功能）。
+  版权声明：Copyright (c) 2026 野生极客老文 (WildGeek Wen). All rights reserved.
+  ========================================================================
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="author" content="野生极客老文">
+  <meta name="description" content="九九乘法口诀肌肉记忆特训工具，作者：野生极客老文。支持纯数字点读、句间自然停顿、肌肉记忆测速与换机备份码。">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>九九乘法口诀 · 肌肉记忆勋章特训 | 野生极客老文</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Canvas Confetti for Celebration -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@500;700;900&display=swap" rel="stylesheet">
+  
+  <style>
+    * {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    body {
+      font-family: 'Noto Sans SC', system-ui, -apple-system, sans-serif;
+    }
+    .font-num {
+      font-family: 'Nunito', system-ui, sans-serif;
+    }
+    .font-kuaile {
+      font-family: 'ZCOOL KuaiLe', cursive, system-ui, sans-serif;
+    }
+    .num-cell {
+      transition: transform 0.08s ease, background 0.15s ease, box-shadow 0.15s ease;
+    }
+    .num-cell:active {
+      transform: scale(0.92);
+    }
+    .num-cell.active-reading {
+      background: linear-gradient(135deg, #f59e0b, #ea580c) !important;
+      color: #ffffff !important;
+      font-weight: 900 !important;
+      transform: scale(1.1) !important;
+      z-index: 20;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.4), 0 0 0 2px #fde047 !important;
+      border-color: #fde047 !important;
+    }
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+      50% { box-shadow: 0 0 22px rgba(245, 158, 11, 0.85); }
+    }
+    .unlocked-card {
+      animation: badgeGlow 3s infinite ease-in-out;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-amber-50/80 via-orange-50/40 to-slate-100 min-h-screen text-slate-800 antialiased flex flex-col justify-between">
+
+  <!-- Top App Bar with Author Branding & Mode Switcher -->
+  <header class="w-full max-w-md mx-auto px-3 pt-2.5 pb-1 shrink-0 space-y-1.5">
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl p-2 px-3 shadow-sm border border-amber-200/80 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-kuaile text-lg shadow-sm">
+          🏆
+        </span>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-xs font-black text-slate-800 tracking-tight leading-tight">
+              九九口诀 · 肌肉记忆营
+            </h1>
+            <span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded-full border border-amber-200">
+              老文出品
+            </span>
+          </div>
+          <p class="text-[10px] text-slate-400 font-medium leading-none mt-0.5">
+            作者: <span class="text-amber-700 font-bold">野生极客老文</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex p-0.5 bg-slate-100 rounded-xl text-xs font-bold" aria-label="模式导航">
+        <button id="nav-btn-table" onclick="switchMainTab('table')" class="px-2.5 py-1 rounded-lg bg-white text-amber-700 shadow-sm transition">
+          数字表
+        </button>
+        <button id="nav-btn-quiz" onclick="switchMainTab('quiz')" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition">
+          冲关测验
+        </button>
+        <button id="nav-btn-medals" onclick="switchMainTab('medals')" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center gap-0.5">
+          <span>勋章墙</span>
+          <span id="badge-total-dot" class="w-4 h-4 bg-amber-500 text-white rounded-full text-[9px] flex items-center justify-center font-num">0</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Prominent Local Storage & Device Isolation Notice Bar with Backup Button -->
+    <div onclick="openBackupModal()" class="cursor-pointer bg-gradient-to-r from-amber-500/10 via-orange-500/10 to-yellow-500/10 border border-amber-300/80 rounded-xl p-2 px-2.5 flex items-center justify-between shadow-xs active:bg-amber-100/50 transition">
+      <div class="flex items-center gap-1.5 min-w-0 pr-1">
+        <span class="text-sm shrink-0">💡</span>
+        <div class="text-[10.5px] text-amber-900 leading-tight truncate">
+          <strong class="font-bold text-amber-800">本地隐私沙盒：</strong>更换设备/清缓存不会自动同步
+        </div>
+      </div>
+      <div class="shrink-0 flex items-center gap-0.5 bg-amber-500 text-white text-[9.5px] font-bold px-2 py-0.5 rounded-lg shadow-xs active:scale-95">
+        <span>🔄 换机备份</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Container -->
+  <main class="w-full max-w-md mx-auto px-3 flex-1 flex flex-col justify-start overflow-y-auto no-scrollbar space-y-2.5 py-1">
+
+    <!-- VIEW 1: Multiplication Table (纯数表格模式) -->
+    <section id="view-table" class="space-y-2">
+      <!-- Voice Pronunciation & Pinyin Banner -->
+      <div class="bg-gradient-to-br from-amber-500 via-orange-500 to-amber-600 rounded-2xl p-3 text-white shadow-md shadow-orange-500/15 relative overflow-hidden">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <button onclick="replayCurrentCell()" title="点击重读" class="w-11 h-11 rounded-2xl bg-white/20 active:scale-90 transition backdrop-blur-md flex items-center justify-center text-2xl shadow-inner shrink-0 cursor-pointer">
+              🔊
+            </button>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="banner-pinyin" class="text-xs font-mono text-amber-100 font-semibold tracking-wider truncate">
+                  yī yī dé yī
+                </span>
+                <span id="banner-status-tag" class="text-[9px] bg-white/25 px-1.5 py-0.2 rounded-full font-medium shrink-0">
+                  点击数字发音
+                </span>
+              </div>
+              <div id="banner-phrase" class="text-2xl font-black font-kuaile tracking-widest leading-tight truncate mt-0.5">
+                一一得一
+              </div>
+            </div>
+          </div>
+
+          <div class="text-right shrink-0">
+            <div id="banner-equation" class="text-xs font-num font-extrabold bg-black/20 px-2 py-1 rounded-lg border border-white/20">
+              1 × 1 = 1
+            </div>
+            <button onclick="replayCurrentCell()" class="text-[10px] text-amber-100 underline mt-1 block w-full text-right active:text-white">
+              重新朗读
+            </button>
+          </div>
+        </div>
+
+        <!-- Breathing Rhythm Bar for Continuous Reading -->
+        <div id="table-pause-indicator" class="mt-2 pt-1.5 border-t border-white/20 hidden">
+          <div class="flex items-center justify-between text-[11px] text-amber-100 mb-1">
+            <span class="flex items-center gap-1 font-semibold">
+              <span class="inline-block w-1.5 h-1.5 rounded-full bg-yellow-300 animate-ping"></span>
+              <span>跟读停顿呼吸中...</span>
+            </span>
+            <span id="table-pause-sec" class="font-mono text-[10px]">1.2s</span>
+          </div>
+          <div class="w-full bg-black/30 h-1.5 rounded-full overflow-hidden">
+            <div id="table-pause-bar" class="h-full bg-yellow-300 w-0 transition-all"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Continuous Play & Delay Settings Bar -->
+      <div class="bg-white/95 rounded-xl p-2 px-2.5 shadow-sm border border-amber-200/70">
+        <div class="flex items-center justify-between text-[11px] mb-1.5">
+          <span class="font-bold text-slate-700 flex items-center gap-1">
+            <span>📖</span> 连读伴读 (句间自然停顿):
+          </span>
+          <div class="flex items-center gap-1 text-[10px] text-amber-800 font-bold bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200/60">
+            <span>停顿:</span>
+            <select id="select-read-delay" class="bg-transparent font-mono outline-none text-amber-700 cursor-pointer font-bold">
+              <option value="800">0.8秒 (稍快)</option>
+              <option value="1200" selected>1.2秒 (推荐跟读)</option>
+              <option value="1800">1.8秒 (慢速强化)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 1~9 Row Chips -->
+        <div class="grid grid-cols-5 gap-1 text-center font-bold text-xs">
+          <button onclick="readRowTable(1)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">1的行</button>
+          <button onclick="readRowTable(2)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">2的行</button>
+          <button onclick="readRowTable(3)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">3的行</button>
+          <button onclick="readRowTable(4)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">4的行</button>
+          <button onclick="readRowTable(5)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">5的行</button>
+          <button onclick="readRowTable(6)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">6的行</button>
+          <button onclick="readRowTable(7)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">7的行</button>
+          <button onclick="readRowTable(8)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">8的行</button>
+          <button onclick="readRowTable(9)" class="row-play-btn py-1 rounded-lg bg-amber-50 border border-amber-200/90 text-amber-900 active:scale-95 text-[11px]">9的行</button>
+          <button onclick="readFullTableAll()" class="row-play-btn py-1 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 text-white active:scale-95 text-[10px]">全表45句</button>
+        </div>
+
+        <!-- Floating Stop Button while Reading -->
+        <div id="table-play-bar" class="hidden mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-xs">
+          <span id="table-play-title" class="text-[11px] font-bold text-amber-800 truncate">正在朗读...</span>
+          <button onclick="stopTableContinuous()" class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-700 font-bold active:scale-95 text-[11px] flex items-center gap-1">
+            <span>⏹</span> 停止朗读
+          </button>
+        </div>
+      </div>
+
+      <!-- Stepped Grid of Pure Numbers -->
+      <div class="bg-white rounded-2xl p-2 shadow-sm border border-amber-200/80">
+        <div class="flex items-center justify-between text-[10px] text-slate-400 mb-1 px-1">
+          <span>行 × 列 · 格内为乘积得数</span>
+          <span class="text-amber-600 font-medium">⚡ 点数字即读整句</span>
+        </div>
+        <div id="grid-mount" class="flex flex-col gap-1 w-full">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Muscle Memory Timed Quiz Mode (肌肉记忆冲关测验) -->
+    <section id="view-quiz" class="hidden space-y-2">
+      <!-- Quiz Setup Panel -->
+      <div id="quiz-config-card" class="bg-white rounded-2xl p-3.5 shadow-sm border border-amber-200/80 space-y-3">
+        <div class="text-center space-y-1">
+          <h2 class="text-base font-black text-slate-800 font-kuaile tracking-wider">🎯 乘法口诀肌肉记忆挑战</h2>
+          <p class="text-xs text-slate-500">
+            答题速度在 <span class="text-emerald-600 font-black font-num">&lt;2.0秒</span> 即达成大脑肌肉本能反应！
+          </p>
+        </div>
+
+        <!-- Challenge Mode Selector -->
+        <div class="grid grid-cols-2 gap-2 text-left">
+          <button type="button" onclick="selectQuizMode(10, this)" class="quiz-mode-pill p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/80 text-amber-900 transition active:scale-95">
+            <div class="text-xs font-black">🌟 10题日常打卡</div>
+            <div class="text-[10px] text-amber-700/80 font-medium mt-0.5">每日2分钟 · 培养节奏感</div>
+          </button>
+          <button type="button" onclick="selectQuizMode(20, this)" class="quiz-mode-pill p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 transition active:scale-95">
+            <div class="text-xs font-black">⚡ 20题速度特训</div>
+            <div class="text-[10px] text-slate-500 font-medium mt-0.5">强化反应 · 冲刺速度勋章</div>
+          </button>
+          <button type="button" onclick="selectQuizMode(45, this)" class="quiz-mode-pill p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 transition active:scale-95">
+            <div class="text-xs font-black">👑 45题终极通关</div>
+            <div class="text-[10px] text-slate-500 font-medium mt-0.5">九九全覆盖 · 不重复抽测</div>
+          </button>
+          <button type="button" onclick="selectQuizMode(0, this)" class="quiz-mode-pill p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 transition active:scale-95">
+            <div class="text-xs font-black">♾️ 极限无尽模式</div>
+            <div class="text-[10px] text-slate-500 font-medium mt-0.5">挑战个人最高连对记录</div>
+          </button>
+        </div>
+
+        <!-- Muscle Memory Criteria Hint -->
+        <div class="bg-amber-50/60 rounded-xl p-2.5 border border-amber-200/50 flex items-center justify-between text-[11px]">
+          <div class="flex items-center gap-1.5 text-slate-600">
+            <span class="text-base">⏱️</span>
+            <span>反应速度测定：</span>
+          </div>
+          <div class="flex items-center gap-1.5 font-bold font-num text-[10px]">
+            <span class="text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">&lt;2.0s 肌肉记忆</span>
+            <span class="text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">2-3.5s 熟练</span>
+            <span class="text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">&gt;3.5s 需多读</span>
+          </div>
+        </div>
+
+        <button onclick="startQuizChallenge()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-sm tracking-wider shadow-md shadow-orange-500/20 active:scale-[0.98] transition">
+          🚀 开始肌肉记忆挑战
+        </button>
+      </div>
+
+      <!-- Active Quiz Playground -->
+      <div id="quiz-active-card" class="hidden bg-white rounded-2xl p-3 shadow-sm border border-amber-200/80 space-y-2.5">
+        <!-- Top Status & Progress Bar -->
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <div class="flex items-center gap-1.5 font-bold">
+            <span id="quiz-progress-label" class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded-full font-num">
+              第 1 / 10 题
+            </span>
+            <span class="text-[11px] text-slate-500">连续对: <b id="quiz-combo-count" class="text-orange-600 font-num text-sm">0</b></span>
+          </div>
+          <div class="flex items-center gap-1 text-[11px]">
+            <span>本题反应:</span>
+            <span id="timer-live-label" class="font-mono font-black text-emerald-600 text-xs">0.0s</span>
+          </div>
+        </div>
+
+        <!-- Latency Gauge (Visual Muscle Memory Indicator) -->
+        <div class="space-y-0.5">
+          <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden p-0.5">
+            <div id="quiz-latency-bar" class="h-full bg-emerald-500 rounded-full w-0 transition-all duration-100"></div>
+          </div>
+          <div class="flex justify-between text-[9px] text-slate-400 font-mono px-0.5">
+            <span class="text-emerald-600 font-bold">0s 闪电</span>
+            <span class="text-amber-500">2.0s 肌肉记忆线</span>
+            <span class="text-rose-500">4.0s</span>
+          </div>
+        </div>
+
+        <!-- Question Formula Display -->
+        <div class="bg-gradient-to-b from-amber-50/70 to-orange-50/30 rounded-xl p-3 text-center border border-amber-100 relative">
+          <div class="flex items-center justify-center gap-2 text-3xl font-black font-num text-slate-800">
+            <span id="q-factor-a" class="text-amber-600">3</span>
+            <span class="text-slate-300">×</span>
+            <span id="q-factor-b" class="text-amber-600">7</span>
+            <span class="text-slate-300">=</span>
+            <span id="q-answer-box" class="w-14 h-10 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center text-amber-600 text-2xl font-black shadow-inner">
+              ?
+            </span>
+          </div>
+          <div id="quiz-live-feedback" class="text-xs font-bold min-h-[1.25rem] mt-1 text-slate-500">
+            听/看题目，直接敲击下方数字键盘
+          </div>
+        </div>
+
+        <!-- Mobile-first Ergonomic Big Numeric Keypad -->
+        <div class="grid grid-cols-3 gap-1.5 max-w-[320px] mx-auto pt-1">
+          <button onclick="inputKey(1)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">1</button>
+          <button onclick="inputKey(2)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">2</button>
+          <button onclick="inputKey(3)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">3</button>
+          <button onclick="inputKey(4)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">4</button>
+          <button onclick="inputKey(5)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">5</button>
+          <button onclick="inputKey(6)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">6</button>
+          <button onclick="inputKey(7)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">7</button>
+          <button onclick="inputKey(8)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">8</button>
+          <button onclick="inputKey(9)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">9</button>
+          <button onclick="deleteKey()" class="h-11 rounded-xl bg-slate-200/90 font-black text-sm text-slate-700 active:scale-95 shadow-xs">⌫ 退格</button>
+          <button onclick="inputKey(0)" class="h-11 rounded-xl bg-slate-50 border border-slate-200 font-num font-black text-xl text-slate-800 active:scale-95 active:bg-amber-100 shadow-xs">0</button>
+          <button onclick="submitKeyAnswer()" class="h-11 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 font-black text-sm text-white active:scale-95 shadow-xs">确定 OK</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <button onclick="repeatQuestionPromptVoice()" class="text-[11px] text-amber-700 font-bold bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200/60 active:scale-95">
+            🔊 重听题目
+          </button>
+          <button onclick="abortQuizChallenge()" class="text-[11px] text-slate-400 underline active:text-slate-600">
+            退出测验
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Medals & Trophy Cabinet (勋章墙与成就荣誉室) -->
+    <section id="view-medals" class="hidden space-y-2.5">
+      <!-- Player Profile Stats Card -->
+      <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-2xl p-3.5 text-white shadow-sm relative overflow-hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <div class="text-[10px] text-amber-100 font-bold">小战士肌肉记忆战绩</div>
+            <div class="text-lg font-black font-kuaile mt-0.5 flex items-center gap-1.5">
+              <span>口诀达人荣誉室</span>
+              <span id="player-rank-badge" class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-sans font-bold">新手上路</span>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-[10px] text-amber-100">已解锁勋章</div>
+            <div class="text-xl font-black font-num"><span id="unlocked-count">0</span> / 12</div>
+          </div>
+        </div>
+
+        <!-- Quantitative Milestones -->
+        <div class="grid grid-cols-4 gap-1.5 bg-black/15 rounded-xl p-2 mt-2 text-center text-white/90">
+          <div>
+            <div class="text-[9px] text-amber-100">连续练习</div>
+            <div class="text-xs font-black font-num mt-0.5"><span id="stat-streak-days">1</span> 天</div>
+          </div>
+          <div>
+            <div class="text-[9px] text-amber-100">累计答题</div>
+            <div class="text-xs font-black font-num mt-0.5"><span id="stat-total-q">0</span> 题</div>
+          </div>
+          <div>
+            <div class="text-[9px] text-amber-100">最快均速</div>
+            <div class="text-xs font-black font-num mt-0.5"><span id="stat-best-speed">-</span>s</div>
+          </div>
+          <div>
+            <div class="text-[9px] text-amber-100">肌肉记忆率</div>
+            <div class="text-xs font-black font-num mt-0.5"><span id="stat-reflex-rate">0</span>%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Storage Isolation Warning in Medals Room -->
+      <div class="bg-white rounded-xl p-2.5 border border-amber-200/90 shadow-xs flex items-center justify-between">
+        <div class="text-[11px] text-slate-600">
+          <span class="font-bold text-amber-800">📦 数据安全：</span>当前战绩保存在手机本地沙盒
+        </div>
+        <button onclick="openBackupModal()" class="text-[11px] text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-300 font-bold px-2 py-1 rounded-lg transition active:scale-95">
+          备份与换机同步
+        </button>
+      </div>
+
+      <!-- Filter Categories -->
+      <div class="flex gap-1 overflow-x-auto no-scrollbar text-xs font-bold text-slate-500">
+        <button onclick="filterBadges('all', this)" class="badge-tab-btn px-2.5 py-1 rounded-lg bg-amber-500 text-white shadow-xs shrink-0">全部勋章</button>
+        <button onclick="filterBadges('speed', this)" class="badge-tab-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 shrink-0">速度反应</button>
+        <button onclick="filterBadges('accuracy', this)" class="badge-tab-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 shrink-0">精准无误</button>
+        <button onclick="filterBadges('practice', this)" class="badge-tab-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 shrink-0">刻意练习</button>
+      </div>
+
+      <!-- Badges Grid Container -->
+      <div id="badges-container" class="grid grid-cols-2 gap-2 pb-6">
+        <!-- Rendered by JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Author Footer Branding (野生极客老文) -->
+  <footer class="w-full max-w-md mx-auto px-4 py-2 text-center shrink-0">
+    <div class="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 font-medium">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+      <span>作者：<strong class="text-slate-600 font-bold">野生极客老文</strong> 出品</span>
+      <span>·</span>
+      <span class="cursor-pointer text-amber-700 underline" onclick="openBackupModal()">数据备份指南</span>
+    </div>
+  </footer>
+
+  <!-- DATA BACKUP & RESTORE MODAL (换机数据导出与导入) -->
+  <div id="backup-sync-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-4.5 max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl space-y-3.5 transform scale-95 transition-transform duration-200">
+      
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xl">🔄</span>
+          <h3 class="text-sm font-black text-slate-800">换机备份与数据同步</h3>
+        </div>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600 text-lg leading-none p-1">✕</button>
+      </div>
+
+      <!-- Explanatory Alert Callout -->
+      <div class="bg-amber-50 border border-amber-200 rounded-2xl p-2.5 text-xs space-y-1">
+        <div class="font-bold text-amber-900 flex items-center gap-1">
+          <span>⚠️</span> 为什么需要换机备份？
+        </div>
+        <p class="text-[11px] text-amber-800/90 leading-relaxed">
+          为了保护隐私并支持公网万人秒开，本应用采用<strong>纯客户端本地沙盒存储</strong>。数据仅保存在当前微信或浏览器中。如果更换手机、给孩子换iPad或清空浏览器缓存，数据<strong>不会自动同步</strong>。
+        </p>
+      </div>
+
+      <!-- Tab: Export or Import -->
+      <div class="space-y-3">
+        <!-- 1. Export Code -->
+        <div class="space-y-1">
+          <label class="text-xs font-bold text-slate-700 flex items-center justify-between">
+            <span>1. 导出备份码 (当前战绩与勋章)</span>
+            <span id="export-copied-tip" class="text-[10px] text-emerald-600 font-bold hidden">已复制到剪贴板！</span>
+          </label>
+          <textarea id="export-code-box" readonly class="w-full h-16 bg-slate-50 border border-slate-200 rounded-xl p-2 font-mono text-[10px] text-slate-600 outline-none resize-none select-all"></textarea>
+          <button onclick="copyExportCode()" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs active:scale-95 transition flex items-center justify-center gap-1">
+            <span>📋</span> 一键复制备份码 (发给微信新设备)
+          </button>
+        </div>
+
+        <div class="border-t border-dashed border-slate-200 pt-2 space-y-1">
+          <!-- 2. Import Code -->
+          <label class="text-xs font-bold text-slate-700">
+            2. 在新手机上粘贴恢复
+          </label>
+          <textarea id="import-code-box" placeholder="在此粘贴之前复制的备份码..." class="w-full h-16 bg-white border border-slate-300 rounded-xl p-2 font-mono text-[10px] text-slate-700 outline-none resize-none focus:border-amber-500"></textarea>
+          <button onclick="applyImportCode()" class="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs active:scale-95 transition flex items-center justify-center gap-1">
+            <span>📥</span> 立即导入并恢复勋章数据
+          </button>
+        </div>
+      </div>
+
+      <div class="text-center pt-1">
+        <button onclick="closeBackupModal()" class="text-xs text-slate-400 underline">关闭返回</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quiz Result & Settlement Modal -->
+  <div id="quiz-result-modal" class="fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-3 opacity-0 pointer-events-none transition-opacity duration-200">
+    <div class="bg-white rounded-3xl w-full max-w-sm p-4 max-h-[90vh] overflow-y-auto no-scrollbar shadow-2xl space-y-3 transform scale-95 transition-transform duration-200">
+      
+      <!-- Top Trophy Graphics -->
+      <div class="text-center space-y-1">
+        <div id="result-medal-emoji" class="text-5xl animate-bounce">🏆</div>
+        <h3 id="result-title-grade" class="text-xl font-black text-slate-800 font-kuaile">肌肉记忆达成！</h3>
+        <p id="result-eval-text" class="text-xs text-amber-600 font-bold">大脑已经形成条件反射，太厉害了！</p>
+      </div>
+
+      <!-- Score & Metrics Dashboard -->
+      <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200/80 grid grid-cols-3 gap-1 text-center">
+        <div>
+          <div class="text-[10px] text-slate-400 font-bold">最终得分</div>
+          <div class="text-xl font-black font-num text-amber-600" id="res-score">100</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400 font-bold">平均每题速度</div>
+          <div class="text-xl font-black font-num text-slate-800" id="res-avg-speed">1.4s</div>
+        </div>
+        <div>
+          <div class="text-[10px] text-slate-400 font-bold">正确率</div>
+          <div class="text-xl font-black font-num text-emerald-600" id="res-accuracy">100%</div>
+        </div>
+      </div>
+
+      <!-- Newly Unlocked Badges Pop section -->
+      <div id="new-badges-award-box" class="hidden bg-gradient-to-r from-amber-100 to-yellow-100 rounded-2xl p-2.5 border-2 border-yellow-400 text-center space-y-1">
+        <div class="text-xs font-black text-amber-900 flex items-center justify-center gap-1">
+          <span>✨</span> 新获得勋章！ <span>✨</span>
+        </div>
+        <div id="new-badges-list" class="flex flex-wrap items-center justify-center gap-2 pt-1">
+          <!-- Dynamically inserted badges -->
+        </div>
+      </div>
+
+      <!-- Question Review (Mistakes & Latency Warning > 3s) -->
+      <div id="review-wrapper" class="space-y-1.5 text-left">
+        <div class="text-xs font-bold text-slate-700 flex items-center justify-between">
+          <span>📝 重点强化复习项 (错题与迟疑题):</span>
+          <span id="review-count-pill" class="text-[10px] bg-rose-100 text-rose-700 px-1.5 py-0.2 rounded-full">0 项</span>
+        </div>
+        <div id="review-items-list" class="space-y-1 max-h-36 overflow-y-auto no-scrollbar text-xs">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Modal Footer Action Buttons -->
+      <div class="grid grid-cols-2 gap-2 pt-1">
+        <button onclick="closeResultModalAndReplay()" class="py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold text-xs active:scale-95 shadow-xs">
+          再练一次
+        </button>
+        <button onclick="closeResultModalGoMedals()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 border border-slate-200">
+          查看勋章墙
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /**
+     * @file 九九乘法口诀肌肉记忆特训营
+     * @author 野生极客老文
+     * @license MIT
+     */
+
+    /* =========================================================
+       1. CHINESE MULTIPLICATION DATA AND SPEECH DICTIONARY
+       ========================================================= */
+    const CHN_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九'];
+    const PY_LOOKUP = {
+      '一': 'yī', '二': 'èr', '三': 'sān', '四': 'sì', '五': 'wǔ',
+      '六': 'liù', '七': 'qī', '八': 'bā', '九': 'jiǔ',
+      '得': 'dé', '十': 'shí'
+    };
+
+    function computeFormula(a, b) {
+      const min = Math.min(a, b);
+      const max = Math.max(a, b);
+      const prod = min * max;
+
+      const preTxt = CHN_DIGITS[min] + CHN_DIGITS[max];
+      const prePy = PY_LOOKUP[CHN_DIGITS[min]] + ' ' + PY_LOOKUP[CHN_DIGITS[max]];
+
+      let phrase = '';
+      let pinyin = '';
+
+      if (prod < 10) {
+        phrase = preTxt + '得' + CHN_DIGITS[prod];
+        pinyin = prePy + ' dé ' + PY_LOOKUP[CHN_DIGITS[prod]];
+      } else if (prod === 10) {
+        phrase = preTxt + '一十';
+        pinyin = prePy + ' yī shí';
+      } else {
+        const tens = Math.floor(prod / 10);
+        const ones = prod % 10;
+        let tStr = (tens === 1 ? '一十' : CHN_DIGITS[tens] + '十') + (ones === 0 ? '' : CHN_DIGITS[ones]);
+        let pyStr = (tens === 1 ? 'yī shí' : PY_LOOKUP[CHN_DIGITS[tens]] + ' shí') + (ones === 0 ? '' : ' ' + PY_LOOKUP[CHN_DIGITS[ones]]);
+        phrase = preTxt + tStr;
+        pinyin = prePy + ' ' + pyStr;
+      }
+
+      return {
+        a: min,
+        b: max,
+        prod: prod,
+        key: `${min}x${max}`,
+        phrase: phrase,
+        pinyin: pinyin,
+        equation: `${min} × ${max} = ${prod}`
+      };
+    }
+
+    const ALL_45_FORMULAS = [];
+    const FORMULA_MAP = {};
+    for (let i = 1; i <= 9; i++) {
+      for (let j = 1; j <= i; j++) {
+        const f = computeFormula(j, i);
+        ALL_45_FORMULAS.push(f);
+        FORMULA_MAP[f.key] = f;
+      }
+    }
+
+    let cachedChineseVoice = null;
+    function initSpeechEngine() {
+      if (!('speechSynthesis' in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      cachedChineseVoice = voices.find(v => v.lang === 'zh-CN' || v.lang === 'zh_CN' || v.lang.startsWith('zh')) || null;
+    }
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = initSpeechEngine;
+      initSpeechEngine();
+    }
+
+    function speakImmediate(text, onComplete) {
+      if (!('speechSynthesis' in window)) {
+        if (typeof onComplete === 'function') onComplete();
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 1.0;
+      u.pitch = 1.05;
+      if (cachedChineseVoice) u.voice = cachedChineseVoice;
+
+      u.onend = () => { if (typeof onComplete === 'function') onComplete(); };
+      u.onerror = () => { if (typeof onComplete === 'function') onComplete(); };
+
+      window.speechSynthesis.speak(u);
+    }
+
+    /* =========================================================
+       2. MUSCLE MEMORY BADGE REWARDS & STORAGE MECHANISMS
+       ========================================================= */
+    const BADGES = [
+      {
+        id: 'speed_lightning',
+        category: 'speed',
+        icon: '⚡',
+        name: '闪电侠',
+        desc: '单次测验平均答题速度 < 1.5 秒',
+        condition: '速度 < 1.5s',
+        check: (stats, current) => current && current.avgSpeed < 1.5 && current.accuracy >= 90
+      },
+      {
+        id: 'speed_sonic',
+        category: 'speed',
+        icon: '🌪️',
+        name: '音速神童',
+        desc: '单次测验平均答题速度 < 2.0 秒 (肌肉记忆线)',
+        condition: '速度 < 2.0s',
+        check: (stats, current) => current && current.avgSpeed < 2.0 && current.accuracy >= 80
+      },
+      {
+        id: 'speed_ten_fast',
+        category: 'speed',
+        icon: '🏎️',
+        name: '疾风骤雨',
+        desc: '连续答对 10 道题且每题均在 2 秒内',
+        condition: '连对10题极速',
+        check: (stats, current) => current && current.fastStreak >= 10
+      },
+      {
+        id: 'acc_hundred',
+        category: 'accuracy',
+        icon: '🎯',
+        name: '百发百中',
+        desc: '完成一次测验并取得 100 分满分',
+        condition: '100% 正确率',
+        check: (stats, current) => current && current.score === 100
+      },
+      {
+        id: 'acc_mastery',
+        category: 'accuracy',
+        icon: '👁️',
+        name: '火眼金睛',
+        desc: '在 20 题或 45 题大测验中正确率达到 95% 以上',
+        condition: '长测验 ≥ 95%',
+        check: (stats, current) => current && current.totalQ >= 20 && current.accuracy >= 95
+      },
+      {
+        id: 'acc_no_hesitation',
+        category: 'accuracy',
+        icon: '🛡️',
+        name: '零失误铜墙',
+        desc: '没有一题答错且未出现 4 秒以上长思考',
+        condition: '无错题 + 无迟疑',
+        check: (stats, current) => current && current.mistakes === 0 && current.slowCount === 0 && current.totalQ >= 10
+      },
+      {
+        id: 'prac_first_step',
+        category: 'practice',
+        icon: '🌱',
+        name: '初试啼声',
+        desc: '完成你的第一次口诀冲关测验',
+        condition: '完成首测',
+        check: (stats) => stats.totalTestsCompleted >= 1
+      },
+      {
+        id: 'prac_century',
+        category: 'practice',
+        icon: '⚔️',
+        name: '百题斩',
+        desc: '累计完成 100 道乘法口诀题目练习',
+        condition: '累计完成 100 题',
+        check: (stats) => stats.totalQuestionsAnswered >= 100
+      },
+      {
+        id: 'prac_three_hundred',
+        category: 'practice',
+        icon: '🌋',
+        name: '题海宗师',
+        desc: '累计完成 300 道题目刻意练习',
+        condition: '累计完成 300 题',
+        check: (stats) => stats.totalQuestionsAnswered >= 300
+      },
+      {
+        id: 'prac_streak_3',
+        category: 'practice',
+        icon: '🔥',
+        name: '持之以恒',
+        desc: '连续 3 天打卡进行乘法口诀测验',
+        condition: '连续练习 3 天',
+        check: (stats) => stats.streakDays >= 3
+      },
+      {
+        id: 'prac_streak_7',
+        category: 'practice',
+        icon: '📅',
+        name: '习惯成自然',
+        desc: '连续 7 天不间断练习口诀',
+        condition: '连续练习 7 天',
+        check: (stats) => stats.streakDays >= 7
+      },
+      {
+        id: 'supreme_muscle_memory',
+        category: 'speed',
+        icon: '👑',
+        name: '九九乘法大宗师',
+        desc: '通关 45 题全口诀测试，满分 100 且平均速度 < 1.8 秒',
+        condition: '45题全满分且 < 1.8s',
+        check: (stats, current) => current && current.totalQ === 45 && current.score === 100 && current.avgSpeed < 1.8
+      }
+    ];
+
+    const STORAGE_KEY = 'MULT_APP_MUSCLE_MEMORY_V1';
+
+    function loadSavedStats() {
+      const defaultData = {
+        totalTestsCompleted: 0,
+        totalQuestionsAnswered: 0,
+        streakDays: 1,
+        lastActiveDate: new Date().toISOString().slice(0, 10),
+        bestAvgSpeed: null,
+        muscleMemoryCount: 0,
+        unlockedBadges: {}
+      };
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultData;
+        const parsed = JSON.parse(raw);
+        return { ...defaultData, ...parsed };
+      } catch (e) {
+        return defaultData;
+      }
+    }
+
+    function saveStats(stats) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+      } catch (e) {}
+    }
+
+    let userStats = loadSavedStats();
+
+    function checkDayStreak() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (userStats.lastActiveDate !== today) {
+        const last = new Date(userStats.lastActiveDate);
+        const now = new Date(today);
+        const diffDays = Math.round((now - last) / (1000 * 60 * 60 * 24));
+        if (diffDays === 1) {
+          userStats.streakDays += 1;
+        } else if (diffDays > 1) {
+          userStats.streakDays = 1;
+        }
+        userStats.lastActiveDate = today;
+        saveStats(userStats);
+      }
+    }
+    checkDayStreak();
+
+    /* =========================================================
+       2.1 GEEK DATA BACKUP & SYNC CODE (换机同步引擎)
+       ========================================================= */
+    function openBackupModal() {
+      stopTableContinuous();
+      const code = btoa(encodeURIComponent(JSON.stringify(userStats)));
+      document.getElementById('export-code-box').value = code;
+      document.getElementById('import-code-box').value = '';
+      document.getElementById('export-copied-tip').classList.add('hidden');
+
+      const modal = document.getElementById('backup-sync-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.querySelector('div').classList.remove('scale-95');
+    }
+
+    function closeBackupModal() {
+      const modal = document.getElementById('backup-sync-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.querySelector('div').classList.add('scale-95');
+    }
+
+    function copyExportCode() {
+      const codeBox = document.getElementById('export-code-box');
+      codeBox.select();
+      codeBox.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        const tip = document.getElementById('export-copied-tip');
+        tip.classList.remove('hidden');
+        setTimeout(() => tip.classList.add('hidden'), 2500);
+      } catch (err) {}
+    }
+
+    function applyImportCode() {
+      const importVal = document.getElementById('import-code-box').value.trim();
+      if (!importVal) {
+        alert('请先粘贴备份码！');
+        return;
+      }
+      try {
+        const jsonStr = decodeURIComponent(atob(importVal));
+        const imported = JSON.parse(jsonStr);
+        if (typeof imported !== 'object' || imported === null || !imported.unlockedBadges) {
+          throw new Error('格式不符合要求');
+        }
+
+        userStats = { ...userStats, ...imported };
+        saveStats(userStats);
+        refreshMedalsWallUI();
+        alert('🎉 恭喜！战绩与勋章已成功恢复到当前设备！');
+        closeBackupModal();
+      } catch (e) {
+        alert('❌ 备份码无效或已损坏，请确保完整复制了上一台设备的备份代码！');
+      }
+    }
+
+    /* =========================================================
+       3. STEPPED PURE-NUMBERS TABLE WITH NATURAL PAUSE ENGINE
+       ========================================================= */
+    let currentActiveFormula = ALL_45_FORMULAS[0];
+    let isTableContinuousActive = false;
+    let tableReadQueue = [];
+    let tablePauseTimer = null;
+
+    function renderTableSteppedGrid() {
+      const mount = document.getElementById('grid-mount');
+      mount.innerHTML = '';
+
+      for (let i = 1; i <= 9; i++) {
+        const rowWrap = document.createElement('div');
+        rowWrap.className = 'flex items-center gap-1 w-full';
+
+        const header = document.createElement('div');
+        header.className = 'w-4 h-7 flex items-center justify-center font-num font-black text-xs text-amber-800/60 shrink-0';
+        header.textContent = i;
+        rowWrap.appendChild(header);
+
+        const cellsWrap = document.createElement('div');
+        cellsWrap.className = 'flex-1 flex gap-1';
+
+        for (let j = 1; j <= i; j++) {
+          const item = FORMULA_MAP[`${j}x${i}`];
+          const btn = document.createElement('button');
+          btn.id = `cell-btn-${j}-${i}`;
+          btn.className = 'num-cell flex-1 h-8 rounded-lg border border-amber-200/90 bg-gradient-to-b from-white to-amber-50/60 font-num font-extrabold text-sm text-slate-800 flex items-center justify-center shadow-xs cursor-pointer';
+          btn.textContent = item.prod;
+
+          btn.onclick = () => {
+            stopTableContinuous();
+            selectCellAndSpeak(item);
+          };
+
+          cellsWrap.appendChild(btn);
+        }
+
+        rowWrap.appendChild(cellsWrap);
+        mount.appendChild(rowWrap);
+      }
+    }
+
+    function selectCellAndSpeak(item) {
+      currentActiveFormula = item;
+      clearCellHighlights();
+      const cell = document.getElementById(`cell-btn-${item.a}-${item.b}`);
+      if (cell) cell.classList.add('active-reading');
+
+      document.getElementById('banner-pinyin').textContent = item.pinyin;
+      document.getElementById('banner-phrase').textContent = item.phrase;
+      document.getElementById('banner-equation').textContent = item.equation;
+      document.getElementById('banner-status-tag').textContent = '即点即读';
+
+      speakImmediate(item.phrase);
+    }
+
+    function clearCellHighlights() {
+      document.querySelectorAll('.num-cell').forEach(el => el.classList.remove('active-reading'));
+    }
+
+    function replayCurrentCell() {
+      stopTableContinuous();
+      selectCellAndSpeak(currentActiveFormula);
+    }
+
+    function startTableContinuous(items, title) {
+      stopTableContinuous();
+      isTableContinuousActive = true;
+      tableReadQueue = [...items];
+
+      document.getElementById('table-play-bar').classList.remove('hidden');
+      document.getElementById('table-play-title').textContent = title;
+
+      playNextQueuedSentence();
+    }
+
+    function playNextQueuedSentence() {
+      if (!isTableContinuousActive) return;
+
+      if (tableReadQueue.length === 0) {
+        stopTableContinuous();
+        document.getElementById('banner-status-tag').textContent = '朗读完成';
+        return;
+      }
+
+      const item = tableReadQueue.shift();
+      currentActiveFormula = item;
+      clearCellHighlights();
+      const cell = document.getElementById(`cell-btn-${item.a}-${item.b}`);
+      if (cell) cell.classList.add('active-reading');
+
+      document.getElementById('banner-pinyin').textContent = item.pinyin;
+      document.getElementById('banner-phrase').textContent = item.phrase;
+      document.getElementById('banner-equation').textContent = item.equation;
+      document.getElementById('banner-status-tag').textContent = '连读中';
+
+      speakImmediate(item.phrase, () => {
+        if (!isTableContinuousActive) return;
+
+        if (tableReadQueue.length > 0) {
+          const pauseMs = parseInt(document.getElementById('select-read-delay').value, 10);
+          showRhythmBreathingBar(pauseMs, () => {
+            playNextQueuedSentence();
+          });
+        } else {
+          stopTableContinuous();
+          document.getElementById('banner-status-tag').textContent = '全部读毕';
+        }
+      });
+    }
+
+    function showRhythmBreathingBar(durationMs, onDone) {
+      const wrap = document.getElementById('table-pause-indicator');
+      const bar = document.getElementById('table-pause-bar');
+      const label = document.getElementById('table-pause-sec');
+      wrap.classList.remove('hidden');
+      bar.style.width = '0%';
+
+      const start = Date.now();
+      clearInterval(tablePauseTimer);
+      tablePauseTimer = setInterval(() => {
+        if (!isTableContinuousActive) {
+          clearInterval(tablePauseTimer);
+          return;
+        }
+        const elapsed = Date.now() - start;
+        const pct = Math.min(100, (elapsed / durationMs) * 100);
+        bar.style.width = `${pct}%`;
+        label.textContent = `${Math.max(0, (durationMs - elapsed) / 1000).toFixed(1)}s`;
+
+        if (elapsed >= durationMs) {
+          clearInterval(tablePauseTimer);
+          wrap.classList.add('hidden');
+          onDone();
+        }
+      }, 30);
+    }
+
+    function stopTableContinuous() {
+      isTableContinuousActive = false;
+      tableReadQueue = [];
+      clearInterval(tablePauseTimer);
+      const wrap = document.getElementById('table-pause-indicator');
+      if (wrap) wrap.classList.add('hidden');
+      const bar = document.getElementById('table-play-bar');
+      if (bar) bar.classList.add('hidden');
+      clearCellHighlights();
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('banner-status-tag').textContent = '已就绪';
+    }
+
+    function readRowTable(r) {
+      const items = [];
+      for (let c = 1; c <= r; c++) {
+        items.push(FORMULA_MAP[`${c}x${r}`]);
+      }
+      startTableContinuous(items, `朗读第 ${r} 行口诀 (带呼吸停顿)`);
+    }
+
+    function readFullTableAll() {
+      startTableContinuous(ALL_45_FORMULAS, '全表45句连续伴读 (带呼吸停顿)');
+    }
+
+    /* =========================================================
+       4. MUSCLE MEMORY TIMED QUIZ CONTROLLER
+       ========================================================= */
+    let selectedQuizLimit = 10;
+    let quizQuestionsList = [];
+    let currentQuestionIdx = 0;
+    let quizInputBuffer = '';
+    let quizComboStreak = 0;
+    let maxFastStreakSession = 0;
+
+    let questionStartTime = 0;
+    let questionTimerInterval = null;
+    let currentQuestionLatency = 0;
+
+    let sessionResults = {
+      totalQuestions: 0,
+      correctCount: 0,
+      latencies: [],
+      mistakes: [],
+      slowItems: []
+    };
+
+    function selectQuizMode(limit, btn) {
+      selectedQuizLimit = limit;
+      document.querySelectorAll('.quiz-mode-pill').forEach(b => {
+        b.className = 'quiz-mode-pill p-2.5 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 transition active:scale-95';
+      });
+      btn.className = 'quiz-mode-pill p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/80 text-amber-900 transition active:scale-95';
+    }
+
+    function startQuizChallenge() {
+      stopTableContinuous();
+      document.getElementById('quiz-config-card').classList.add('hidden');
+      document.getElementById('quiz-active-card').classList.remove('hidden');
+
+      let pool = [...ALL_45_FORMULAS];
+      pool.sort(() => Math.random() - 0.5);
+
+      if (selectedQuizLimit === 10) {
+        quizQuestionsList = pool.slice(0, 10);
+      } else if (selectedQuizLimit === 20) {
+        quizQuestionsList = pool.slice(0, 20);
+      } else if (selectedQuizLimit === 45) {
+        quizQuestionsList = pool;
+      } else {
+        quizQuestionsList = pool;
+      }
+
+      currentQuestionIdx = 0;
+      quizComboStreak = 0;
+      maxFastStreakSession = 0;
+      sessionResults = {
+        totalQuestions: 0,
+        correctCount: 0,
+        latencies: [],
+        mistakes: [],
+        slowItems: []
+      };
+
+      document.getElementById('quiz-combo-count').textContent = '0';
+      loadQuizQuestion();
+    }
+
+    function loadQuizQuestion() {
+      quizInputBuffer = '';
+      document.getElementById('q-answer-box').textContent = '?';
+      document.getElementById('q-answer-box').className = 'w-14 h-10 bg-white border-2 border-dashed border-amber-400 rounded-xl flex items-center justify-center text-amber-600 text-2xl font-black shadow-inner';
+      document.getElementById('quiz-live-feedback').textContent = '按下方键盘快速作答';
+      document.getElementById('quiz-live-feedback').className = 'text-xs font-bold min-h-[1.25rem] mt-1 text-slate-500';
+
+      const q = quizQuestionsList[currentQuestionIdx];
+      document.getElementById('q-factor-a').textContent = q.a;
+      document.getElementById('q-factor-b').textContent = q.b;
+
+      const totalTxt = selectedQuizLimit > 0 ? selectedQuizLimit : '∞';
+      document.getElementById('quiz-progress-label').textContent = `第 ${currentQuestionIdx + 1} / ${totalTxt} 题`;
+
+      questionStartTime = performance.now();
+      clearInterval(questionTimerInterval);
+      updateLatencyUI(0);
+
+      questionTimerInterval = setInterval(() => {
+        const sec = (performance.now() - questionStartTime) / 1000;
+        updateLatencyUI(sec);
+      }, 50);
+
+      speakImmediate(`${CHN_DIGITS[q.a]}乘以${CHN_DIGITS[q.b]}`);
+    }
+
+    function updateLatencyUI(sec) {
+      currentQuestionLatency = sec;
+      const label = document.getElementById('timer-live-label');
+      const bar = document.getElementById('quiz-latency-bar');
+      label.textContent = `${sec.toFixed(1)}s`;
+
+      const pct = Math.min(100, (sec / 4.0) * 100);
+      bar.style.width = `${pct}%`;
+
+      if (sec < 2.0) {
+        label.className = 'font-mono font-black text-emerald-600 text-xs';
+        bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-75';
+      } else if (sec < 3.5) {
+        label.className = 'font-mono font-black text-amber-500 text-xs';
+        bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-75';
+      } else {
+        label.className = 'font-mono font-black text-rose-600 text-xs';
+        bar.className = 'h-full bg-rose-500 rounded-full transition-all duration-75';
+      }
+    }
+
+    function repeatQuestionPromptVoice() {
+      const q = quizQuestionsList[currentQuestionIdx];
+      speakImmediate(`${CHN_DIGITS[q.a]}乘以${CHN_DIGITS[q.b]}等于多少？`);
+    }
+
+    function inputKey(num) {
+      if (quizInputBuffer.length >= 2) return;
+      quizInputBuffer += num.toString();
+      document.getElementById('q-answer-box').textContent = quizInputBuffer;
+    }
+
+    function deleteKey() {
+      quizInputBuffer = quizInputBuffer.slice(0, -1);
+      document.getElementById('q-answer-box').textContent = quizInputBuffer.length ? quizInputBuffer : '?';
+    }
+
+    function submitKeyAnswer() {
+      if (!quizInputBuffer) return;
+      clearInterval(questionTimerInterval);
+
+      const latency = (performance.now() - questionStartTime) / 1000;
+      const userAns = parseInt(quizInputBuffer, 10);
+      const q = quizQuestionsList[currentQuestionIdx];
+      const isCorrect = (userAns === q.prod);
+
+      sessionResults.totalQuestions += 1;
+      sessionResults.latencies.push(latency);
+
+      const feedback = document.getElementById('quiz-live-feedback');
+      const slot = document.getElementById('q-answer-box');
+
+      if (isCorrect) {
+        sessionResults.correctCount += 1;
+        quizComboStreak += 1;
+        document.getElementById('quiz-combo-count').textContent = quizComboStreak;
+
+        if (latency < 2.0) {
+          userStats.muscleMemoryCount += 1;
+          if (quizComboStreak > maxFastStreakSession) {
+            maxFastStreakSession = quizComboStreak;
+          }
+        }
+
+        slot.className = 'w-14 h-10 bg-emerald-100 border-2 border-emerald-500 rounded-xl flex items-center justify-center text-emerald-700 text-2xl font-black';
+        
+        let speedText = latency < 2.0 ? '⚡ 肌肉记忆达成!' : (latency < 3.5 ? '👍 反应良好' : '稍有迟疑');
+        feedback.innerHTML = `<span class="text-emerald-600 font-bold">🎉 正确！${speedText} (${latency.toFixed(1)}s)</span>`;
+        speakImmediate(q.phrase);
+
+        if (latency >= 3.0) {
+          sessionResults.slowItems.push({ ...q, latency: latency });
+        }
+      } else {
+        quizComboStreak = 0;
+        document.getElementById('quiz-combo-count').textContent = '0';
+        slot.className = 'w-14 h-10 bg-rose-100 border-2 border-rose-500 rounded-xl flex items-center justify-center text-rose-600 text-2xl font-black';
+        feedback.innerHTML = `<span class="text-rose-600 font-bold">❌ 记错啦，是：${q.phrase}</span>`;
+        sessionResults.mistakes.push({ ...q, yourAns: userAns, latency: latency });
+        speakImmediate(`不对哦，${q.phrase}`);
+      }
+
+      setTimeout(() => {
+        currentQuestionIdx++;
+        if (selectedQuizLimit > 0 && currentQuestionIdx >= selectedQuizLimit) {
+          finishQuizAndCelebrate();
+        } else {
+          if (currentQuestionIdx >= quizQuestionsList.length) {
+            quizQuestionsList.sort(() => Math.random() - 0.5);
+            currentQuestionIdx = 0;
+          }
+          loadQuizQuestion();
+        }
+      }, 1100);
+    }
+
+    function abortQuizChallenge() {
+      clearInterval(questionTimerInterval);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      document.getElementById('quiz-active-card').classList.add('hidden');
+      document.getElementById('quiz-config-card').classList.remove('hidden');
+    }
+
+    /* =========================================================
+       5. SETTLEMENT DASHBOARD & BADGES UNLOCK ENGINE
+       ========================================================= */
+    function finishQuizAndCelebrate() {
+      clearInterval(questionTimerInterval);
+
+      const totalQ = sessionResults.totalQuestions;
+      const correct = sessionResults.correctCount;
+      const score = Math.round((correct / totalQ) * 100);
+      const sumLatency = sessionResults.latencies.reduce((a, b) => a + b, 0);
+      const avgSpeed = totalQ > 0 ? (sumLatency / totalQ) : 0;
+      const accuracy = totalQ > 0 ? Math.round((correct / totalQ) * 100) : 0;
+
+      userStats.totalTestsCompleted += 1;
+      userStats.totalQuestionsAnswered += totalQ;
+      if (userStats.bestAvgSpeed === null || avgSpeed < userStats.bestAvgSpeed) {
+        userStats.bestAvgSpeed = parseFloat(avgSpeed.toFixed(1));
+      }
+      saveStats(userStats);
+
+      const currentRunContext = {
+        totalQ: totalQ,
+        score: score,
+        accuracy: accuracy,
+        avgSpeed: avgSpeed,
+        mistakes: sessionResults.mistakes.length,
+        slowCount: sessionResults.slowItems.length,
+        fastStreak: maxFastStreakSession
+      };
+
+      const newlyUnlocked = [];
+      BADGES.forEach(badge => {
+        if (!userStats.unlockedBadges[badge.id]) {
+          if (badge.check(userStats, currentRunContext)) {
+            userStats.unlockedBadges[badge.id] = new Date().toISOString();
+            newlyUnlocked.push(badge);
+          }
+        }
+      });
+      saveStats(userStats);
+
+      document.getElementById('res-score').textContent = score;
+      document.getElementById('res-avg-speed').textContent = `${avgSpeed.toFixed(1)}s`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+
+      const titleGrade = document.getElementById('result-title-grade');
+      const evalText = document.getElementById('result-eval-text');
+      const medalEmoji = document.getElementById('result-medal-emoji');
+
+      if (score === 100 && avgSpeed < 2.0) {
+        medalEmoji.textContent = '👑';
+        titleGrade.textContent = '🔥 肌肉记忆达成！';
+        evalText.textContent = '平均速度在 2 秒内且完全零失误，条件反射已就绪！';
+      } else if (score >= 90 && avgSpeed < 3.0) {
+        medalEmoji.textContent = '⚡';
+        titleGrade.textContent = '熟练掌握 · 表现出色！';
+        evalText.textContent = '反应速度非常敏捷，继续保持巩固大脑肌肉记忆！';
+      } else if (score >= 70) {
+        medalEmoji.textContent = '🌱';
+        titleGrade.textContent = '继续加油 · 稳步前进！';
+        evalText.textContent = '有些口诀稍有犹豫，建议在数字表模式多跟读几遍！';
+      } else {
+        medalEmoji.textContent = '💪';
+        titleGrade.textContent = '别气馁 · 多读多练！';
+        evalText.textContent = '先把错题大声读出来，肌肉记忆需要天天积累哦！';
+      }
+
+      if (score >= 80 && typeof confetti === 'function') {
+        confetti({
+          particleCount: 70,
+          spread: 60,
+          origin: { y: 0.6 }
+        });
+      }
+
+      const newBadgesBox = document.getElementById('new-badges-award-box');
+      const newBadgesList = document.getElementById('new-badges-list');
+      if (newlyUnlocked.length > 0) {
+        newBadgesBox.classList.remove('hidden');
+        newBadgesList.innerHTML = '';
+        newlyUnlocked.forEach(b => {
+          const bDiv = document.createElement('div');
+          bDiv.className = 'flex items-center gap-1 bg-white px-2 py-1 rounded-xl shadow-xs border border-amber-300';
+          bDiv.innerHTML = `<span class="text-lg">${b.icon}</span><span class="text-xs font-black text-amber-900">${b.name}</span>`;
+          newBadgesList.appendChild(bDiv);
+        });
+        speakImmediate('太棒啦！获得了新的勋章！');
+      } else {
+        newBadgesBox.classList.add('hidden');
+      }
+
+      const reviewBox = document.getElementById('review-items-list');
+      const reviewCountPill = document.getElementById('review-count-pill');
+      const allFocusItems = [...sessionResults.mistakes, ...sessionResults.slowItems];
+      reviewCountPill.textContent = `${allFocusItems.length} 项`;
+      reviewBox.innerHTML = '';
+
+      if (allFocusItems.length === 0) {
+        reviewBox.innerHTML = '<div class="text-center py-2 text-emerald-600 font-bold">🌟 太完美了！无任何错题或迟疑，全速通关！</div>';
+      } else {
+        allFocusItems.forEach(item => {
+          const isWrong = item.yourAns !== undefined;
+          const row = document.createElement('div');
+          row.className = `p-2 rounded-xl border flex items-center justify-between ${isWrong ? 'bg-rose-50 border-rose-200 text-rose-800' : 'bg-amber-50 border-amber-200 text-amber-900'}`;
+          row.innerHTML = `
+            <div>
+              <div class="font-bold">${item.a} × ${item.b} = ${item.prod} <span class="text-[11px] font-kuaile font-normal">(${item.phrase})</span></div>
+              <div class="text-[10px] opacity-80 mt-0.5">
+                ${isWrong ? `你误答了: ${item.yourAns}` : `思考用时: ${item.latency.toFixed(1)}秒 (偏慢)`}
+              </div>
+            </div>
+            <button onclick="speakImmediate('${item.phrase}')" class="px-2 py-1 rounded-lg bg-white shadow-xs text-xs font-bold shrink-0 border border-slate-200 active:scale-90">
+              🔊 读口诀
+            </button>
+          `;
+          reviewBox.appendChild(row);
+        });
+      }
+
+      const modal = document.getElementById('quiz-result-modal');
+      modal.classList.remove('opacity-0', 'pointer-events-none');
+      modal.querySelector('.bg-white').classList.remove('scale-95');
+
+      refreshMedalsWallUI();
+    }
+
+    function closeResultModalAndReplay() {
+      const modal = document.getElementById('quiz-result-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.querySelector('.bg-white').classList.add('scale-95');
+
+      document.getElementById('quiz-active-card').classList.add('hidden');
+      document.getElementById('quiz-config-card').classList.remove('hidden');
+      startQuizChallenge();
+    }
+
+    function closeResultModalGoMedals() {
+      const modal = document.getElementById('quiz-result-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.querySelector('.bg-white').classList.add('scale-95');
+
+      document.getElementById('quiz-active-card').classList.add('hidden');
+      document.getElementById('quiz-config-card').classList.remove('hidden');
+      switchMainTab('medals');
+    }
+
+    /* =========================================================
+       6. MEDALS CABINET & PROFILE PROGRESS RENDERING
+       ========================================================= */
+    let currentBadgeFilter = 'all';
+
+    function refreshMedalsWallUI() {
+      const unlockedIds = Object.keys(userStats.unlockedBadges || {});
+      const count = unlockedIds.length;
+      document.getElementById('unlocked-count').textContent = count;
+      document.getElementById('badge-total-dot').textContent = count;
+
+      document.getElementById('stat-streak-days').textContent = userStats.streakDays || 1;
+      document.getElementById('stat-total-q').textContent = userStats.totalQuestionsAnswered || 0;
+      document.getElementById('stat-best-speed').textContent = userStats.bestAvgSpeed !== null ? userStats.bestAvgSpeed : '-';
+
+      const reflexRate = userStats.totalQuestionsAnswered > 0
+        ? Math.round((userStats.muscleMemoryCount / userStats.totalQuestionsAnswered) * 100)
+        : 0;
+      document.getElementById('stat-reflex-rate').textContent = reflexRate;
+
+      const rankBadge = document.getElementById('player-rank-badge');
+      if (count >= 10) {
+        rankBadge.textContent = '🏆 肌肉记忆大师';
+      } else if (count >= 6) {
+        rankBadge.textContent = '⚡ 闪电快枪手';
+      } else if (count >= 3) {
+        rankBadge.textContent = '🎯 口诀先锋';
+      } else {
+        rankBadge.textContent = '🌱 初级小勇士';
+      }
+
+      const container = document.getElementById('badges-container');
+      container.innerHTML = '';
+
+      const filtered = BADGES.filter(b => currentBadgeFilter === 'all' || b.category === currentBadgeFilter);
+
+      filtered.forEach(badge => {
+        const isUnlocked = !!userStats.unlockedBadges[badge.id];
+        const unlockTime = isUnlocked ? new Date(userStats.unlockedBadges[badge.id]).toLocaleDateString() : null;
+
+        const card = document.createElement('div');
+        card.className = `p-3 rounded-2xl border transition-all flex flex-col justify-between text-left ${
+          isUnlocked
+            ? 'bg-gradient-to-br from-white via-amber-50/40 to-yellow-50/80 border-amber-300 shadow-sm unlocked-card'
+            : 'bg-slate-50 border-slate-200/90 opacity-60'
+        }`;
+
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between">
+              <span class="text-3xl filter ${isUnlocked ? 'drop-shadow' : 'grayscale'}">${badge.icon}</span>
+              <span class="text-[9px] font-bold px-2 py-0.5 rounded-full ${
+                isUnlocked ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-500'
+              }">
+                ${isUnlocked ? '已解锁' : '未解锁'}
+              </span>
+            </div>
+            <div class="font-black text-xs text-slate-800 mt-2 font-kuaile tracking-wide">${badge.name}</div>
+            <p class="text-[10px] text-slate-500 leading-tight mt-0.5">${badge.desc}</p>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between text-[9px]">
+            <span class="text-amber-700 font-semibold font-mono">${badge.condition}</span>
+            <span class="text-slate-400 font-mono">${unlockTime || '努力冲关中'}</span>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function filterBadges(category, btn) {
+      currentBadgeFilter = category;
+      document.querySelectorAll('.badge-tab-btn').forEach(b => {
+        b.className = 'badge-tab-btn px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-500 shrink-0';
+      });
+      btn.className = 'badge-tab-btn px-2.5 py-1 rounded-lg bg-amber-500 text-white shadow-xs shrink-0';
+      refreshMedalsWallUI();
+    }
+
+    /* =========================================================
+       7. MAIN NAVIGATION TAB SWITCHER
+       ========================================================= */
+    function switchMainTab(tab) {
+      stopTableContinuous();
+      const viewTable = document.getElementById('view-table');
+      const viewQuiz = document.getElementById('view-quiz');
+      const viewMedals = document.getElementById('view-medals');
+
+      const btnTable = document.getElementById('nav-btn-table');
+      const btnQuiz = document.getElementById('nav-btn-quiz');
+      const btnMedals = document.getElementById('nav-btn-medals');
+
+      const tabs = [
+        { id: 'table', view: viewTable, btn: btnTable },
+        { id: 'quiz', view: viewQuiz, btn: btnQuiz },
+        { id: 'medals', view: viewMedals, btn: btnMedals }
+      ];
+
+      tabs.forEach(t => {
+        if (t.id === tab) {
+          t.view.classList.remove('hidden');
+          t.btn.className = 'px-2.5 py-1 rounded-lg bg-white text-amber-700 shadow-sm transition';
+        } else {
+          t.view.classList.add('hidden');
+          t.btn.className = 'px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center gap-0.5';
+        }
+      });
+
+      if (tab === 'medals') {
+        refreshMedalsWallUI();
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderTableSteppedGrid();
+      selectCellAndSpeak(ALL_45_FORMULAS[0]);
+      refreshMedalsWallUI();
+    });
+  </script>
+</body>
+</html>
