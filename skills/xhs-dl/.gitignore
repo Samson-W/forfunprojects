@@ -1,0 +1,19 @@
+# 下载产物
+downloads/
+*.part
+
+# 批量输入与结果（可能含个人链接）
+links.txt
+result.csv
+retry.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 媒体文件（如需提交示例素材，可用 ! 单独放行）
+*.mp4
+*.srt
+*.jpg

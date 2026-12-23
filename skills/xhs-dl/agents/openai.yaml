@@ -1,0 +1,4 @@
+interface:
+  display_name: "xhs-dl（小红书视频下载）"
+  short_description: "从小红书分享链接下载视频、字幕和封面，支持批量与 JSON 输出"
+  default_prompt: "使用 $xhs-dl 下载这个小红书链接的视频和封面："

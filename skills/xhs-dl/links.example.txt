@@ -1,0 +1,6 @@
+# 每行一条：纯链接或整段分享文案都可以
+# 空行和以 # 开头的行会被忽略
+# 复制本文件为 links.txt 后再填入自己的链接：
+#   cp links.example.txt links.txt
+https://xhslink.cn/o/xxxxxxxx
+能吃上自媒体这碗饭的底层方法就在这了 https://xhslink.cn/o/yyyyyyyy
