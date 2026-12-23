@@ -25,7 +25,7 @@ python3 -c "import requests; print(requests.__version__)"
 
 ```bash
 # 分享文案
-python3 xhs_dl.py "能吃上自媒体这碗饭的底层方法就在这了 https://xhslink.cn/o/xxxx"
+python3 xhs_dl.py "示例分享文案标题 https://xhslink.cn/o/xxxx"
 
 # 只给链接
 python3 xhs_dl.py --url https://xhslink.cn/o/xxxx
@@ -48,10 +48,10 @@ python3 xhs_dl.py --json --url https://xhslink.cn/o/xxxx
 
 ```
 <用户下载目录>/
-├── 能吃上自媒体这碗饭的底层方法就在这了_6af0682d000000001603c4cc.mp4
-├── 能吃上自媒体这碗饭的底层方法就在这了_6af0682d000000001603c4cc.srt
-├── 能吃上自媒体这碗饭的底层方法就在这了_6af0682d000000001603c4cc.jpg
-└── 能吃上自媒体这碗饭的底层方法就在这了_6af0682d000000001603c4cc.md
+├── 示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.mp4
+├── 示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.srt
+├── 示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.jpg
+└── 示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.md
 ```
 
 - `.mp4`：h264 视频
@@ -63,10 +63,10 @@ python3 xhs_dl.py --json --url https://xhslink.cn/o/xxxx
 
 ```
 <用户下载目录>/
-├── 逼自己啃完这60页你的AI Agent就是顶级了_6aeb01f1000000001a028c73_01.jpg
-├── 逼自己啃完这60页你的AI Agent就是顶级了_6aeb01f1000000001a028c73_02.jpg
+├── 示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_01.jpg
+├── 示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_02.jpg
 ├── ...（_03 ~ _10）
-└── 逼自己啃完这60页你的AI Agent就是顶级了_6aeb01f1000000001a028c73.md
+└── 示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb.md
 ```
 
 - `_{序号}.jpg`：按页面顺序的图片，扩展名按实际文件头确定（`.jpg` / `.png` / `.webp` / `.gif`）
@@ -102,69 +102,68 @@ python3 xhs_dl.py --json --url https://xhslink.cn/o/xxxx
 
 ```markdown
 ---
-note_id: "6b28e8cd000000000901d5e2"
-note_url: "https://www.xiaohongshu.com/discovery/item/6b28e8cd000000000901d5e2"
-share_url: "https://xhslink.com/o/4EXODN72mwX"
+note_id: "aaaaaaaaaaaaaaaaaaaaaaaa"
+note_url: "https://www.xiaohongshu.com/discovery/item/aaaaaaaaaaaaaaaaaaaaaaaa"
+share_url: "https://xhslink.cn/o/xxxx"
 note_type: "video"
-title: "34岁程序员，失业一个多月..."
-desc: "34岁程序员，失业一个多月..."
-author_id: "6acfa5680000000005005403"
-author_name: "漂泊的人在北京"
-publish_time: "2026-12-21T16:52:29+08:00"
-publish_time_ms: 1797843149000
+title: "示例视频标题"
+desc: "示例正文：这是一条用于展示元数据字段的虚构笔记内容。"
+author_id: "cccccccccccccccccccccccc"
+author_name: "示例作者"
+publish_time: "2026-01-01T12:00:00+08:00"
+publish_time_ms: 1767240000000
 ip_location: null
-tags: ["北漂", "程序员", "失业再就业"]
-liked_count: 115
-collected_count: 24
-comment_count: 74
-share_count: 15
+tags: ["示例标签", "教程"]
+liked_count: 120
+collected_count: 35
+comment_count: 8
+share_count: 5
 duration_seconds: 65
 video_codec: "h264"
 video_width: 720
 video_height: 1280
 video_size_bytes: 12815934
 subtitle_language: "zh-CN"
-downloaded_at: "2026-12-24T02:00:22+08:00"
-video_file: "34岁程序员..._6b28e8cd000000000901d5e2.mp4"
-subtitle_file: "34岁程序员..._6b28e8cd000000000901d5e2.srt"
-cover_file: "34岁程序员..._6b28e8cd000000000901d5e2.jpg"
+downloaded_at: "2026-01-01T12:05:00+08:00"
+video_file: "示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.mp4"
+subtitle_file: "示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.srt"
+cover_file: "示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.jpg"
 ---
 
-# 34岁程序员，失业一个多月...
+# 示例视频标题
 
 ## 正文
-（完整正文）
+示例正文：这是一条用于展示元数据字段的虚构笔记内容。
 
 ## 标签
-- 北漂
-- 程序员
-- 失业再就业
+- 示例标签
+- 教程
 
 ## 文件
-- 视频：`...mp4`（12.2 MB）
-- 字幕：`...srt`（zh-CN）
-- 封面：`...jpg`
+- 视频：`示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.mp4`（12.2 MB）
+- 字幕：`示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.srt`（zh-CN）
+- 封面：`示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.jpg`
 ```
 
 图文示例（节选，视频字段为 `null`，完整字段同上）：
 
 ```yaml
-note_id: "6aeb01f1000000001a028c73"
-share_url: "https://xhslink.com/o/7903LVSFwTz"
+note_id: "bbbbbbbbbbbbbbbbbbbbbbbb"
+share_url: "https://xhslink.cn/o/yyyy"
 note_type: "normal"
-title: "逼自己啃完这60页你的AI Agent就是顶级了"
-liked_count: 2405
-collected_count: 3260
+title: "示例图文标题"
+liked_count: 260
+collected_count: 310
 duration_seconds: null
 video_codec: null
 video_file: null
 subtitle_file: null
-cover_file: "逼自己啃完这60页你的AI Agent就是顶级了_6aeb01f1000000001a028c73_01.jpg"
-image_count: 10
-image_files: ["逼自己啃完这60页你的AI Agent就是顶级了_6aeb01f1000000001a028c73_01.jpg", "..._02.jpg", "..._10.jpg"]
-image_widths: [1200, 1244, 1244, 1244, 1244, 1244, 1244, 1244, 1244, 1244]
-image_heights: [1600, 1660, 1660, 1660, 1660, 1660, 1660, 1660, 1660, 1660]
-image_total_bytes: 1800749
+cover_file: "示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_01.jpg"
+image_count: 4
+image_files: ["示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_01.jpg", "示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_02.jpg", "示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_03.jpg", "示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_04.jpg"]
+image_widths: [1200, 1200, 1200, 1200]
+image_heights: [1600, 1600, 1600, 1600]
+image_total_bytes: 720000
 ```
 
 `image_widths` / `image_heights` 是页面接口给出的原图尺寸；实际下载的图片可能被压缩到 1080 宽。
@@ -205,7 +204,7 @@ cp links.example.txt links.txt
 ```text
 # links.txt
 https://xhslink.cn/o/aaaa
-能吃上自媒体这碗饭的底层方法就在这了 https://xhslink.cn/o/bbbb
+示例分享文案标题 https://xhslink.cn/o/yyyy
 ```
 
 ```bash
@@ -275,10 +274,10 @@ python3 xhs_dl.py --json --url https://xhslink.cn/o/xxxx
 {
   "time": "2026-01-01 12:00:00",
   "input": "https://xhslink.cn/o/xxxx",
-  "note_id": "6af0682d000000001603c4cc",
-  "title": "示例标题",
+  "note_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+  "title": "示例视频标题",
   "status": "ok",
-  "file": "/home/user/Downloads/示例标题_6af0682d000000001603c4cc.mp4",
+  "file": "/home/user/Downloads/示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.mp4",
   "bytes": 45835688,
   "error": "",
   "media_type": "video",
@@ -290,15 +289,15 @@ python3 xhs_dl.py --json --url https://xhslink.cn/o/xxxx
 
 ```json
 {
-  "note_id": "6aeb01f1000000001a028c73",
-  "title": "逼自己啃完这60页你的AI Agent就是顶级了",
+  "note_id": "bbbbbbbbbbbbbbbbbbbbbbbb",
+  "title": "示例图文标题",
   "status": "ok",
-  "file": "/home/user/Downloads/..._01.jpg",
-  "bytes": 1800749,
+  "file": "/home/user/Downloads/示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_01.jpg",
+  "bytes": 720000,
   "error": "",
   "media_type": "image",
-  "image_count": 10,
-  "image_files": ["/home/user/Downloads/..._01.jpg", "..."],
+  "image_count": 4,
+  "image_files": ["/home/user/Downloads/示例图文标题_bbbbbbbbbbbbbbbbbbbbbbbb_01.jpg", "..."],
   "outdir": "/home/user/Downloads"
 }
 ```
@@ -319,10 +318,10 @@ python3 xhs_dl.py --json --file links.txt
     {
       "time": "2026-01-01 12:00:00",
       "input": "https://xhslink.cn/o/xxxx",
-      "note_id": "6af0682d000000001603c4cc",
-      "title": "示例标题",
+      "note_id": "aaaaaaaaaaaaaaaaaaaaaaaa",
+      "title": "示例视频标题",
       "status": "ok",
-      "file": "/home/user/Downloads/示例标题_6af0682d000000001603c4cc.mp4",
+      "file": "/home/user/Downloads/示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.mp4",
       "bytes": 45835688,
       "error": "",
       "media_type": "video"
@@ -370,7 +369,7 @@ python3 -c "import xhs_dl; print(xhs_dl.default_download_dir())"
 
 ```text
 time,input,note_id,title,status,file,bytes,error
-2026-01-01 12:00:00,https://xhslink.cn/o/aaaa,6af0682d000000001603c4cc,示例标题,ok,<下载目录>/示例标题_6af0682d000000001603c4cc.mp4,45835688,
+2026-01-01 12:00:00,https://xhslink.cn/o/xxxx,aaaaaaaaaaaaaaaaaaaaaaaa,示例视频标题,ok,<下载目录>/示例视频标题_aaaaaaaaaaaaaaaaaaaaaaaa.mp4,45835688,
 ```
 
 ## 退出码
