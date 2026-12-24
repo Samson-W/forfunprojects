@@ -13,19 +13,25 @@ import argparse
 import json
 import sys
 from collections import Counter
+from datetime import date
 from typing import Any
 
 try:
-    from lunar_python import Lunar, LunarYear
-except ImportError:
-    print(
-        "缺少依赖 lunar_python，请执行：python -m pip install lunar-python",
-        file=sys.stderr,
+    from calendar_engine import (
+        CalendarEngineError,
+        SUPPORTED_MAX_YEAR,
+        SUPPORTED_MIN_YEAR,
+        get_leap_month,
+        lunar_month_days,
+        lunar_to_solar,
     )
+    from share_copy import generate_fun_text
+except ImportError as exc:
+    print(str(exc), file=sys.stderr)
     raise SystemExit(1)
 
 DEFAULT_SEARCH_YEARS = 150
-MIN_YEAR, MAX_YEAR = 1, 9999
+MIN_YEAR, MAX_YEAR = SUPPORTED_MIN_YEAR, SUPPORTED_MAX_YEAR
 LUNAR_MONTHS = ["正", "二", "三", "四", "五", "六", "七", "八", "九", "十", "冬", "腊"]
 LUNAR_DAYS = [
     "初一", "初二", "初三", "初四", "初五", "初六", "初七", "初八", "初九", "初十",
@@ -38,27 +44,12 @@ class BirthdayQueryError(ValueError):
     """输入日期或查询范围错误。"""
 
 
-def lunar_to_solar(year: int, month: int, day: int, leap: bool = False) -> tuple[int, int, int]:
-    """农历转公历；lunar_python 用负数月份表示闰月。"""
-    lunar_month = -month if leap else month
-    solar = Lunar.fromYmd(year, lunar_month, day).getSolar()
-    return solar.getYear(), solar.getMonth(), solar.getDay()
-
-
 def lunar_date_cn(month: int, day: int, leap: bool = False) -> str:
     return f"{'闰' if leap else ''}{LUNAR_MONTHS[month - 1]}月{LUNAR_DAYS[day - 1]}"
 
 
 def lunar_month_label(month: int, leap: bool = False) -> str:
     return f"{'闰' if leap else ''}{LUNAR_MONTHS[month - 1]}月"
-
-
-def lunar_month_days(year: int, month: int, leap: bool = False) -> int | None:
-    target = -month if leap else month
-    for item in LunarYear.fromYear(year).getMonths():
-        if item.getMonth() == target:
-            return item.getDayCount()
-    return None
 
 
 def validate_request(year: int, month: int, day: int, years: int) -> None:
@@ -94,7 +85,7 @@ def resolve_birth_date(
                     f"已按普通月 {lunar_date_cn(month, day, False)} 计算。"
                 )
             else:
-                other_leap = LunarYear.fromYear(year).getLeapMonth()
+                other_leap = get_leap_month(year)
                 if other_leap:
                     extra = f"这一年闰的是{LUNAR_MONTHS[other_leap - 1]}月"
                 else:
@@ -121,28 +112,30 @@ def resolve_birth_date(
 
     try:
         base = lunar_to_solar(year, month, day, birth_leap)
-    except Exception as exc:
-        raise BirthdayQueryError(f"{year} 年出生农历日期转换失败。") from exc
+    except CalendarEngineError as exc:
+        raise BirthdayQueryError(
+            f"{year} 年出生农历日期无法转换为公历（可能超出历法支持范围）。"
+        ) from exc
     return base, birth_leap, fallback_message
 
 
 def build_share_text(years: int, matches: list[dict[str, Any]], status: str) -> str:
     if matches:
         years_text = "、".join(
-            f"{item['year']} 年（{item['yearOffset']} 岁）" for item in matches
+            f"{item['year']} 年（出生后第 {item['yearOffset']} 年）" for item in matches
         )
         return (
-            f"从出生算到 {years} 岁，我的农历生日和公历生日在 {years_text}撞在了同一天！"
+            f"从出生起往后查了 {years} 年，我的农历生日和公历生日在 {years_text}撞在了同一天！"
             "你的生日有没有这种巧合？把你的农历生日发我，我帮你查～"
         )
     if status == "INCOMPLETE":
         return (
-            f"从出生算到 {years} 岁，在我能算出来的年份里，"
+            f"从出生起往后查了 {years} 年，在我能算出来的年份里，"
             "农历生日和公历生日暂时没撞上，"
             "你的呢？把你的农历生日发我，我帮你查～"
         )
     return (
-        f"从出生算到 {years} 岁，我的农历生日和公历生日一次都没撞上，"
+        f"从出生起往后查了 {years} 年，我的农历生日和公历生日一次都没撞上，"
         "你的呢？把你的农历生日发我，我帮你查～"
     )
 
@@ -152,10 +145,25 @@ def query_birthday(
     month: int,
     day: int,
     leap: bool = False,
-    years: int = DEFAULT_SEARCH_YEARS,
+    years: int | None = None,
     leap_fallback: bool = False,
+    auto_extend: bool | None = None,
+    today: date | None = None,
 ) -> dict[str, Any]:
-    """核心业务函数：返回字典，不打印内容，便于 Flask/FastAPI 调用。"""
+    """核心业务函数：返回字典，不打印内容，便于 Flask/FastAPI 调用。
+
+    years 省略且 auto_extend 未显式设为 False 时，先搜索默认 150 年；
+    若这 150 年没有今天之后的重合，会继续逐年后查直到首次未来重合或到达 9999 年上限。
+    today 省略时使用本地当前日期；趣味文案只参考今天之后的下一场重合。
+    """
+    if years is None:
+        years = DEFAULT_SEARCH_YEARS
+        if auto_extend is None:
+            auto_extend = True
+    elif auto_extend is None:
+        auto_extend = False
+    if today is None:
+        today = date.today()
     validate_request(year, month, day, years)
     requested_leap = leap or leap_fallback
     base, birth_leap, fallback_message = resolve_birth_date(
@@ -166,25 +174,41 @@ def query_birthday(
     matches: list[dict[str, Any]] = []
     skipped_years: list[dict[str, str | int]] = []
     calculated_years = 0
+    searched_years = 0
+    next_birthday: dict[str, Any] | None = None
+    next_match: dict[str, Any] | None = None
+    max_offset = MAX_YEAR - year if auto_extend else years
 
-    for offset in range(1, years + 1):
+    for offset in range(1, max_offset + 1):
+        if auto_extend and next_match is not None and offset > years:
+            break
+        searched_years = offset
         target_year = year + offset
         used_leap = birth_leap
 
-        if birth_leap:
-            if lunar_month_days(target_year, month, True) is not None:
-                used_leap = True
-            elif leap_fallback:
-                used_leap = False
-            else:
-                skipped_years.append({
-                    "year": target_year,
-                    "code": "NO_LEAP_MONTH",
-                    "reason": f"{target_year} 年没有闰{LUNAR_MONTHS[month - 1]}月",
-                })
-                continue
+        try:
+            if birth_leap:
+                if get_leap_month(target_year) == month:
+                    used_leap = True
+                elif leap_fallback:
+                    used_leap = False
+                else:
+                    skipped_years.append({
+                        "year": target_year,
+                        "code": "NO_LEAP_MONTH",
+                        "reason": f"{target_year} 年没有闰{LUNAR_MONTHS[month - 1]}月",
+                    })
+                    continue
 
-        days = lunar_month_days(target_year, month, used_leap)
+            days = lunar_month_days(target_year, month, used_leap)
+        except CalendarEngineError:
+            skipped_years.append({
+                "year": target_year,
+                "code": "CONVERSION_FAILED",
+                "reason": f"{target_year} 年农历{lunar_month_label(month, used_leap)}日期转换失败",
+            })
+            continue
+
         if days is None:
             if used_leap:
                 skipped_years.append({
@@ -213,7 +237,7 @@ def query_birthday(
 
         try:
             solar_y, solar_m, solar_d = lunar_to_solar(target_year, month, day, used_leap)
-        except Exception:
+        except CalendarEngineError:
             skipped_years.append({
                 "year": target_year,
                 "code": "CONVERSION_FAILED",
@@ -222,17 +246,29 @@ def query_birthday(
             continue
 
         calculated_years += 1
-        if (solar_m, solar_d) == (base_m, base_d):
-            matches.append({
+        solar_date_text = f"{solar_y:04d}-{solar_m:02d}-{solar_d:02d}"
+        solar_date_value = date(solar_y, solar_m, solar_d)
+        if next_birthday is None and solar_date_value >= today:
+            next_birthday = {
                 "year": target_year,
                 "yearOffset": offset,
-                "solarDate": f"{solar_y:04d}-{solar_m:02d}-{solar_d:02d}",
+                "solarDate": solar_date_text,
+            }
+        if (solar_m, solar_d) == (base_m, base_d):
+            match = {
+                "year": target_year,
+                "yearOffset": offset,
+                "solarDate": solar_date_text,
                 "solarMonth": solar_m,
                 "solarDay": solar_d,
                 "lunarDate": lunar_date_cn(month, day, used_leap),
                 "isLeapMonth": used_leap,
-            })
+            }
+            matches.append(match)
+            if next_match is None and solar_date_value >= today:
+                next_match = match
 
+    years = searched_years
     if skipped_years:
         status = "PARTIAL_FOUND" if matches else "INCOMPLETE"
     else:
@@ -263,8 +299,26 @@ def query_birthday(
         "matchCount": len(matches),
         "skippedYears": skipped_years,
         "shareText": "",
+        "funText": "",
     }
     result["shareText"] = build_share_text(years, matches, status)
+    fun_status = status
+    if next_match is None and status in {"FOUND", "PARTIAL_FOUND"}:
+        fun_status = "INCOMPLETE" if skipped_years else "NOT_FOUND"
+    result["funText"] = generate_fun_text(
+        status=fun_status,
+        search_years=years,
+        next_match_offset=next_match["yearOffset"] if next_match else None,
+        next_match_year=next_match["year"] if next_match else None,
+        next_match_solar_date=next_match["solarDate"] if next_match else None,
+        next_birthday_offset=next_birthday["yearOffset"] if next_birthday else None,
+        next_birthday_year=next_birthday["year"] if next_birthday else None,
+        next_birthday_solar_date=next_birthday["solarDate"] if next_birthday else None,
+        today_solar_date=today.isoformat(),
+        match_count=len(matches),
+        calculated_years=calculated_years,
+        skipped_years_count=len(skipped_years),
+    )
     return result
 
 
@@ -294,12 +348,12 @@ def print_human_result(result: dict[str, Any], list_skipped: bool = False) -> No
 
     if result["matches"]:
         print(
-            f"从 {year} 年出生算起，查到 {search['endYear']} 年（{years} 岁），"
+            f"从 {year} 年出生算起，查到 {search['endYear']} 年（出生后第 {years} 年），"
             "农历生日和公历生日会在这些年份撞个满怀："
         )
         for item in result["matches"]:
             print(
-                f"  · {item['year']} 年（{item['yearOffset']} 岁）："
+                f"  · {item['year']} 年（出生后第 {item['yearOffset']} 年）："
                 f"农历 {item['lunarDate']} → 公历 {item['solarMonth']} 月 {item['solarDay']} 日"
             )
         print()
@@ -307,12 +361,12 @@ def print_human_result(result: dict[str, Any], list_skipped: bool = False) -> No
     else:
         if result["status"] == "INCOMPLETE":
             print(
-                f"从 {year} 年出生算到 {search['endYear']} 年（{years} 岁），"
+                f"从 {year} 年出生算到 {search['endYear']} 年（出生后第 {years} 年），"
                 f"在成功计算的 {search['calculatedYears']} 年里，农历生日和公历生日一次都没撞上。"
             )
         else:
             print(
-                f"从 {year} 年出生算到 {search['endYear']} 年（{years} 岁），"
+                f"从 {year} 年出生算到 {search['endYear']} 年（出生后第 {years} 年），"
                 "农历生日和公历生日一次都没撞上。"
             )
         print("虽然有点可惜，但每一年的生日都是独一无二的。")
@@ -338,6 +392,9 @@ def print_human_result(result: dict[str, Any], list_skipped: bool = False) -> No
     print()
     print("分享文案：")
     print(result["shareText"])
+    print()
+    print("趣味文案：")
+    print(result["funText"])
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -348,8 +405,12 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("month", type=int, help="农历出生月")
     parser.add_argument("day", type=int, help="农历出生日")
     parser.add_argument(
-        "-n", "--years", type=int, default=DEFAULT_SEARCH_YEARS,
-        help=f"从出生年往后查多少年，即查到多少岁（默认 {DEFAULT_SEARCH_YEARS}）"
+        "-n", "--years", type=int, default=None,
+        help=(
+            f"从出生年往后固定查多少年（默认 {DEFAULT_SEARCH_YEARS}；"
+            f"未指定时若前 {DEFAULT_SEARCH_YEARS} 年没有今天之后的未来重合，"
+            f"会继续查到首次未来重合，最多到 {MAX_YEAR} 年）"
+        ),
     )
     parser.add_argument("--leap", action="store_true", help="出生月是闰月")
     parser.add_argument(
