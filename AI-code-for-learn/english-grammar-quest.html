@@ -5,63 +5,114 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>零基础学好英语语法 · 全书 59 课互动练习（1080 题完整版）</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <title>零基础学好英语语法 · 语法闯关小屋（59 课 1080 题）</title>
   <style>
     :root {
-      --app-max-w: 1120px;
-      --app-pad-x: 16px;
-      --app-pad-y: 20px;
-      --tap-min-h: 44px;
-      --card-pad: 20px;
+      --app-max-w: 1160px;
+      --app-pad-x: 20px;
+      --app-pad-y: 22px;
+      --tap-min-h: 46px;
       --font-scale: 1;
+
+      --ink: #33243b;
+      --muted: #7d6b84;
+      --line: #f0e2ca;
+      --line-strong: #e5d3b6;
+      --cream: #fff8e8;
+      --paper: #fffdf8;
+      --purple: #7c4dff;
+      --purple-dark: #5b2fc4;
+      --purple-deep: #3f2189;
+      --purple-soft: #f0eaff;
+      --mint: #1fbf9b;
+      --mint-dark: #0b7c68;
+      --mint-soft: #eafbf5;
+      --yellow: #ffd34e;
+      --yellow-deep: #b86e00;
+      --coral: #ff7b6b;
+      --sky: #3aa8e8;
+      --sky-soft: #eef8ff;
+      --rose-soft: #fff1ef;
+      --font-round: "Arial Rounded MT Bold", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
     }
+
+    * { box-sizing: border-box; }
+
     html, body {
       min-height: 100dvh;
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-      background-color: #f8fafc;
-      color: #0f172a;
+      font-family: "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
       -webkit-text-size-adjust: 100%;
       overflow-x: hidden;
     }
-    /* Device-mode overrides */
+
+    html { background-color: #fff7e4; }
+
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background-color: #fff7e4;
+      background-image:
+        radial-gradient(circle at 8% 4%, rgba(255, 207, 74, 0.34) 0, rgba(255, 207, 74, 0) 24%),
+        radial-gradient(circle at 92% 10%, rgba(124, 77, 255, 0.13) 0, rgba(124, 77, 255, 0) 24%),
+        radial-gradient(circle at 50% 100%, rgba(31, 191, 155, 0.10) 0, rgba(31, 191, 155, 0) 32%);
+      background-attachment: fixed;
+    }
+
+    body .hidden { display: none !important; }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: var(--font-round); }
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    button:disabled { cursor: default; }
+
+    button:focus-visible,
+    [role="button"]:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 3px solid #ffb703;
+      outline-offset: 3px;
+    }
+
     body[data-device="iphone"], body[data-device="android"] {
-      --app-max-w: 540px;
-      --app-pad-x: 12px;
+      --app-max-w: 620px;
+      --app-pad-x: 14px;
       --app-pad-y: 14px;
-      --tap-min-h: 46px;
-      --card-pad: 16px;
+      --tap-min-h: 48px;
     }
     body[data-device="tablet"] {
-      --app-max-w: 860px;
+      --app-max-w: 900px;
       --app-pad-x: 20px;
       --app-pad-y: 20px;
-      --tap-min-h: 46px;
-      --card-pad: 22px;
+      --tap-min-h: 48px;
     }
     body[data-device="desktop"] {
       --app-max-w: 1160px;
       --app-pad-x: 24px;
       --app-pad-y: 24px;
-      --tap-min-h: 42px;
-      --card-pad: 24px;
+      --tap-min-h: 44px;
     }
-    body[data-font="large"] {
-      --font-scale: 1.12;
-    }
+    body[data-font="large"] { --font-scale: 1.12; }
 
     .app-container {
+      flex: 1;
+      width: 100%;
       max-width: var(--app-max-w);
+      margin: 0 auto;
       padding-left: max(var(--app-pad-x), env(safe-area-inset-left));
       padding-right: max(var(--app-pad-x), env(safe-area-inset-right));
       padding-top: var(--app-pad-y);
-      padding-bottom: max(28px, env(safe-area-inset-bottom));
+      padding-bottom: max(46px, calc(24px + env(safe-area-inset-bottom)));
     }
+
     .safe-header {
       padding-top: env(safe-area-inset-top);
       padding-left: env(safe-area-inset-left);
       padding-right: env(safe-area-inset-right);
     }
+
     .touch-btn {
       min-height: var(--tap-min-h);
       touch-action: manipulation;
@@ -71,353 +122,1909 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-    .card-pad {
-      padding: var(--card-pad);
-    }
-    .scaled-text {
-      font-size: calc(1rem * var(--font-scale));
-    }
-    .scaled-lg {
-      font-size: calc(1.15rem * var(--font-scale));
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .fade-in { animation: fadeIn 0.24s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Lesson grid adapts to device mode */
+    /* ============ Top bar & settings ============ */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-bottom: 10px;
+      background: rgba(255, 248, 232, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: var(--app-max-w);
+      margin: 0 auto;
+      padding: 10px var(--app-pad-x) 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 50px;
+      height: 50px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 17px;
+      border: 2.5px solid var(--purple-deep);
+      background: linear-gradient(180deg, #8f63ff 0%, #6d3be0 100%);
+      box-shadow: 0 4px 0 var(--purple-deep);
+      transform: rotate(-4deg);
+    }
+    .brand-mark svg { width: 34px; height: 34px; transform: rotate(4deg); display: block; }
+    .brand-copy { min-width: 0; }
+    .brand-kicker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 2px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      color: #a85f00;
+    }
+    .brand-kicker::before { content: "✦"; color: #f59e0b; }
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.25;
+      font-weight: 900;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: 0 13px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 2px solid;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .pill-btn:active { transform: translateY(2px); }
+    .wrong-pill {
+      color: #8a4a00;
+      background: #fff4df;
+      border-color: #ffd49b;
+      box-shadow: 0 3px 0 #ffe0b8;
+    }
+    .wrong-pill:hover { background: #fff0cf; }
+    .wrong-pill:active { box-shadow: 0 1px 0 #ffe0b8; }
+    .settings-pill {
+      color: var(--purple-dark);
+      background: var(--purple-soft);
+      border-color: #d6c9ff;
+      box-shadow: 0 3px 0 #ded4ff;
+    }
+    .settings-pill:hover { background: #e8dfff; }
+    .settings-pill:active { box-shadow: 0 1px 0 #ded4ff; }
+    .pill-short { display: none; }
+    #wrong-count-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 23px;
+      height: 23px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--yellow);
+      border: 1.5px solid #d99800;
+      color: #563200;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+
+    .settings-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, calc(100vw - 20px));
+      max-height: min(72dvh, 620px);
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: 16px;
+      background: var(--paper);
+      border: 3px solid var(--purple-deep);
+      border-radius: 26px;
+      box-shadow: 0 8px 0 var(--purple-deep), 0 24px 54px rgba(57, 28, 118, 0.25);
+      z-index: 50;
+    }
+    .settings-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .settings-head h2 { margin: 0; font-size: 19px; font-weight: 900; color: var(--ink); }
+    .settings-head p { margin: 3px 0 0; font-size: 12px; color: var(--muted); }
+    .settings-close {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+      border: 2px solid var(--line);
+      background: #fff7e8;
+      color: #6a5672;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 62px;
+      padding: 10px 12px;
+      border: 2px solid #f2e4cc;
+      border-radius: 16px;
+      background: #fff8ec;
+    }
+    .setting-row.setting-wide { grid-column: 1 / -1; }
+    .setting-name {
+      min-width: 0;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #5b4867;
+      line-height: 1.35;
+    }
+    .setting-name small {
+      display: block;
+      margin-top: 3px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #95839a;
+    }
+    .setting-control { flex-shrink: 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .cute-select {
+      min-height: 40px;
+      padding: 0 10px;
+      border: 2px solid #e6d4b9;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 2px 0 #eadcc8;
+    }
+    .device-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 10.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    .segmented {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 12px;
+      background: #f2e9db;
+    }
+    .seg-btn {
+      min-height: 34px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #7d6c82;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+      transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .seg-btn.is-active {
+      background: #fff;
+      color: var(--purple-dark);
+      box-shadow: 0 2px 0 #d9c9a9;
+    }
+    .mini-toggle {
+      min-height: 40px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #e6d4b9;
+      border-radius: 12px;
+      background: #fff;
+      color: #6c5a77;
+      font-size: 12.5px;
+      font-weight: 800;
+      box-shadow: 0 2px 0 #eadcc8;
+      white-space: nowrap;
+      transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+    }
+    .mini-toggle svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .mini-toggle.is-on {
+      color: var(--purple-dark);
+      background: #f1ecff;
+      border-color: #beabff;
+      box-shadow: 0 2px 0 #d8ccff;
+    }
+    .tts-state { font-size: 12.5px; font-weight: 800; color: #0b7c68; }
+    .tts-state.is-warn { color: #b45309; }
+    .danger-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 2px solid #ffb4a8;
+      border-radius: 12px;
+      background: #fff7f5;
+      color: #b23a2a;
+      font-size: 12.5px;
+      font-weight: 900;
+      box-shadow: 0 2px 0 #ffd5ce;
+      white-space: nowrap;
+    }
+    .danger-btn:hover { background: #fff0ec; }
+
+    /* ============ Lesson map ============ */
+    #view-map, #view-study, #view-quiz { display: flex; flex-direction: column; gap: 18px; }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 26px 28px;
+      border: 3px solid var(--purple-deep);
+      border-radius: 30px;
+      background: linear-gradient(135deg, #7c4dff 0%, #8e5cff 48%, #6a5cff 100%);
+      box-shadow: 0 8px 0 var(--purple-deep), 0 24px 42px rgba(91, 46, 180, 0.22);
+      color: #fff;
+    }
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle, rgba(255, 255, 255, 0.2) 2px, transparent 2.5px);
+      background-size: 28px 28px;
+      opacity: 0.55;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 62%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 62%);
+      pointer-events: none;
+    }
+    .hero-copy { position: relative; z-index: 1; flex: 1; min-width: 0; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 11px;
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      background: rgba(38, 14, 104, 0.24);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #fff;
+    }
+    .hero-title {
+      margin: 10px 0 6px;
+      font-size: clamp(23px, 3vw, 33px);
+      line-height: 1.25;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 2px 0 rgba(50, 20, 110, 0.18);
+    }
+    .hero-title em { font-style: normal; color: #ffe169; }
+    .hero-desc {
+      max-width: 650px;
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.72;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .hero-progress {
+      max-width: 580px;
+      margin-top: 14px;
+      padding: 11px 14px 13px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      border-radius: 18px;
+      background: rgba(35, 13, 92, 0.28);
+    }
+    .hero-progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .hero-progress-head strong { font-size: 15px; font-weight: 900; color: #ffe169; }
+    .progress-track {
+      height: 14px;
+      overflow: hidden;
+      border: 1.5px solid rgba(25, 9, 64, 0.28);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.24);
+    }
+    #overall-progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffe169, #ffb703);
+      box-shadow: inset 0 -2px 0 rgba(180, 90, 0, 0.2);
+      transition: width 0.35s ease;
+    }
+    .hero-art {
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+      width: 172px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-mascot {
+      width: 128px;
+      height: 128px;
+      filter: drop-shadow(0 6px 0 rgba(43, 17, 105, 0.28));
+      animation: floaty 3.4s ease-in-out infinite;
+    }
+    .hero-mascot svg { width: 100%; height: 100%; display: block; }
+    .hero-bubble {
+      position: absolute;
+      top: -4px;
+      right: -10px;
+      padding: 7px 11px;
+      border: 2px solid #eadfff;
+      border-radius: 15px 15px 4px 15px;
+      background: #fff;
+      color: #49325c;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 #d6c5f7;
+      transform: rotate(3deg);
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+
+    .map-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 14px;
+    }
+    .stage-tabs {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      max-width: 100%;
+      padding: 3px 2px 7px;
+      overflow-x: auto;
+      flex: 1 1 640px;
+    }
+    .stage-tab {
+      flex-shrink: 0;
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border: 2px solid var(--line-strong);
+      border-radius: 17px;
+      background: var(--paper);
+      color: #5f4d6b;
+      box-shadow: 0 3px 0 #ecdfcc;
+      text-align: left;
+      font-weight: 900;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .stage-tab:hover { border-color: #bfa8ff; background: #fcf9ff; }
+    .stage-tab:active { transform: translateY(2px); box-shadow: 0 1px 0 #ecdfcc; }
+    .stage-tab.is-active {
+      border-color: var(--purple-deep);
+      background: linear-gradient(180deg, #8b5cf6, #7c3aed);
+      color: #fff;
+      box-shadow: 0 3px 0 var(--purple-deep);
+    }
+    .stage-tab .tab-dot {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 9px;
+      background: #f0eaff;
+      color: var(--purple-dark);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .stage-tab.is-active .tab-dot { background: var(--yellow); color: #5b3300; }
+    .stage-tab .tab-text { display: flex; flex-direction: column; line-height: 1.25; font-size: 12px; white-space: nowrap; }
+    .stage-tab .tab-text small { margin-top: 2px; font-size: 10px; font-weight: 700; color: #93819a; }
+    .stage-tab.is-active .tab-text small { color: rgba(255, 255, 255, 0.82); }
+
+    .map-search {
+      position: relative;
+      flex: 0 1 230px;
+      min-width: 190px;
+    }
+    .map-search input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 14px 0 40px;
+      border: 2px solid var(--line-strong);
+      border-radius: 16px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 3px 0 #ecdfcc;
+      outline: none;
+    }
+    .map-search input::placeholder { color: #a291a8; font-weight: 600; }
+    .map-search input:focus { border-color: var(--purple); box-shadow: 0 3px 0 #d8cbff; }
+    .map-search svg {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      width: 18px;
+      height: 18px;
+      transform: translateY(-50%);
+      color: #927fa0;
+      pointer-events: none;
+    }
+
     .lesson-grid-layout {
       display: grid;
-      gap: 12px;
-      grid-template-columns: 1fr;
-    }
-    body[data-device="tablet"] .lesson-grid-layout {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: 14px;
     }
-    body[data-device="desktop"] .lesson-grid-layout {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
+    body[data-device="tablet"] .lesson-grid-layout { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    body[data-device="desktop"] .lesson-grid-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+    .lesson-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+      min-height: 158px;
+      padding: 15px;
+      border: 2px solid var(--line);
+      border-radius: 22px;
+      background: var(--paper);
+      box-shadow: 0 5px 0 #ecdcc3;
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease, background 0.14s ease;
     }
+    .lesson-card:hover {
+      transform: translateY(-2px);
+      border-color: #c4b3ff;
+      background: #fffefb;
+      box-shadow: 0 7px 0 #e3d4ff;
+    }
+    .lesson-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #ecdcc3; }
+    .lesson-card.is-done {
+      border-color: #a8e6d5;
+      background: #f8fffc;
+      box-shadow: 0 5px 0 #c5eee4;
+    }
+    .lesson-card-top { display: flex; align-items: flex-start; gap: 10px; }
+    .lesson-number {
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #d4c6ff;
+      border-radius: 15px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-family: var(--font-round);
+      font-size: 18px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .lesson-number small { margin-top: 3px; font-size: 9px; font-weight: 800; color: #7e68b8; }
+    .lesson-card.is-done .lesson-number { border-color: #8edcc8; background: #dff8f1; color: #08735f; }
+    .lesson-card.is-done .lesson-number small { color: #3a9080; }
+    .lesson-head { flex: 1; min-width: 0; }
+    .lesson-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 900;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .stage-tag { background: #fff2d5; color: #8d5400; }
+    .lesson-tag { background: var(--purple-soft); color: var(--purple-dark); }
+    .done-tag { background: #dff8f1; color: #08735f; }
+    .lesson-title { margin: 0; font-size: 15px; line-height: 1.4; font-weight: 900; color: var(--ink); }
+    .lesson-count {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      min-width: 48px;
+      padding: 5px 7px;
+      border-radius: 12px;
+      background: #f8f2e8;
+      color: #7d6b84;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .lesson-count .count-star { font-size: 13px; color: #d9a10a; line-height: 1; }
+    .lesson-card.is-done .lesson-count { background: #e8fbf4; color: #0b7c68; }
+    .lesson-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 2px dashed #f1e6d6;
+    }
+    .lesson-example {
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #786183;
+    }
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 2px solid #ded2f7;
+      border-radius: 13px;
+      background: #f4efff;
+      color: var(--purple-dark);
+      transition: transform 0.12s ease, background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .icon-btn svg { width: 18px; height: 18px; }
+    .icon-btn:hover { background: var(--purple); color: #fff; border-color: var(--purple-dark); }
+    .icon-btn:active { transform: translateY(2px); }
+    .icon-btn.mint { background: var(--mint-soft); color: var(--mint-dark); border-color: #b5e9dc; }
+    .icon-btn.mint:hover { background: var(--mint); color: #fff; border-color: var(--mint-dark); }
+    .empty-state {
+      grid-column: 1 / -1;
+      padding: 34px 20px;
+      border: 2px dashed var(--line-strong);
+      border-radius: 22px;
+      background: var(--paper);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* ============ Study card ============ */
+    .study-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .back-btn {
+      min-height: var(--tap-min-h);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      border: 2px solid var(--line-strong);
+      border-radius: 15px;
+      background: var(--paper);
+      color: #5f4d6b;
+      font-size: 13px;
+      font-weight: 900;
+      box-shadow: 0 3px 0 #ecdfcc;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+    .back-btn svg { width: 17px; height: 17px; }
+    .back-btn:hover { color: var(--purple-dark); border-color: #bfa8ff; background: #fcf9ff; }
+    .back-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #ecdfcc; }
+    .study-badges { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+
+    .study-card {
+      overflow: hidden;
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 7px 0 #eddcc2;
+    }
+    .study-hero {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 20px 24px;
+      border-bottom: 2px solid #f2e5d2;
+      background: linear-gradient(135deg, #f0eaff 0%, #fff7d9 100%);
+    }
+    .study-hero-mark {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border: 2px solid #d99a00;
+      border-radius: 17px;
+      background: linear-gradient(180deg, #ffe478, #ffc93c);
+      color: #6a3b00;
+      font-family: Georgia, serif;
+      font-size: 27px;
+      line-height: 1;
+      box-shadow: 0 4px 0 #d99a00;
+      transform: rotate(-4deg);
+    }
+    .study-hero-copy { min-width: 0; }
+    .eyebrow {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 11px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: var(--purple-dark);
+    }
+    #study-title { margin: 0; font-size: clamp(19px, 2.5vw, 25px); line-height: 1.3; font-weight: 900; color: var(--ink); }
+    .study-body { display: flex; flex-direction: column; gap: 16px; padding: 22px; }
+
+    .example-panel {
+      padding: 18px;
+      border: 2px solid #ffe0a0;
+      border-radius: 22px;
+      background: linear-gradient(180deg, #fffdf5 0%, #fff7e3 100%);
+    }
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .section-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+    }
+    .chunky-btn {
+      min-height: var(--tap-min-h);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 14px;
+      border: 2px solid;
+      border-radius: 14px;
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .chunky-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .chunky-btn.purple {
+      border-color: var(--purple-deep);
+      background: linear-gradient(180deg, #8f63ff, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--purple-deep);
+    }
+    .chunky-btn.purple:hover { filter: brightness(1.04); }
+    .chunky-btn.purple:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--purple-deep); }
+    .chunky-btn.small { min-height: 42px; padding: 0 12px; font-size: 12.5px; }
+
+    #study-core-en {
+      font-family: var(--font-round);
+      font-size: clamp(25px, 3.6vw, 36px);
+      line-height: 1.5;
+      font-weight: 900;
+      color: var(--ink);
+      letter-spacing: 0.005em;
+      overflow-wrap: break-word;
+    }
+    #study-core-zh { margin-top: 4px; font-size: 15px; font-weight: 700; color: #6b586f; }
+    .speak-hint {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 11px 0 0;
+      color: #8b6418;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .speak-hint::before { content: "✦"; color: #e09a00; font-size: 14px; }
 
     .word-token {
       display: inline-flex;
       align-items: center;
-      padding: 2px 5px;
-      margin: 1px 1px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      margin: 1px;
+      border: 1.5px solid transparent;
+      border-bottom: 2px dotted rgba(124, 77, 255, 0.5);
+      border-radius: 9px;
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-      border-bottom: 1.5px dashed rgba(99, 102, 241, 0.35);
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
       touch-action: manipulation;
     }
     .word-token:hover, .word-token:active {
-      background-color: #e0e7ff;
-      color: #3730a3;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      border-color: #d6c9ff;
     }
     .word-token.speaking {
-      background-color: #4f46e5;
-      color: #ffffff;
+      background: var(--purple);
+      color: #fff;
+      border-color: var(--purple-dark);
       border-bottom-color: transparent;
+      transform: translateY(-1px);
+    }
+
+    .study-notes-grid { display: grid; grid-template-columns: 1fr; gap: 13px; }
+    @media (min-width: 760px) { .study-notes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .note-card { padding: 16px; border: 2px solid; border-radius: 20px; }
+    .note-card.note-blue { border-color: #c3e2fa; background: #eef8ff; }
+    .note-card.note-mint { border-color: #b8ecdf; background: #ebfbf6; }
+    .note-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 7px;
+      font-family: var(--font-round);
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .note-title::before {
+      content: "✦";
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      background: #fff;
+      font-size: 12px;
+    }
+    .note-blue .note-title { color: #1665a8; }
+    .note-mint .note-title { color: #0b7c68; }
+    .note-card p { margin: 0; font-size: 14.5px; line-height: 1.72; color: #42334c; }
+    .note-card p strong { font-weight: 900; }
+    #study-formula { font-weight: 800; color: #2f3e45; }
+
+    .pitfall-panel {
+      padding: 17px;
+      border: 2px dashed #ffb3a9;
+      border-radius: 22px;
+      background: #fff5f2;
+    }
+    .pitfall-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-family: var(--font-round);
+      font-size: 14px;
+      font-weight: 900;
+      color: #ba3f2e;
+    }
+    .pitfall-title::before {
+      content: "?";
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background: #ffd6a8;
+      border: 1.5px solid #f2a65a;
+      color: #8a4200;
+      font-size: 14px;
+      font-weight: 900;
+    }
+    .pitfall-rows { display: grid; gap: 8px; }
+    .pitfall-wrong, .pitfall-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border: 2px solid;
+      border-radius: 15px;
+      background: #fff;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+    .pitfall-wrong { border-color: #ffd0c9; color: #a94e48; }
+    .pitfall-wrong #study-wrong-en { text-decoration: line-through; text-decoration-thickness: 2px; }
+    .pitfall-right { border-color: #b5e8da; color: #0b6b5d; }
+    .pitfall-right > div { flex: 1; min-width: 0; font-weight: 800; }
+    .mark {
+      width: 25px;
+      height: 25px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .mark.x { background: #ef796c; }
+    .mark.check { background: #1fbf9b; }
+    #study-pitfall-note { margin: 10px 0 0; font-size: 13px; line-height: 1.68; color: #75575a; }
+
+    .practice-section { padding-top: 2px; }
+    .practice-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+    .practice-head h3 { margin: 0; font-size: clamp(17px, 2vw, 20px); line-height: 1.35; color: var(--ink); }
+    .count-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #fff0cf;
+      color: #8d5400;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      vertical-align: 2px;
+    }
+    .text-link-btn {
+      min-height: var(--tap-min-h);
+      padding: 0 4px;
+      border: 0;
+      background: transparent;
+      color: var(--purple-dark);
+      font-size: 13px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .text-link-btn:hover { color: #4319a8; text-decoration: underline; }
+    .sets-grid { display: grid; grid-template-columns: 1fr; gap: 11px; }
+    @media (min-width: 700px) { .sets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .set-card {
+      width: 100%;
+      min-height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 13px;
+      border: 2px solid #eadcc6;
+      border-radius: 19px;
+      background: #fffefb;
+      color: var(--ink);
+      text-align: left;
+      box-shadow: 0 4px 0 #efe2cd;
+      transition: transform 0.13s ease, box-shadow 0.13s ease, border-color 0.13s ease, background 0.13s ease;
+    }
+    .set-card:hover { transform: translateY(-1px); border-color: #bfa8ff; background: #fdfbff; box-shadow: 0 5px 0 #e1d5fb; }
+    .set-card:active { transform: translateY(2px); box-shadow: 0 2px 0 #efe2cd; }
+    .set-card.is-done { border-color: #9fe2d1; background: #f5fffc; box-shadow: 0 4px 0 #c8efe6; }
+    .set-info { min-width: 0; }
+    .set-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .set-number {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 9px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 11.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .set-card.is-done .set-number { background: #dff8f1; color: #08735f; }
+    .set-range { font-size: 13px; font-weight: 900; }
+    .set-desc { margin-top: 4px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+    .set-action {
+      flex-shrink: 0;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 0 11px;
+      border: 1.5px solid var(--purple-deep);
+      border-radius: 12px;
+      background: var(--purple);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+      box-shadow: 0 3px 0 var(--purple-deep);
+    }
+    .set-card.is-done .set-action { background: var(--mint); border-color: var(--mint-dark); box-shadow: 0 3px 0 var(--mint-dark); }
+
+    /* ============ Quiz ============ */
+    .quiz-topbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .quiz-progress-wrap {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz-progress {
+      flex: 1;
+      height: 15px;
+      overflow: hidden;
+      border: 2px solid #e8d9c0;
+      border-radius: 999px;
+      background: #fff7e8;
+      box-shadow: inset 0 2px 0 rgba(180, 150, 100, 0.10);
+    }
+    #quiz-progress-bar {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #7c4dff 0%, #ff7b9e 100%);
+      transition: width 0.3s ease;
+    }
+    .quiz-counter {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      color: var(--purple-dark);
+      font-size: 12.5px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .quiz-card {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      padding: 24px;
+      border: 2px solid var(--line);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 7px 0 #eddcc2;
+    }
+    .quiz-meta { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+    .quiz-type-tag { background: #fff0c9; color: #835000; padding: 5px 11px; font-size: 12px; }
+    .quiz-lesson-tag { font-size: 11.5px; font-weight: 800; color: #a08ea5; }
+    .prompt-area { padding: 2px 0 0; }
+    .prompt-kicker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 4px;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--purple-dark);
+    }
+    .prompt-kicker::before { content: "✦"; color: #e09a00; }
+    .quiz-prompt {
+      margin: 0;
+      font-size: clamp(21px, 2.4vw, 27px);
+      line-height: 1.45;
+      font-weight: 900;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+    .quiz-subprompt { margin: 6px 0 0; font-size: 13px; font-weight: 600; line-height: 1.55; color: var(--muted); }
+    .quiz-interaction { display: flex; flex-direction: column; gap: 12px; }
+
+    .choice-list { display: grid; gap: 10px; }
+    .choice-row { display: flex; align-items: stretch; gap: 8px; }
+    .choice-btn {
+      flex: 1;
+      min-width: 0;
+      min-height: 58px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border: 2px solid #e6d9c5;
+      border-radius: 18px;
+      background: #fffdf8;
+      color: var(--ink);
+      text-align: left;
+      font-size: 16px;
+      font-weight: 800;
+      line-height: 1.4;
+      box-shadow: 0 4px 0 #efe3d0;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+    }
+    .choice-btn > span { min-width: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+    .choice-btn:not(:disabled):hover {
+      transform: translateY(-1px);
+      border-color: #bfa8ff;
+      background: #fcfaff;
+      box-shadow: 0 5px 0 #ded3f7;
+    }
+    .choice-btn:not(:disabled):active { transform: translateY(2px); box-shadow: 0 2px 0 #efe3d0; }
+    .choice-btn.is-correct {
+      border-color: #1fbf9b;
+      background: #eafbf5;
+      color: #076553;
+      box-shadow: 0 4px 0 #a9e7d8;
+    }
+    .choice-btn.is-wrong {
+      border-color: #ff8e7e;
+      background: #fff1ef;
+      color: #9f382d;
+      box-shadow: 0 4px 0 #ffc6bd;
+    }
+    .choice-btn.is-dimmed {
+      border-color: #eee5d8;
+      background: #faf7f2;
+      color: #a395a7;
+      box-shadow: none;
+      opacity: 0.6;
+      transform: none;
+    }
+    .choice-btn.is-correct::after,
+    .choice-btn.is-wrong::after {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .choice-btn.is-correct::after { content: "✓"; background: #1fbf9b; }
+    .choice-btn.is-wrong::after { content: "✕"; background: #f17769; }
+    .choice-listen {
+      width: 56px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 2px solid #c6e4fa;
+      border-radius: 18px;
+      background: var(--sky-soft);
+      color: #247dbb;
+      box-shadow: 0 4px 0 #d3eafb;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+    .choice-listen svg { width: 20px; height: 20px; }
+    .choice-listen:hover { background: var(--sky); color: #fff; border-color: #1977b7; }
+    .choice-listen:active { transform: translateY(2px); box-shadow: 0 2px 0 #d3eafb; }
+
+    .kbd-hint {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 5px;
+      border-radius: 7px;
+      background: #f1e8da;
+      color: #6c5a77;
+      font-size: 11px;
+      font-weight: 900;
+      line-height: 1;
+    }
+    body[data-device="desktop"] .kbd-hint { display: inline-flex; }
+    .choice-btn .kbd-hint { flex-shrink: 0; margin: 0; }
+    .action-btn .kbd-hint { background: rgba(255, 255, 255, 0.22); color: #fff; }
+
+    .build-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #7d6b84;
+    }
+    .build-label:not(:first-child) { margin-top: 2px; }
+    .answer-tray {
+      min-height: 80px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      border: 2.5px dashed #b9a7f5;
+      border-radius: 20px;
+      background: #f9f6ff;
+    }
+    .tray-hint { font-size: 13px; font-weight: 700; color: #9a8aa8; }
+    .word-bank {
+      min-height: 64px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      padding: 12px;
+      border: 2px solid #f2e3c8;
+      border-radius: 20px;
+      background: #fffaf0;
     }
     .tile-btn {
-      min-height: var(--tap-min-h);
-      transition: transform 0.12s ease, box-shadow 0.12s ease;
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border: 2px solid transparent;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.3;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
     }
-    .tile-btn:active {
-      transform: scale(0.96);
+    .word-tile {
+      border-color: #e2d4bc;
+      background: #fff;
+      color: var(--ink);
+      box-shadow: 0 3px 0 #e9dbc5;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+    .word-tile:not(:disabled):hover {
+      transform: translateY(-1px);
+      border-color: #bfa8ff;
+      background: #faf7ff;
+      box-shadow: 0 4px 0 #ded3f7;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .word-tile:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 #e9dbc5; }
+    .word-tile.is-used {
+      border-color: #eee5d8;
+      background: #f5f1ea;
+      color: #c2b5aa;
+      box-shadow: none;
+      opacity: 0.6;
     }
-    .fade-in {
-      animation: fadeIn 0.2s ease-out;
+    .placed-tile {
+      border-color: var(--purple-deep);
+      background: linear-gradient(180deg, #8f63ff, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--purple-deep);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    .placed-tile:not(:disabled):hover { filter: brightness(1.04); }
+    .placed-tile:not(:disabled):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--purple-deep); }
+
+    .feedback-box {
+      padding: 16px 18px;
+      border: 2px solid;
+      border-radius: 22px;
     }
-    /* Sticky quiz action bar on mobile */
+    .feedback-box.is-success { border-color: #96e1cd; background: #ecfbf5; box-shadow: 0 4px 0 #c5eee4; }
+    .feedback-box.is-error { border-color: #ffd08a; background: #fff8e9; box-shadow: 0 4px 0 #ffe6bb; }
+    .feedback-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .feedback-status { font-family: var(--font-round); font-size: 18px; font-weight: 900; line-height: 1.35; }
+    .feedback-box.is-success .feedback-status { color: #08705d; }
+    .feedback-box.is-error .feedback-status { color: #a55a00; }
+    .feedback-listen {
+      flex-shrink: 0;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 11px;
+      border: 2px solid #e2d4c0;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.82);
+      color: #5f4d6b;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .feedback-listen svg { width: 16px; height: 16px; }
+    .feedback-listen:hover { background: #fff; border-color: #bfa8ff; color: var(--purple-dark); }
+    .feedback-answer {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.7);
+      font-family: var(--font-round);
+      font-size: 19px;
+      line-height: 1.55;
+      font-weight: 900;
+      color: var(--ink);
+      overflow-wrap: break-word;
+    }
+    .feedback-explain { margin: 8px 0 0; font-size: 14px; line-height: 1.72; color: #5d4e65; }
+
+    .action-btn {
+      min-height: 52px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 24px;
+      border: 2px solid transparent;
+      border-radius: 16px;
+      font-size: 15.5px;
+      font-weight: 900;
+      line-height: 1.1;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .action-btn.primary {
+      border-color: var(--purple-deep);
+      background: linear-gradient(180deg, #8f63ff, #7c3aed);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--purple-deep);
+    }
+    .action-btn.secondary {
+      border-color: var(--mint-dark);
+      background: linear-gradient(180deg, #24cdab, #13a385);
+      color: #fff;
+      box-shadow: 0 5px 0 var(--mint-dark);
+    }
+    .action-btn.ghost {
+      border-color: #e5d6bf;
+      background: #fffdf8;
+      color: #5f4d6b;
+      box-shadow: 0 4px 0 #eaddc9;
+    }
+    .action-btn:not(:disabled):hover { filter: brightness(1.04); }
+    .action-btn:not(:disabled):active { transform: translateY(3px); box-shadow: 0 2px 0 currentColor; }
+    .action-btn.primary:active { box-shadow: 0 2px 0 var(--purple-deep); }
+    .action-btn.secondary:active { box-shadow: 0 2px 0 var(--mint-dark); }
+    .action-btn.ghost:active { box-shadow: 0 1px 0 #eaddc9; }
+
+    .quiz-action-bar {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding-top: 2px;
+    }
+    .quiz-action-bar .action-btn { min-width: 170px; }
     body[data-device="iphone"] .quiz-sticky-bar,
     body[data-device="android"] .quiz-sticky-bar {
       position: sticky;
       bottom: max(8px, env(safe-area-inset-bottom));
       z-index: 20;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(8px);
-      padding-top: 10px;
-      padding-bottom: 6px;
-      border-top: 1px solid #f1f5f9;
+      margin: 0 -8px -10px;
+      padding: 10px 8px calc(8px + env(safe-area-inset-bottom));
+      border-top: 2px dashed #efdfc7;
+      border-radius: 0 0 20px 20px;
+      background: rgba(255, 252, 245, 0.96);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
     }
-    .kbd-hint {
-      display: none;
+    body[data-device="iphone"] .quiz-action-bar .action-btn,
+    body[data-device="android"] .quiz-action-bar .action-btn { flex: 1; min-width: 0; }
+
+    /* ============ Completion ============ */
+    #view-complete { display: flex; justify-content: center; }
+    .complete-card {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      max-width: 580px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 13px;
+      padding: 28px 24px 26px;
+      border: 3px solid var(--line-strong);
+      border-radius: 32px;
+      background: var(--paper);
+      box-shadow: 0 8px 0 #ecd9b9, 0 24px 44px rgba(120, 83, 23, 0.14);
+      text-align: center;
     }
-    body[data-device="desktop"] .kbd-hint {
-      display: inline-flex;
+    .complete-card::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: -130px;
+      width: 380px;
+      height: 260px;
+      transform: translateX(-50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 211, 78, 0.34) 0%, rgba(255, 211, 78, 0) 70%);
+      pointer-events: none;
+    }
+    .complete-mascot { position: relative; z-index: 1; width: 106px; height: 106px; margin-top: 2px; filter: drop-shadow(0 5px 0 rgba(193, 148, 45, 0.22)); }
+    .complete-mascot svg { width: 100%; height: 100%; display: block; }
+    .complete-stars { position: relative; z-index: 1; display: flex; align-items: center; gap: 4px; min-height: 46px; line-height: 1; }
+    .big-star { display: inline-block; font-family: Georgia, "Times New Roman", serif; font-size: 40px; line-height: 1; color: #ebe0cc; text-shadow: 0 2px 0 rgba(170, 148, 110, 0.2); }
+    .big-star.is-lit { color: #ffc531; text-shadow: 0 3px 0 #d89900; animation: starPop 0.48s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+    .big-star.is-lit:nth-child(2) { animation-delay: 0.12s; }
+    .big-star.is-lit:nth-child(3) { animation-delay: 0.24s; }
+    @keyframes starPop {
+      0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+      75% { transform: scale(1.16) rotate(6deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    #complete-title { position: relative; z-index: 1; margin: 0; font-size: clamp(24px, 3.2vw, 31px); line-height: 1.3; font-weight: 900; color: var(--ink); }
+    #complete-subtitle { position: relative; z-index: 1; margin: -4px 0 0; font-size: 13.5px; font-weight: 800; color: var(--purple-dark); }
+    .complete-stats { position: relative; z-index: 1; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 430px; margin-top: 2px; }
+    .stat-card { padding: 13px 12px 14px; border: 2px solid; border-radius: 20px; }
+    .stat-card.accuracy { border-color: #d8cbff; background: #f5f0ff; }
+    .stat-card.score { border-color: #bfeadf; background: #edfbf6; }
+    .stat-label { font-size: 12px; font-weight: 800; color: #7b6887; }
+    .stat-value { margin-top: 3px; font-family: var(--font-round); font-size: 30px; line-height: 1.2; font-weight: 900; }
+    .stat-card.accuracy .stat-value { color: var(--purple-dark); }
+    .stat-card.score .stat-value { color: #08705d; }
+    .complete-actions { position: relative; z-index: 1; width: 100%; max-width: 430px; display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+    @media (min-width: 560px) { .complete-actions { flex-direction: row; } }
+    .complete-actions .action-btn { flex: 1; min-height: 52px; padding: 0 14px; }
+    .confetti-field { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+    .confetti-field i {
+      position: absolute;
+      top: -18px;
+      left: var(--x);
+      width: 10px;
+      height: 16px;
+      border-radius: 4px;
+      background: var(--c);
+      opacity: 0;
+      animation: confettiFall var(--d, 2.4s) ease-in var(--delay, 0s) 1 both;
+    }
+    @keyframes confettiFall {
+      0% { transform: translate3d(0, -20px, 0) rotate(0); opacity: 0; }
+      12% { opacity: 0.95; }
+      100% { transform: translate3d(var(--drift, 40px), 520px, 0) rotate(var(--rot, 360deg)); opacity: 0; }
+    }
+
+    /* ============ Toast & modal ============ */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: max(24px, calc(14px + env(safe-area-inset-bottom)));
+      z-index: 80;
+      max-width: min(90vw, 430px);
+      padding: 12px 18px;
+      border: 2px solid #5d4866;
+      border-radius: 16px;
+      background: #3a2a44;
+      color: #fff;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.5;
+      text-align: center;
+      box-shadow: 0 4px 0 rgba(31, 17, 39, 0.28), 0 14px 30px rgba(40, 23, 52, 0.24);
+      transform: translateX(-50%);
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      background: rgba(44, 28, 64, 0.56);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 390px;
+      padding: 24px;
+      border: 3px solid var(--line-strong);
+      border-radius: 28px;
+      background: var(--paper);
+      box-shadow: 0 8px 0 #d9c3a0, 0 24px 50px rgba(30, 18, 48, 0.3);
+      text-align: center;
+    }
+    .modal-icon {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 10px;
+      border: 2px solid #ffc0b6;
+      border-radius: 19px;
+      background: #fff1ee;
+      color: #c44a38;
+      font-family: var(--font-round);
+      font-size: 28px;
+      font-weight: 900;
+      box-shadow: 0 4px 0 #ffd8d1;
+    }
+    .modal-card h3 { margin: 0 0 7px; font-size: 21px; line-height: 1.35; font-weight: 900; color: var(--ink); }
+    .modal-card p { margin: 0 0 19px; font-size: 14px; line-height: 1.7; color: var(--muted); }
+    .modal-actions { display: flex; gap: 10px; }
+    .modal-btn {
+      flex: 1;
+      min-height: 48px;
+      border: 2px solid;
+      border-radius: 15px;
+      font-size: 14.5px;
+      font-weight: 900;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+    }
+    .modal-btn:active { transform: translateY(2px); }
+    .modal-btn.cancel { border-color: var(--line-strong); background: #fffdf8; color: #5f4d6b; box-shadow: 0 4px 0 #eadcc8; }
+    .modal-btn.cancel:active { box-shadow: 0 2px 0 #eadcc8; }
+    .modal-btn.danger { border-color: #c54534; background: linear-gradient(180deg, #ff7e6c, #ee5d4a); color: #fff; box-shadow: 0 4px 0 #b83a2b; }
+    .modal-btn.danger:active { box-shadow: 0 2px 0 #b83a2b; }
+
+    /* ============ Responsive ============ */
+    @media (max-width: 900px) {
+      .hero-card { padding: 22px 22px; gap: 14px; }
+      .hero-art { width: 140px; }
+      .hero-mascot { width: 108px; height: 108px; }
+      .map-search { flex-basis: 100%; }
+      .map-search input { max-width: none; }
+    }
+    @media (max-width: 640px) {
+      .topbar-inner { gap: 8px; }
+      .brand-mark { width: 42px; height: 42px; border-radius: 14px; }
+      .brand-mark svg { width: 28px; height: 28px; }
+      .brand-title { font-size: 15px; }
+      .brand-kicker { display: none; }
+      .topbar-actions { gap: 6px; }
+      .pill-btn { min-height: 42px; padding: 0 10px; font-size: 12.5px; }
+      .pill-full { display: none; }
+      .pill-short { display: inline; }
+      .topbar { padding-bottom: 8px; }
+      .settings-grid { grid-template-columns: 1fr; }
+      .setting-row { flex-wrap: wrap; align-items: flex-start; }
+      .setting-control { width: auto; justify-content: flex-start; }
+      .setting-row.setting-wide { align-items: center; flex-wrap: nowrap; }
+      .hero-card { align-items: flex-start; padding: 18px 16px 16px; gap: 8px; border-radius: 25px; }
+      .hero-art { width: 66px; padding-top: 2px; }
+      .hero-mascot { width: 74px; height: 74px; }
+      .hero-bubble { display: none; }
+      .hero-kicker { padding: 4px 9px; font-size: 10.5px; }
+      .hero-title { margin-top: 8px; font-size: 21px; }
+      .hero-desc { font-size: 12.5px; line-height: 1.65; }
+      .hero-progress { margin-top: 11px; padding: 9px 10px 10px; border-radius: 14px; }
+      .hero-progress-head { font-size: 11.5px; }
+      .hero-progress-head strong { font-size: 13px; }
+      #view-map, #view-study, #view-quiz { gap: 14px; }
+      .map-toolbar { gap: 4px 10px; }
+      .stage-tabs { flex-basis: 100%; }
+      .stage-tab { min-height: 50px; padding: 6px 10px; }
+      .lesson-card { min-height: 0; padding: 14px; }
+      .study-hero { padding: 16px; }
+      .study-hero-mark { width: 44px; height: 44px; border-radius: 14px; font-size: 23px; }
+      .study-body { padding: 14px; gap: 13px; }
+      .example-panel { padding: 14px; border-radius: 18px; }
+      #study-core-en { font-size: 26px; }
+      .pitfall-panel { padding: 14px; border-radius: 18px; }
+      .quiz-card { padding: 16px; border-radius: 24px; gap: 13px; }
+      .quiz-topbar { gap: 8px; }
+      .quiz-topbar .back-btn { padding: 0 11px; font-size: 12px; }
+      .choice-btn { min-height: 56px; padding: 10px 12px; border-radius: 16px; font-size: 15px; }
+      .choice-listen { width: 50px; border-radius: 16px; }
+      .action-btn { padding: 0 16px; font-size: 15px; }
+      .quiz-action-bar .action-btn { min-width: 0; flex: 1; }
+      .complete-card { padding: 22px 16px 20px; border-radius: 26px; gap: 11px; }
+      .complete-mascot { width: 90px; height: 90px; }
+      .big-star { font-size: 35px; }
+      .feedback-box { padding: 14px; }
+      .feedback-head { flex-wrap: wrap; }
+      .feedback-answer { font-size: 17px; }
+      .feedback-listen { min-height: 38px; font-size: 11.5px; }
+    }
+    @media (max-width: 380px) {
+      .topbar-inner { gap: 6px; }
+      .brand-mark { width: 38px; height: 38px; }
+      .brand-mark svg { width: 25px; height: 25px; }
+      .brand-title { font-size: 13.5px; }
+      .topbar-actions { gap: 4px; }
+      .pill-btn { padding: 0 8px; font-size: 12px; }
+      #wrong-count-badge { min-width: 20px; height: 20px; font-size: 10.5px; }
+      .hero-art { width: 54px; }
+      .hero-mascot { width: 62px; height: 62px; }
+      .hero-title { font-size: 19.5px; }
+      .study-nav .back-btn { padding: 0 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
   </style>
 </head>
-<body class="flex flex-col" data-device="desktop" data-font="normal">
+<body data-device="desktop" data-font="normal">
 
-  <!-- Top Navigation & Audio/Device Controls -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-xs safe-header">
-    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
-          59课
+  <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="star-mascot" viewBox="0 0 120 120">
+      <path d="M60 9l14.6 30.4L109 43.3 83.7 66.7l6 32.9L60 83.3 30.3 99.6l6-32.9L11 43.3l34.4-3.9L60 9z" fill="#ffd34e" stroke="#3f2189" stroke-width="6" stroke-linejoin="round"/>
+      <path d="M25 62c6 15 19 26 36 30" fill="none" stroke="#fff0a8" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <circle cx="47" cy="56" r="5" fill="#3f2189"/>
+      <circle cx="73" cy="56" r="5" fill="#3f2189"/>
+      <circle cx="45.3" cy="54.2" r="1.8" fill="#fff"/>
+      <circle cx="71.3" cy="54.2" r="1.8" fill="#fff"/>
+      <path d="M50 68c5.5 5 14.5 5 20 0" fill="none" stroke="#3f2189" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="37" cy="65" r="5" fill="#ff8fa8" opacity=".7"/>
+      <circle cx="83" cy="65" r="5" fill="#ff8fa8" opacity=".7"/>
+      <path d="M14 20l4 7.5 7.5 4-7.5 4-4 7.5-4-7.5L2.5 31.5 10 27.5 14 20z" fill="#fff0a8" stroke="#3f2189" stroke-width="3" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="icon-speaker" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+      <path fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" d="M18.4 5.6a9 9 0 010 12.8"/>
+    </symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+    </symbol>
+  </svg>
+
+  <header class="topbar safe-header">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120"><use href="#star-mascot"/></svg>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">零基础学好英语语法</h1>
-          <div class="flex items-center gap-1.5 text-[11px] text-slate-500">
-            <span class="truncate">全书 1080 题完整版</span>
-            <span id="device-badge" class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600 font-medium shrink-0">自动: 电脑</span>
-          </div>
+        <div class="brand-copy">
+          <div class="brand-kicker">语法闯关小屋</div>
+          <h1 class="brand-title">零基础学好英语语法</h1>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <!-- Device Layout Selector -->
-        <select id="select-device" aria-label="设备适配模式" class="h-8 px-2 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-          <option value="auto">适配: 自动</option>
-          <option value="iphone">苹果手机</option>
-          <option value="android">安卓手机</option>
-          <option value="tablet">平板</option>
-          <option value="desktop">电脑网页</option>
-        </select>
-
-        <!-- Font Scale Toggle -->
-        <button id="btn-font-toggle" type="button" class="h-8 px-2.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200 hover:bg-slate-200 transition">
-          字号: 标准
+      <div class="topbar-actions">
+        <button id="btn-wrong-pool" type="button" class="pill-btn wrong-pill" title="打开错题宝箱">
+          <span class="pill-full">错题宝箱</span>
+          <span class="pill-short">错题</span>
+          <span id="wrong-count-badge">0</span>
         </button>
+        <button id="btn-settings-toggle" type="button" class="pill-btn settings-pill" aria-expanded="false" aria-controls="settings-panel">
+          <span class="pill-full">家长设置</span>
+          <span class="pill-short">设置</span>
+        </button>
+      </div>
+    </div>
 
-        <!-- Speed Toggle -->
-        <div class="flex items-center bg-slate-100 rounded-lg p-0.5 text-xs">
-          <button id="btn-speed-slow" type="button" class="px-2 py-1 rounded-md font-medium transition text-slate-600">0.75x</button>
-          <button id="btn-speed-normal" type="button" class="px-2 py-1 rounded-md font-medium transition bg-white text-indigo-700 shadow-xs">1.0x</button>
+    <div id="settings-panel" class="settings-panel hidden" role="dialog" aria-label="家长设置">
+      <div class="settings-head">
+        <div>
+          <h2>家长设置</h2>
+          <p>把屏幕、文字和朗读，调成最舒服的样子</p>
+        </div>
+        <button id="btn-close-settings" type="button" class="settings-close" aria-label="关闭设置">×</button>
+      </div>
+      <div class="settings-grid">
+        <div class="setting-row">
+          <span class="setting-name">屏幕适配<small>自动识别设备，也可以手动选择</small></span>
+          <div class="setting-control">
+            <select id="select-device" aria-label="设备适配模式" class="cute-select">
+              <option value="auto">自动</option>
+              <option value="iphone">苹果手机</option>
+              <option value="android">安卓手机</option>
+              <option value="tablet">平板</option>
+              <option value="desktop">电脑网页</option>
+            </select>
+            <span id="device-badge" class="device-badge">自动: 电脑</span>
+          </div>
         </div>
 
-        <!-- Accent Toggle -->
-        <div class="flex items-center bg-slate-100 rounded-lg p-0.5 text-xs">
-          <button id="btn-accent-us" type="button" class="px-2 py-1 rounded-md font-medium transition bg-white text-indigo-700 shadow-xs">美音</button>
-          <button id="btn-accent-uk" type="button" class="px-2 py-1 rounded-md font-medium transition text-slate-600">英音</button>
+        <div class="setting-row">
+          <span class="setting-name">文字大小<small>看不清时，可以放大一号</small></span>
+          <button id="btn-font-toggle" type="button" class="mini-toggle">
+            <span aria-hidden="true">Aa</span>
+            <span id="font-toggle-label">标准文字</span>
+          </button>
         </div>
 
-        <!-- Tap-to-speak Toggle -->
-        <button id="btn-tap-speak" type="button" class="h-8 px-2.5 rounded-lg text-xs font-medium border transition flex items-center gap-1 bg-indigo-50 border-indigo-200 text-indigo-700">
-          <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg>
-          <span class="hidden sm:inline">点词即读: 开</span>
-          <span class="sm:hidden">点读:开</span>
-        </button>
+        <div class="setting-row">
+          <span class="setting-name">朗读语速<small>刚开始听，慢一点更清楚</small></span>
+          <div class="setting-control">
+            <div class="segmented" role="group" aria-label="朗读语速">
+              <button id="btn-speed-slow" type="button" class="seg-btn">慢速</button>
+              <button id="btn-speed-normal" type="button" class="seg-btn is-active">正常</button>
+            </div>
+          </div>
+        </div>
 
-        <!-- Wrong Pool -->
-        <button id="btn-wrong-pool" type="button" class="h-8 px-2.5 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100 transition flex items-center gap-1">
-          <span>错题本</span>
-          <span id="wrong-count-badge" class="px-1.5 py-0.5 rounded-full bg-amber-200 text-amber-900 text-[11px]">0</span>
-        </button>
+        <div class="setting-row">
+          <span class="setting-name">发音口音<small>美式或英式，可以随时切换</small></span>
+          <div class="setting-control">
+            <div class="segmented" role="group" aria-label="发音口音">
+              <button id="btn-accent-us" type="button" class="seg-btn is-active">美音</button>
+              <button id="btn-accent-uk" type="button" class="seg-btn">英音</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">点词即读<small>点单词或词块时，马上读出声音</small></span>
+          <button id="btn-tap-speak" type="button" class="mini-toggle is-on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-speaker"/></svg>
+            <span id="tap-speak-label">已开启</span>
+          </button>
+        </div>
+
+        <div class="setting-row">
+          <span class="setting-name">语音状态<small>朗读功能由浏览器提供</small></span>
+          <span id="tts-status-text" class="tts-state">语音引擎就绪</span>
+        </div>
+
+        <div class="setting-row setting-wide">
+          <span class="setting-name">重新开始<small>清空 59 课进度和错题宝箱，无法恢复</small></span>
+          <button id="btn-open-reset" type="button" class="danger-btn">清空进度</button>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Toast Notification -->
-  <div id="toast" class="fixed bottom-16 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm shadow-lg transition-opacity max-w-[90vw] text-center"></div>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
-  <!-- In-page Confirmation Modal -->
-  <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-100">
-      <h3 class="text-base font-bold text-slate-900 mb-2">重置学习进度？</h3>
-      <p class="text-sm text-slate-600 mb-5">这会清空全书 59 课的分组通关记录和错题本，无法恢复。</p>
-      <div class="flex justify-end gap-2.5">
-        <button id="btn-cancel-reset" type="button" class="touch-btn px-4 py-2 rounded-xl text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">取消</button>
-        <button id="btn-confirm-reset" type="button" class="touch-btn px-4 py-2 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">确认重置</button>
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card">
+      <div class="modal-icon" aria-hidden="true">!</div>
+      <h3 id="confirm-title">要重新开始吗？</h3>
+      <p>这会把 59 课的学习进度和错题宝箱都清空，清空后不能恢复。</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" type="button" class="modal-btn cancel">先留着</button>
+        <button id="btn-confirm-reset" type="button" class="modal-btn danger">确认清空</button>
       </div>
     </div>
   </div>
 
   <!-- Main Content -->
-  <main class="flex-1 w-full mx-auto app-container">
+  <main class="app-container">
 
     <!-- VIEW 1: Lesson Map -->
-    <section id="view-map" class="space-y-4 sm:space-y-5 fade-in">
-      <!-- Progress Summary Card -->
-      <div class="bg-white rounded-2xl card-pad border border-slate-200 shadow-sm">
-        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">全书 59 课 · 4 大进阶阶段</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">完整保留原书《马上试试看》全部 <strong id="total-q-label">1080</strong> 道题，自动适配手机、平板与电脑</p>
-          </div>
-          <div class="flex items-center gap-3">
-            <div class="text-right">
-              <div class="text-[11px] text-slate-500">全书总进度</div>
-              <div class="text-base sm:text-lg font-bold text-indigo-600"><span id="solved-count">0</span> / <span id="total-count-num">1080</span></div>
+    <section id="view-map" class="fade-in">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <div class="hero-kicker">✦ 全书 59 课 · <span id="total-q-label">1080</span> 道小题</div>
+          <h2 class="hero-title">和星星仔一起，<br /><em>把英语句子变出来！</em></h2>
+          <p class="hero-desc">先看例句，再点单词听发音，最后闯关。原书《马上试试看》的练习都好好留着，手机、平板和电脑都能玩。</p>
+          <div class="hero-progress">
+            <div class="hero-progress-head">
+              <span>星星收集进度</span>
+              <strong><span id="solved-count">0</span> / <span id="total-count-num">1080</span> 题</strong>
             </div>
-            <button id="btn-open-reset" type="button" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition" title="重置进度">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-            </button>
+            <div class="progress-track">
+              <div id="overall-progress-bar"></div>
+            </div>
           </div>
         </div>
-        <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-          <div id="overall-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
-        </div>
-        <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
-          <span>点击带虚线英文单词可单个发音；手机端支持大触控按钮。</span>
-          <span id="tts-status-text" class="text-emerald-600 font-medium">语音引擎就绪</span>
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-bubble">今天也来闯 1 关吧！</div>
+          <svg class="hero-mascot" viewBox="0 0 120 120"><use href="#star-mascot"/></svg>
         </div>
       </div>
 
-      <!-- Stage Tabs & Search -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div id="stage-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
-          <button type="button" data-stage="all" class="stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition">全部 (59课)</button>
-          <button type="button" data-stage="1" class="stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">第一阶段 L1–14</button>
-          <button type="button" data-stage="2" class="stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">第二阶段 L15–32</button>
-          <button type="button" data-stage="3" class="stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">第三阶段 L33–43</button>
-          <button type="button" data-stage="4" class="stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition">第四阶段 L44–59</button>
+      <div class="map-toolbar">
+        <div id="stage-tabs" class="stage-tabs no-scrollbar" role="tablist" aria-label="学习阶段">
+          <button type="button" data-stage="all" class="stage-tab is-active" role="tab" aria-selected="true">
+            <span class="tab-dot">全</span>
+            <span class="tab-text">全部<small>59 课</small></span>
+          </button>
+          <button type="button" data-stage="1" class="stage-tab" role="tab" aria-selected="false">
+            <span class="tab-dot">1</span>
+            <span class="tab-text">核心句型<small>L1–14</small></span>
+          </button>
+          <button type="button" data-stage="2" class="stage-tab" role="tab" aria-selected="false">
+            <span class="tab-dot">2</span>
+            <span class="tab-text">介词与动词<small>L15–32</small></span>
+          </button>
+          <button type="button" data-stage="3" class="stage-tab" role="tab" aria-selected="false">
+            <span class="tab-dot">3</span>
+            <span class="tab-text">动词与句法<small>L33–43</small></span>
+          </button>
+          <button type="button" data-stage="4" class="stage-tab" role="tab" aria-selected="false">
+            <span class="tab-dot">4</span>
+            <span class="tab-text">时态与高阶<small>L44–59</small></span>
+          </button>
         </div>
 
-        <div class="relative sm:w-56 shrink-0">
-          <input id="lesson-search" type="search" placeholder="搜索课号或语法点..." class="w-full h-9 pl-8 pr-3 rounded-xl text-base sm:text-xs bg-white border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-          <svg class="w-4 h-4 text-slate-400 absolute left-2.5 top-2.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/></svg>
-        </div>
+        <label class="map-search">
+          <input id="lesson-search" type="search" autocomplete="off" placeholder="搜课号或例句..." aria-label="搜索课号或例句" />
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-search"/></svg>
+        </label>
       </div>
 
-      <!-- Lesson Grid -->
       <div id="lesson-grid" class="lesson-grid-layout"></div>
     </section>
 
     <!-- VIEW 2: Study Card & Set Selector -->
-    <section id="view-study" class="hidden space-y-4 fade-in">
-      <div class="flex items-center justify-between">
-        <button id="btn-study-back" type="button" class="touch-btn inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-          <span>返回课程地图</span>
+    <section id="view-study" class="hidden fade-in">
+      <div class="study-nav">
+        <button id="btn-study-back" type="button" class="back-btn touch-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg>
+          <span>返回关卡地图</span>
         </button>
-        <div class="flex items-center gap-2">
-          <span id="study-stage-badge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-600">阶段 1</span>
-          <span id="study-lesson-badge" class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">Lesson 1</span>
+        <div class="study-badges">
+          <span id="study-stage-badge" class="tag stage-tag">阶段 1</span>
+          <span id="study-lesson-badge" class="tag lesson-tag">Lesson 1</span>
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="card-pad border-b border-slate-100 bg-gradient-to-r from-indigo-50/70 to-slate-50">
-          <h2 id="study-title" class="text-lg sm:text-xl font-bold text-slate-900"></h2>
-          <p class="text-xs text-slate-500 mt-1">点击下方任意英文单词可单独发音，点击喇叭按钮朗读整句</p>
+      <div class="study-card">
+        <div class="study-hero">
+          <div class="study-hero-mark" aria-hidden="true">★</div>
+          <div class="study-hero-copy">
+            <span class="eyebrow">本关小课堂</span>
+            <h2 id="study-title"></h2>
+          </div>
         </div>
 
-        <div class="card-pad space-y-4 sm:space-y-5">
-          <!-- Core Example -->
-          <div class="bg-slate-50 rounded-xl p-4 border border-slate-200/80">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">核心例句</span>
-              <button id="btn-speak-core" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700 transition shadow-xs">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-                <span>朗读整句</span>
+        <div class="study-body">
+          <div class="example-panel">
+            <div class="panel-heading">
+              <span class="section-chip">核心例句</span>
+              <button id="btn-speak-core" type="button" class="chunky-btn purple small">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-speaker"/></svg>
+                <span>听整句</span>
               </button>
             </div>
-            <div id="study-core-en" class="text-lg sm:text-2xl font-bold text-slate-900 leading-relaxed"></div>
-            <div id="study-core-zh" class="text-sm text-slate-600 mt-1.5"></div>
+            <div id="study-core-en"></div>
+            <div id="study-core-zh"></div>
+            <p class="speak-hint">点一下任意英文单词，就能听它怎么读。</p>
           </div>
 
-          <!-- CN vs EN Difference & Formula -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-            <div class="rounded-xl p-4 bg-blue-50/60 border border-blue-100">
-              <div class="text-xs font-bold text-blue-800 mb-1.5">英文和中文，哪里不一样？</div>
-              <p id="study-diff" class="scaled-text text-sm text-slate-700 leading-relaxed"></p>
+          <div class="study-notes-grid">
+            <div class="note-card note-blue">
+              <div class="note-title">找不同</div>
+              <p id="study-diff"></p>
             </div>
-            <div class="rounded-xl p-4 bg-emerald-50/60 border border-emerald-100">
-              <div class="text-xs font-bold text-emerald-800 mb-1.5">必学重点公式</div>
-              <p id="study-formula" class="scaled-text text-sm font-medium text-slate-800 leading-relaxed"></p>
+            <div class="note-card note-mint">
+              <div class="note-title">魔法公式</div>
+              <p id="study-formula"></p>
             </div>
           </div>
 
-          <!-- Common Pitfall -->
-          <div id="study-pitfall-box" class="rounded-xl p-4 bg-rose-50/50 border border-rose-100">
-            <div class="text-xs font-bold text-rose-700 mb-2">原书常见错误避坑</div>
-            <div class="space-y-2 text-sm">
-              <div id="study-wrong-row" class="flex items-start gap-2 text-rose-700">
-                <span class="font-bold shrink-0">✕</span>
-                <span id="study-wrong-en" class="line-through"></span>
+          <div id="study-pitfall-box" class="pitfall-panel">
+            <div class="pitfall-title">小侦探，找出错在哪里</div>
+            <div class="pitfall-rows">
+              <div id="study-wrong-row" class="pitfall-wrong">
+                <span class="mark x" aria-hidden="true">✕</span>
+                <span id="study-wrong-en"></span>
               </div>
-              <div class="flex items-center justify-between gap-2 text-emerald-700 font-medium">
-                <div class="flex items-start gap-2">
-                  <span class="font-bold shrink-0">✓</span>
-                  <div id="study-right-en"></div>
-                </div>
-                <button id="btn-speak-right" type="button" class="shrink-0 p-1.5 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200 transition" title="朗读正确例句">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+              <div class="pitfall-right">
+                <span class="mark check" aria-hidden="true">✓</span>
+                <div id="study-right-en"></div>
+                <button id="btn-speak-right" type="button" class="icon-btn mint" title="朗读正确例句" aria-label="朗读正确例句">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-speaker"/></svg>
                 </button>
               </div>
-              <p id="study-pitfall-note" class="text-xs text-slate-600 pt-1"></p>
             </div>
+            <p id="study-pitfall-note"></p>
           </div>
 
-          <!-- Practice Sets Section -->
-          <div class="pt-2 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-bold text-slate-900">马上试试看 · 分组闯关（共 <span id="study-q-count">0</span> 题）</h3>
-              <button id="btn-start-all" type="button" class="touch-btn px-2.5 text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition">
-                整课全部连刷 →
-              </button>
+          <div class="practice-section">
+            <div class="practice-head">
+              <div>
+                <span class="eyebrow">马上试试看</span>
+                <h3>选一个小组，开始闯关！ <span class="count-pill">共 <span id="study-q-count">0</span> 题</span></h3>
+              </div>
+              <button id="btn-start-all" type="button" class="text-link-btn">整课连刷 →</button>
             </div>
-            <div id="study-sets-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="study-sets-grid" class="sets-grid"></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- VIEW 3: Interactive Quiz -->
-    <section id="view-quiz" class="hidden space-y-4 fade-in">
-      <div class="flex items-center justify-between gap-3">
-        <button id="btn-quiz-exit" type="button" class="touch-btn inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-indigo-600 transition">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+    <section id="view-quiz" class="hidden fade-in">
+      <div class="quiz-topbar">
+        <button id="btn-quiz-exit" type="button" class="back-btn touch-btn">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-back"/></svg>
           <span id="quiz-exit-label">返回课程</span>
         </button>
-        <div class="flex items-center gap-3 flex-1 max-w-xs">
-          <div class="flex-1 h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div id="quiz-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div id="quiz-progress-bar"></div>
           </div>
-          <span id="quiz-counter" class="text-xs font-semibold text-slate-600 shrink-0">1 / 8</span>
+          <span id="quiz-counter" class="quiz-counter">1 / 8</span>
         </div>
       </div>
 
-      <!-- Question Card -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm card-pad space-y-4 sm:space-y-5">
-        <div class="flex items-center justify-between gap-2">
-          <span id="q-type-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700"></span>
-          <span id="q-lesson-tag" class="text-xs text-slate-400 font-medium"></span>
+      <div class="quiz-card">
+        <div class="quiz-meta">
+          <span id="q-type-badge" class="tag quiz-type-tag"></span>
+          <span id="q-lesson-tag" class="quiz-lesson-tag"></span>
         </div>
 
-        <!-- Prompt Area -->
-        <div class="space-y-1.5">
-          <h3 id="q-prompt" class="scaled-lg font-bold text-slate-900 leading-snug"></h3>
-          <p id="q-subprompt" class="text-xs sm:text-sm text-slate-500"></p>
+        <div class="prompt-area">
+          <div class="prompt-kicker">小小翻译官</div>
+          <h3 id="q-prompt" class="quiz-prompt"></h3>
+          <p id="q-subprompt" class="quiz-subprompt"></p>
         </div>
 
-        <!-- Dynamic Interaction Area -->
-        <div id="q-interaction-area" class="space-y-3"></div>
+        <div id="q-interaction-area" class="quiz-interaction"></div>
 
-        <!-- Feedback Box -->
-        <div id="q-feedback" class="hidden rounded-xl p-4 border fade-in">
-          <div class="flex items-center justify-between gap-2 mb-2">
-            <div id="feedback-status" class="font-bold text-sm"></div>
-            <button id="btn-speak-answer" type="button" class="touch-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium bg-white/80 border border-slate-200 text-slate-700 hover:bg-white transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
-              <span>朗读正确句</span>
-              <span class="kbd-hint ml-1 px-1 py-0.5 text-[10px] rounded bg-slate-100 text-slate-500">R</span>
+        <div id="q-feedback" class="feedback-box hidden fade-in">
+          <div class="feedback-head">
+            <div id="feedback-status" class="feedback-status"></div>
+            <button id="btn-speak-answer" type="button" class="feedback-listen">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-speaker"/></svg>
+              <span>听正确句</span>
+              <span class="kbd-hint">R</span>
             </button>
           </div>
-          <div id="feedback-answer-tokens" class="text-base font-semibold text-slate-900 mb-1.5"></div>
-          <p id="feedback-explain" class="text-sm text-slate-700 leading-relaxed"></p>
+          <div id="feedback-answer-tokens" class="feedback-answer"></div>
+          <p id="feedback-explain" class="feedback-explain"></p>
         </div>
 
-        <!-- Action Footer (Sticky on mobile) -->
-        <div class="quiz-sticky-bar pt-2 flex justify-end gap-2">
-          <button id="btn-check-build" type="button" class="touch-btn hidden w-full sm:w-auto px-6 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition items-center justify-center gap-2">
-            <span>提交检查</span>
-            <span class="kbd-hint px-1.5 py-0.5 text-[10px] rounded bg-indigo-500 text-white">Enter</span>
+        <div class="quiz-sticky-bar quiz-action-bar">
+          <button id="btn-check-build" type="button" class="action-btn primary hidden">
+            <span>检查答案</span>
+            <span class="kbd-hint">Enter</span>
           </button>
-          <button id="btn-next-q" type="button" class="touch-btn hidden w-full sm:w-auto px-6 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm hover:bg-slate-800 transition items-center justify-center gap-2">
+          <button id="btn-next-q" type="button" class="action-btn secondary hidden">
             <span>下一题 →</span>
-            <span class="kbd-hint px-1.5 py-0.5 text-[10px] rounded bg-slate-700 text-slate-200">Enter</span>
+            <span class="kbd-hint">Enter</span>
           </button>
         </div>
       </div>
@@ -425,31 +2032,38 @@
 
     <!-- VIEW 4: Completion Summary -->
     <section id="view-complete" class="hidden fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center max-w-lg mx-auto space-y-5">
-        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      <div class="complete-card">
+        <div class="confetti-field" aria-hidden="true">
+          <i style="--x:6%;--d:2.4s;--delay:.05s;--c:#ff7b6b;--drift:36px;--rot:320deg"></i>
+          <i style="--x:15%;--d:2.8s;--delay:.28s;--c:#ffd34e;--drift:-24px;--rot:-280deg"></i>
+          <i style="--x:24%;--d:2.2s;--delay:.12s;--c:#7c4dff;--drift:44px;--rot:400deg"></i>
+          <i style="--x:35%;--d:2.7s;--delay:.42s;--c:#1fbf9b;--drift:-30px;--rot:-360deg"></i>
+          <i style="--x:46%;--d:2.3s;--delay:.2s;--c:#ff8fb3;--drift:28px;--rot:300deg"></i>
+          <i style="--x:55%;--d:2.9s;--delay:.5s;--c:#3aa8e8;--drift:-44px;--rot:-420deg"></i>
+          <i style="--x:64%;--d:2.5s;--delay:.08s;--c:#ffd34e;--drift:32px;--rot:340deg"></i>
+          <i style="--x:74%;--d:2.1s;--delay:.36s;--c:#ff7b6b;--drift:-26px;--rot:-300deg"></i>
+          <i style="--x:82%;--d:2.7s;--delay:.18s;--c:#7c4dff;--drift:40px;--rot:380deg"></i>
+          <i style="--x:90%;--d:2.4s;--delay:.46s;--c:#1fbf9b;--drift:-18px;--rot:-260deg"></i>
+          <i style="--x:96%;--d:2.6s;--delay:.3s;--c:#ff8fb3;--drift:24px;--rot:320deg"></i>
+          <i style="--x:41%;--d:2.9s;--delay:.6s;--c:#ffd34e;--drift:-36px;--rot:-340deg"></i>
         </div>
-        <div>
-          <h2 id="complete-title" class="text-xl sm:text-2xl font-bold text-slate-900">本组练习完成！</h2>
-          <p id="complete-subtitle" class="text-sm text-slate-500 mt-1"></p>
-        </div>
-        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-100">
-          <div>
-            <div class="text-xs text-slate-500">本次正确率</div>
-            <div id="complete-accuracy" class="text-2xl font-bold text-indigo-600 mt-0.5">100%</div>
+        <svg class="complete-mascot" viewBox="0 0 120 120" aria-hidden="true"><use href="#star-mascot"/></svg>
+        <div id="complete-stars" class="complete-stars" aria-label="星星评价"></div>
+        <h2 id="complete-title">本组练习完成！</h2>
+        <p id="complete-subtitle"></p>
+        <div class="complete-stats">
+          <div class="stat-card accuracy">
+            <div class="stat-label">本次正确率</div>
+            <div id="complete-accuracy" class="stat-value">100%</div>
           </div>
-          <div>
-            <div class="text-xs text-slate-500">答对题数</div>
-            <div id="complete-score" class="text-2xl font-bold text-slate-800 mt-0.5">8 / 8</div>
+          <div class="stat-card score">
+            <div class="stat-label">答对题数</div>
+            <div id="complete-score" class="stat-value">8 / 8</div>
           </div>
         </div>
-        <div class="flex flex-col sm:flex-row gap-3 pt-2">
-          <button id="btn-complete-back" type="button" class="touch-btn flex-1 px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50 transition">
-            返回本课分组
-          </button>
-          <button id="btn-complete-next" type="button" class="touch-btn flex-1 px-4 py-2.5 rounded-xl bg-indigo-600 text-white font-semibold text-sm hover:bg-indigo-700 transition">
-            继续下一组 →
-          </button>
+        <div class="complete-actions">
+          <button id="btn-complete-back" type="button" class="action-btn ghost touch-btn">返回本课分组</button>
+          <button id="btn-complete-next" type="button" class="action-btn primary touch-btn">继续下一组 →</button>
         </div>
       </div>
     </section>
@@ -602,7 +2216,11 @@
 
       const fontBtn = document.getElementById("btn-font-toggle");
       if (fontBtn) {
-        fontBtn.textContent = appState.settings.fontScale === "large" ? "字号: 偏大" : "字号: 标准";
+        const isLarge = appState.settings.fontScale === "large";
+        fontBtn.classList.toggle("is-on", isLarge);
+        fontBtn.setAttribute("aria-pressed", String(isLarge));
+        const fontLabel = document.getElementById("font-toggle-label");
+        if (fontLabel) fontLabel.textContent = isLarge ? "大号文字" : "标准文字";
       }
     }
 
@@ -713,38 +2331,37 @@
     function updateSettingsUI() {
       const slowBtn = document.getElementById("btn-speed-slow");
       const normBtn = document.getElementById("btn-speed-normal");
-      if (appState.settings.rate < 0.9) {
-        slowBtn.className = "px-2 py-1 rounded-md font-medium transition bg-white text-indigo-700 shadow-xs";
-        normBtn.className = "px-2 py-1 rounded-md font-medium transition text-slate-600";
-      } else {
-        normBtn.className = "px-2 py-1 rounded-md font-medium transition bg-white text-indigo-700 shadow-xs";
-        slowBtn.className = "px-2 py-1 rounded-md font-medium transition text-slate-600";
-      }
+      const speedSlow = appState.settings.rate < 0.9;
+      slowBtn.className = speedSlow ? "seg-btn is-active" : "seg-btn";
+      normBtn.className = speedSlow ? "seg-btn" : "seg-btn is-active";
+      slowBtn.setAttribute("aria-pressed", String(speedSlow));
+      normBtn.setAttribute("aria-pressed", String(!speedSlow));
 
       const usBtn = document.getElementById("btn-accent-us");
       const ukBtn = document.getElementById("btn-accent-uk");
-      if (appState.settings.lang === "en-US") {
-        usBtn.className = "px-2 py-1 rounded-md font-medium transition bg-white text-indigo-700 shadow-xs";
-        ukBtn.className = "px-2 py-1 rounded-md font-medium transition text-slate-600";
-      } else {
-        ukBtn.className = "px-2 py-1 rounded-md font-medium transition bg-white text-indigo-700 shadow-xs";
-        usBtn.className = "px-2 py-1 rounded-md font-medium transition text-slate-600";
-      }
+      const isUS = appState.settings.lang === "en-US";
+      usBtn.className = isUS ? "seg-btn is-active" : "seg-btn";
+      ukBtn.className = isUS ? "seg-btn" : "seg-btn is-active";
+      usBtn.setAttribute("aria-pressed", String(isUS));
+      ukBtn.setAttribute("aria-pressed", String(!isUS));
 
       const tapBtn = document.getElementById("btn-tap-speak");
-      if (appState.settings.tapWordSpeak) {
-        tapBtn.className = "h-8 px-2.5 rounded-lg text-xs font-medium border transition flex items-center gap-1 bg-indigo-50 border-indigo-200 text-indigo-700";
-        tapBtn.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/></svg><span class="hidden sm:inline">点词即读: 开</span><span class="sm:hidden">点读:开</span>`;
-      } else {
-        tapBtn.className = "h-8 px-2.5 rounded-lg text-xs font-medium border transition flex items-center gap-1 bg-slate-50 border-slate-200 text-slate-500";
-        tapBtn.innerHTML = `<svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/></svg><span class="hidden sm:inline">点词即读: 关</span><span class="sm:hidden">点读:关</span>`;
-      }
+      const tapOn = appState.settings.tapWordSpeak;
+      tapBtn.className = tapOn ? "mini-toggle is-on" : "mini-toggle";
+      tapBtn.setAttribute("aria-pressed", String(tapOn));
+      const tapLabel = document.getElementById("tap-speak-label");
+      if (tapLabel) tapLabel.textContent = tapOn ? "已开启" : "已关闭";
 
       document.getElementById("wrong-count-badge").textContent = appState.wrongPool.length;
-      if (!ttsSupported) {
-        const statusEl = document.getElementById("tts-status-text");
-        statusEl.textContent = "浏览器不支持语音合成";
-        statusEl.className = "text-amber-600 font-medium";
+      const statusEl = document.getElementById("tts-status-text");
+      if (statusEl) {
+        if (!ttsSupported) {
+          statusEl.textContent = "暂不支持朗读";
+          statusEl.className = "tts-state is-warn";
+        } else {
+          statusEl.textContent = "语音引擎就绪";
+          statusEl.className = "tts-state";
+        }
       }
       applyDeviceLayout();
     }
@@ -776,7 +2393,7 @@
       });
 
       if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-2xl p-8 text-center text-sm text-slate-500 border border-slate-200">没有找到匹配的课程，试试清空搜索词或切换阶段。</div>`;
+        grid.innerHTML = `<div class="empty-state">没有找到匹配的课程，试试清空搜索词或切换阶段。</div>`;
         return;
       }
 
@@ -786,33 +2403,44 @@
         const isDone = lSolved === lTotal;
 
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl p-4 border border-slate-200 hover:border-indigo-300 hover:shadow-md transition cursor-pointer flex flex-col justify-between gap-3";
+        card.className = `lesson-card${isDone ? " is-done" : ""}`;
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Lesson ${lesson.id}，${lesson.title}，已答对 ${lSolved} 题，共 ${lTotal} 题，点击进入学习`);
 
         const topRow = document.createElement("div");
-        topRow.className = "flex items-start justify-between gap-2";
+        topRow.className = "lesson-card-top";
         topRow.innerHTML = `
-          <div>
-            <div class="flex items-center gap-1.5">
-              <span class="inline-block px-2 py-0.5 rounded-md text-[11px] font-bold ${isDone ? 'bg-emerald-100 text-emerald-700' : 'bg-indigo-50 text-indigo-700'}">Lesson ${lesson.id}</span>
-              <span class="text-[11px] text-slate-400">阶段 ${lesson.stage}</span>
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900 mt-1.5 leading-snug">${lesson.title}</h3>
+          <div class="lesson-number" aria-hidden="true">
+            ${String(lesson.id).padStart(2, "0")}
+            <small>课</small>
           </div>
-          <span class="text-xs font-semibold shrink-0 ${isDone ? 'text-emerald-600' : 'text-slate-400'}">${lSolved} / ${lTotal} 题</span>
+          <div class="lesson-head">
+            <div class="lesson-tags">
+              <span class="tag stage-tag">第 ${lesson.stage} 阶段</span>
+              ${isDone ? '<span class="tag done-tag">已通关</span>' : ''}
+            </div>
+            <h3 class="lesson-title">${lesson.title}</h3>
+          </div>
+          <div class="lesson-count" aria-hidden="true">
+            <span class="count-star">${isDone ? "★" : "☆"}</span>
+            <span>${lSolved}/${lTotal}</span>
+          </div>
         `;
 
         const bottomRow = document.createElement("div");
-        bottomRow.className = "flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100";
+        bottomRow.className = "lesson-footer";
 
         const corePreview = document.createElement("span");
-        corePreview.className = "text-xs text-slate-500 truncate font-medium";
+        corePreview.className = "lesson-example";
         corePreview.textContent = lesson.coreEn;
 
         const speakMini = document.createElement("button");
         speakMini.type = "button";
-        speakMini.className = "shrink-0 p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-indigo-100 hover:text-indigo-700 transition";
+        speakMini.className = "icon-btn speak-mini";
         speakMini.title = "试听核心例句";
-        speakMini.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`;
+        speakMini.setAttribute("aria-label", `试听 Lesson ${lesson.id} 核心例句`);
+        speakMini.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-speaker"/></svg>`;
         speakMini.addEventListener("click", (e) => {
           e.stopPropagation();
           speakText(lesson.coreEn);
@@ -823,6 +2451,13 @@
         card.appendChild(topRow);
         card.appendChild(bottomRow);
         card.addEventListener("click", () => openStudyCard(lesson.id));
+        card.addEventListener("keydown", (e) => {
+          if (e.target !== card) return;
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openStudyCard(lesson.id);
+          }
+        });
         grid.appendChild(card);
       });
     }
@@ -873,14 +2508,18 @@
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `touch-btn flex items-center justify-between p-3.5 rounded-xl border text-left transition ${isSetDone ? 'bg-emerald-50/70 border-emerald-200 hover:bg-emerald-100/70' : 'bg-slate-50 border-slate-200 hover:border-indigo-300 hover:bg-indigo-50/40'}`;
+        btn.className = `touch-btn set-card${isSetDone ? " is-done" : ""}`;
         btn.innerHTML = `
-          <div>
-            <div class="text-sm font-bold text-slate-900">第 ${sIdx + 1} 组（第 ${startNum}–${endNum} 题）</div>
-            <div class="text-xs text-slate-500 mt-0.5">共 ${setQuestions.length} 题 · 已答对 ${setSolved} 题</div>
+          <div class="set-info">
+            <div class="set-title">
+              <span class="set-number">第 ${sIdx + 1} 组</span>
+              <span class="set-range">第 ${startNum}–${endNum} 题</span>
+            </div>
+            <div class="set-desc">共 ${setQuestions.length} 题 · 已答对 ${setSolved} 题</div>
           </div>
-          <span class="px-2.5 py-1 rounded-lg text-xs font-semibold ${isSetDone ? 'bg-emerald-200/80 text-emerald-900' : 'bg-indigo-600 text-white'}">
-            ${isSetDone ? '再刷一遍' : '开始'}
+          <span class="set-action">
+            ${isSetDone ? "再玩一次" : "开始"}
+            <span aria-hidden="true">→</span>
           </span>
         `;
         btn.addEventListener("click", () => startQuizSession(setQuestions, {
@@ -932,8 +2571,11 @@
       quizState.answered = false;
 
       const total = quizState.queue.length;
+      const progressPct = Math.round((quizState.index / total) * 100);
       document.getElementById("quiz-counter").textContent = `${quizState.index + 1} / ${total}`;
-      document.getElementById("quiz-progress-bar").style.width = `${Math.round((quizState.index / total) * 100)}%`;
+      document.getElementById("quiz-progress-bar").style.width = `${progressPct}%`;
+      const progressEl = document.querySelector(".quiz-progress");
+      if (progressEl) progressEl.setAttribute("aria-valuenow", String(progressPct));
 
       document.getElementById("q-type-badge").textContent = q.type === "mcq" ? "中译英 · 语法辨析" : "中译英 · 拼句练习";
       document.getElementById("q-lesson-tag").textContent = `Lesson ${q.lessonId} · ${q.id}`;
@@ -961,24 +2603,26 @@
 
     function renderMcqUI(q, area) {
       const list = document.createElement("div");
-      list.className = "space-y-2.5";
+      list.className = "choice-list";
 
       q.options.forEach((optText, idx) => {
         const row = document.createElement("div");
-        row.className = "flex items-stretch gap-2";
+        row.className = "choice-row";
 
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "touch-btn flex-1 text-left px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/70 hover:border-indigo-300 hover:bg-indigo-50/50 transition text-sm sm:text-base font-medium text-slate-800 flex items-center justify-between gap-2";
+        btn.className = "touch-btn choice-btn";
         btn.dataset.optIdx = idx;
-        btn.innerHTML = `<span><span class="kbd-hint mr-2 px-1.5 py-0.5 text-[11px] rounded bg-slate-200 text-slate-600">${idx + 1}</span>${optText}</span>`;
+        btn.setAttribute("aria-label", `选项 ${idx + 1}：${optText}`);
+        btn.innerHTML = `<span><span class="kbd-hint">${idx + 1}</span><span>${optText}</span></span>`;
         btn.addEventListener("click", () => handleMcqChoice(idx, list));
 
         const spk = document.createElement("button");
         spk.type = "button";
-        spk.className = "touch-btn shrink-0 px-3 rounded-xl border border-slate-200 bg-white text-slate-500 hover:text-indigo-600 hover:border-indigo-200 transition flex items-center justify-center";
-        spk.title = "试听该选项发音";
-        spk.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`;
+        spk.className = "touch-btn choice-listen";
+        spk.title = "试听这个选项的发音";
+        spk.setAttribute("aria-label", `试听选项 ${idx + 1}`);
+        spk.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#icon-speaker"/></svg>`;
         spk.addEventListener("click", (e) => {
           e.stopPropagation();
           speakText(optText);
@@ -1003,11 +2647,11 @@
         const idx = Number(b.dataset.optIdx);
         b.disabled = true;
         if (idx === q.answerIndex) {
-          b.className = "touch-btn flex-1 text-left px-4 py-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-sm sm:text-base font-semibold text-emerald-900 flex items-center justify-between gap-2";
+          b.className = "touch-btn choice-btn is-correct";
         } else if (idx === chosenIdx && !isCorrect) {
-          b.className = "touch-btn flex-1 text-left px-4 py-3 rounded-xl border-2 border-rose-400 bg-rose-50 text-sm sm:text-base font-medium text-rose-800 flex items-center justify-between gap-2";
+          b.className = "touch-btn choice-btn is-wrong";
         } else {
-          b.className = "touch-btn flex-1 text-left px-4 py-3 rounded-xl border border-slate-200 bg-slate-50/40 text-sm sm:text-base text-slate-400 flex items-center justify-between gap-2";
+          b.className = "touch-btn choice-btn is-dimmed";
         }
       });
 
@@ -1032,15 +2676,25 @@
       }));
       quizState.buildSelected = [];
 
+      const answerLabel = document.createElement("div");
+      answerLabel.className = "build-label";
+      answerLabel.textContent = "① 把单词排成一句话";
+
       const answerBox = document.createElement("div");
       answerBox.id = "build-answer-box";
-      answerBox.className = "min-h-[64px] p-3 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50/70 flex flex-wrap gap-2 items-center";
+      answerBox.className = "answer-tray";
+
+      const bankLabel = document.createElement("div");
+      bankLabel.className = "build-label";
+      bankLabel.textContent = "② 点一下单词，按顺序放进上面的小框";
 
       const bankBox = document.createElement("div");
       bankBox.id = "build-bank-box";
-      bankBox.className = "flex flex-wrap gap-2 pt-1";
+      bankBox.className = "word-bank";
 
+      area.appendChild(answerLabel);
       area.appendChild(answerBox);
+      area.appendChild(bankLabel);
       area.appendChild(bankBox);
 
       const checkBtn = document.getElementById("btn-check-build");
@@ -1060,8 +2714,8 @@
 
       if (quizState.buildSelected.length === 0) {
         const hint = document.createElement("span");
-        hint.className = "text-xs text-slate-400";
-        hint.textContent = "请按顺序点击下方单词词块组成完整英文句子...";
+        hint.className = "tray-hint";
+        hint.textContent = "点下面的单词，把句子拼出来吧";
         answerBox.appendChild(hint);
       } else {
         quizState.buildSelected.forEach(tileId => {
@@ -1069,7 +2723,8 @@
           const btn = document.createElement("button");
           btn.type = "button";
           btn.disabled = quizState.answered;
-          btn.className = "tile-btn px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-sm sm:text-base font-medium shadow-xs hover:bg-indigo-700";
+          btn.className = "tile-btn placed-tile";
+          btn.title = "点一下放回单词堆";
           btn.textContent = tile.word;
           btn.addEventListener("click", () => {
             if (quizState.answered) return;
@@ -1085,10 +2740,9 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.disabled = tile.used || quizState.answered;
-        btn.className = tile.used
-          ? "tile-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-300 border border-slate-200 text-sm sm:text-base font-medium cursor-default"
-          : "tile-btn px-3.5 py-2 rounded-xl bg-white text-slate-800 border border-slate-300 hover:border-indigo-400 hover:bg-indigo-50 text-sm sm:text-base font-medium shadow-xs";
+        btn.className = `tile-btn word-tile${tile.used ? " is-used" : ""}`;
         btn.textContent = tile.word;
+        btn.setAttribute("aria-label", `${tile.word}${tile.used ? "，已经放进句子" : "，点一下放进句子"}`);
         btn.addEventListener("click", () => {
           if (tile.used || quizState.answered) return;
           if (appState.settings.tapWordSpeak) {
@@ -1107,7 +2761,7 @@
       if (quizState.answered) return;
       const q = quizState.queue[quizState.index];
       if (quizState.buildSelected.length === 0) {
-        showToast("请先点选单词拼成句子");
+        showToast("先点下面的单词，把句子拼出来吧");
         return;
       }
       quizState.answered = true;
@@ -1140,15 +2794,13 @@
       const ansTokensEl = document.getElementById("feedback-answer-tokens");
       const explainEl = document.getElementById("feedback-explain");
 
+      fb.className = `feedback-box fade-in ${isCorrect ? "is-success" : "is-error"}`;
       fb.classList.remove("hidden");
+      statusEl.className = "feedback-status";
       if (isCorrect) {
-        fb.className = "rounded-xl p-4 border border-emerald-200 bg-emerald-50/80 fade-in";
-        statusEl.className = "font-bold text-sm text-emerald-800";
-        statusEl.textContent = "✓ 回答正确！";
+        statusEl.textContent = "答对啦，真棒！";
       } else {
-        fb.className = "rounded-xl p-4 border border-rose-200 bg-rose-50/80 fade-in";
-        statusEl.className = "font-bold text-sm text-rose-800";
-        statusEl.textContent = "✕ 再对照一下原书答案";
+        statusEl.textContent = "差一点点，看看正确答案";
       }
 
       renderClickableTokens(ansTokensEl, q.answerText);
@@ -1186,7 +2838,14 @@
         }
       }
 
-      document.getElementById("complete-title").textContent = quizState.meta.mode === "wrong" ? "错题本复习完成！" : "本组练习完成！";
+      const starCount = acc >= 80 ? 3 : acc >= 50 ? 2 : 1;
+      const starEl = document.getElementById("complete-stars");
+      if (starEl) {
+        starEl.innerHTML = [0, 1, 2].map(i => `<span class="big-star${i < starCount ? " is-lit" : ""}" aria-hidden="true">★</span>`).join("");
+        starEl.setAttribute("aria-label", `获得 ${starCount} 颗星`);
+      }
+
+      document.getElementById("complete-title").textContent = quizState.meta.mode === "wrong" ? "错题复习完成啦！" : "闯关完成啦！";
       document.getElementById("complete-subtitle").textContent = quizState.meta.title;
       document.getElementById("complete-accuracy").textContent = `${acc}%`;
       document.getElementById("complete-score").textContent = `${correct} / ${total}`;
@@ -1261,13 +2920,37 @@
       saveState(); updateSettingsUI();
     });
 
+    // Settings drawer
+    const settingsPanel = document.getElementById("settings-panel");
+    const settingsToggle = document.getElementById("btn-settings-toggle");
+    function setSettingsOpen(open) {
+      if (!settingsPanel || !settingsToggle) return;
+      settingsPanel.classList.toggle("hidden", !open);
+      settingsToggle.setAttribute("aria-expanded", String(open));
+    }
+    settingsToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setSettingsOpen(settingsPanel.classList.contains("hidden"));
+    });
+    document.getElementById("btn-close-settings").addEventListener("click", () => setSettingsOpen(false));
+    document.addEventListener("click", (e) => {
+      if (settingsPanel.classList.contains("hidden")) return;
+      if (!settingsPanel.contains(e.target) && !settingsToggle.contains(e.target)) setSettingsOpen(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key !== "Escape") return;
+      if (!settingsPanel.classList.contains("hidden")) setSettingsOpen(false);
+      document.getElementById("confirm-modal").classList.add("hidden");
+    });
+
     document.getElementById("btn-wrong-pool").addEventListener("click", () => {
+      setSettingsOpen(false);
       if (!appState.wrongPool.length) {
-        showToast("错题本还是空的，继续保持！");
+        showToast("错题宝箱还是空的，继续保持！");
         return;
       }
       const wrongQs = appState.wrongPool.map(id => ALL_QUESTIONS_BY_ID[id]).filter(Boolean);
-      startQuizSession(wrongQs, { mode: "wrong", title: `错题本专项复习（共 ${wrongQs.length} 题）` });
+      startQuizSession(wrongQs, { mode: "wrong", title: `错题宝箱复习（共 ${wrongQs.length} 题）` });
     });
 
     // Stage tabs
@@ -1276,11 +2959,9 @@
       if (!btn) return;
       currentStageFilter = btn.dataset.stage;
       document.querySelectorAll(".stage-tab").forEach(b => {
-        if (b === btn) {
-          b.className = "stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-xs transition";
-        } else {
-          b.className = "stage-tab shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition";
-        }
+        const active = b === btn;
+        b.className = active ? "stage-tab is-active" : "stage-tab";
+        b.setAttribute("aria-selected", String(active));
       });
       renderLessonMap();
     });
@@ -1292,6 +2973,7 @@
 
     // Reset modal
     document.getElementById("btn-open-reset").addEventListener("click", () => {
+      setSettingsOpen(false);
       document.getElementById("confirm-modal").classList.remove("hidden");
     });
     document.getElementById("btn-cancel-reset").addEventListener("click", () => {
@@ -1303,7 +2985,7 @@
       document.getElementById("confirm-modal").classList.add("hidden");
       updateSettingsUI();
       renderLessonMap();
-      showToast("学习进度已重置");
+      showToast("学习进度已清空，可以重新出发啦");
     });
 
     // Study view controls
@@ -1383,7 +3065,7 @@
         speakText(q.answerText);
       } else if (q.type === "mcq" && !quizState.answered && ["1", "2", "3"].includes(e.key)) {
         const idx = Number(e.key) - 1;
-        const list = document.querySelector("#q-interaction-area > div");
+        const list = document.querySelector("#q-interaction-area .choice-list");
         if (list && idx < q.options.length) {
           handleMcqChoice(idx, list);
         }

@@ -12,7 +12,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="author" content="野生极客老文">
-  <meta name="description" content="九九乘法口诀肌肉记忆特训工具，作者：野生极客老文。支持纯数字点读、句间自然停顿、肌肉记忆测速与换机备份码。">
+  <meta name="description" content="九九乘法口诀肌肉记忆特训工具，作者：野生极客老文。支持纯数字点读、句间自然停顿、肌肉记忆测速、错题本、熟练度排行与换机备份码。">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>九九乘法口诀 · 肌肉记忆勋章特训 | 野生极客老文</title>
   
@@ -75,37 +75,47 @@
 
   <!-- Top App Bar with Author Branding & Mode Switcher -->
   <header class="w-full max-w-md mx-auto px-3 pt-2.5 pb-1 shrink-0 space-y-1.5">
-    <div class="bg-white/95 backdrop-blur-md rounded-2xl p-2 px-3 shadow-sm border border-amber-200/80 flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-kuaile text-lg shadow-sm">
-          🏆
-        </span>
-        <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-xs font-black text-slate-800 tracking-tight leading-tight">
-              九九口诀 · 肌肉记忆营
-            </h1>
-            <span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded-full border border-amber-200">
-              老文出品
-            </span>
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl p-2 px-3 shadow-sm border border-amber-200/80 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-tr from-amber-500 to-orange-500 text-white flex items-center justify-center font-kuaile text-lg shadow-sm">
+            🏆
+          </span>
+          <div>
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-xs font-black text-slate-800 tracking-tight leading-tight">
+                九九口诀 · 肌肉记忆营
+              </h1>
+              <span class="text-[9px] bg-amber-100 text-amber-800 font-bold px-1.5 py-0.2 rounded-full border border-amber-200">
+                老文出品
+              </span>
+            </div>
+            <p class="text-[10px] text-slate-400 font-medium leading-none mt-0.5">
+              作者: <span class="text-amber-700 font-bold">野生极客老文</span>
+            </p>
           </div>
-          <p class="text-[10px] text-slate-400 font-medium leading-none mt-0.5">
-            作者: <span class="text-amber-700 font-bold">野生极客老文</span>
-          </p>
+        </div>
+        <div class="text-right bg-slate-50 border border-slate-200/80 rounded-lg px-2 py-1">
+          <div class="text-[9px] text-slate-400 font-bold leading-none">已练习口诀</div>
+          <div class="text-xs font-black font-num text-amber-700 mt-0.5"><span id="header-practiced-count">0</span><span class="text-slate-400 font-bold"> / 45</span></div>
         </div>
       </div>
 
       <!-- Navigation Tabs -->
-      <nav class="flex p-0.5 bg-slate-100 rounded-xl text-xs font-bold" aria-label="模式导航">
-        <button id="nav-btn-table" onclick="switchMainTab('table')" class="px-2.5 py-1 rounded-lg bg-white text-amber-700 shadow-sm transition">
+      <nav class="grid grid-cols-4 gap-1 p-1 bg-slate-100 rounded-xl text-[11px] font-bold" aria-label="模式导航">
+        <button type="button" id="nav-btn-table" onclick="switchMainTab('table')" class="nav-tab-btn px-1.5 py-1.5 rounded-lg bg-white text-amber-700 shadow-sm transition flex items-center justify-center gap-0.5">
           数字表
         </button>
-        <button id="nav-btn-quiz" onclick="switchMainTab('quiz')" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition">
+        <button type="button" id="nav-btn-quiz" onclick="switchMainTab('quiz')" class="nav-tab-btn px-1.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-0.5">
           冲关测验
         </button>
-        <button id="nav-btn-medals" onclick="switchMainTab('medals')" class="px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center gap-0.5">
+        <button type="button" id="nav-btn-wrongbook" onclick="switchMainTab('wrongbook')" class="nav-tab-btn px-1.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-0.5">
+          <span>错题本</span>
+          <span id="wrongbook-count-dot" class="min-w-4 h-4 px-1 bg-rose-500 text-white rounded-full text-[9px] flex items-center justify-center font-num">0</span>
+        </button>
+        <button type="button" id="nav-btn-medals" onclick="switchMainTab('medals')" class="nav-tab-btn px-1.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center justify-center gap-0.5">
           <span>勋章墙</span>
-          <span id="badge-total-dot" class="w-4 h-4 bg-amber-500 text-white rounded-full text-[9px] flex items-center justify-center font-num">0</span>
+          <span id="badge-total-dot" class="min-w-4 h-4 px-1 bg-amber-500 text-white rounded-full text-[9px] flex items-center justify-center font-num">0</span>
         </button>
       </nav>
     </div>
@@ -234,8 +244,12 @@
         <div class="text-center space-y-1">
           <h2 class="text-base font-black text-slate-800 font-kuaile tracking-wider">🎯 乘法口诀肌肉记忆挑战</h2>
           <p class="text-xs text-slate-500">
-            答题速度在 <span class="text-emerald-600 font-black font-num">&lt;2.0秒</span> 即达成大脑肌肉本能反应！
+            答题速度在 <span class="text-emerald-600 font-black font-num">≤3.5秒</span> 即达成大脑肌肉本能反应！
           </p>
+        </div>
+
+        <div class="bg-emerald-50/80 rounded-xl p-2 border border-emerald-200/80 text-[10.5px] text-emerald-800 leading-relaxed">
+          <span class="font-black">🧠 智能选题：</span>未练口诀最高优先，其次优先当前错题与低熟练度口诀。
         </div>
 
         <!-- Challenge Mode Selector -->
@@ -259,19 +273,19 @@
         </div>
 
         <!-- Muscle Memory Criteria Hint -->
-        <div class="bg-amber-50/60 rounded-xl p-2.5 border border-amber-200/50 flex items-center justify-between text-[11px]">
-          <div class="flex items-center gap-1.5 text-slate-600">
+        <div class="bg-amber-50/60 rounded-xl p-2.5 border border-amber-200/50 space-y-1.5">
+          <div class="flex items-center gap-1 text-[11px] text-slate-600">
             <span class="text-base">⏱️</span>
-            <span>反应速度测定：</span>
+            <span class="font-bold">反应速度测定（3.5 秒为最优）：</span>
           </div>
-          <div class="flex items-center gap-1.5 font-bold font-num text-[10px]">
-            <span class="text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded">&lt;2.0s 肌肉记忆</span>
-            <span class="text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded">2-3.5s 熟练</span>
-            <span class="text-rose-600 bg-rose-100 px-1.5 py-0.5 rounded">&gt;3.5s 需多读</span>
+          <div class="grid grid-cols-3 gap-1 text-center font-bold font-num text-[9.5px]">
+            <span class="text-emerald-600 bg-emerald-100 px-1 py-1 rounded whitespace-nowrap">≤3.5s 肌肉记忆</span>
+            <span class="text-amber-600 bg-amber-100 px-1 py-1 rounded whitespace-nowrap">3.5-5s 熟练</span>
+            <span class="text-rose-600 bg-rose-100 px-1 py-1 rounded whitespace-nowrap">&gt;5s 需多读</span>
           </div>
         </div>
 
-        <button onclick="startQuizChallenge()" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-sm tracking-wider shadow-md shadow-orange-500/20 active:scale-[0.98] transition">
+        <button onclick="startQuizChallenge('standard')" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white font-black text-sm tracking-wider shadow-md shadow-orange-500/20 active:scale-[0.98] transition">
           🚀 开始肌肉记忆挑战
         </button>
       </div>
@@ -299,8 +313,8 @@
           </div>
           <div class="flex justify-between text-[9px] text-slate-400 font-mono px-0.5">
             <span class="text-emerald-600 font-bold">0s 闪电</span>
-            <span class="text-amber-500">2.0s 肌肉记忆线</span>
-            <span class="text-rose-500">4.0s</span>
+            <span class="text-amber-500">3.5s 最优线</span>
+            <span class="text-rose-500">5.5s</span>
           </div>
         </div>
 
@@ -347,7 +361,74 @@
       </div>
     </section>
 
-    <!-- VIEW 3: Medals & Trophy Cabinet (勋章墙与成就荣誉室) -->
+    <!-- VIEW 3: Wrong Book & Mastery Ranking (错题本与熟练度排行) -->
+    <section id="view-wrongbook" class="hidden space-y-2.5">
+      <div class="bg-gradient-to-br from-rose-500 via-orange-500 to-amber-500 rounded-2xl p-3.5 text-white shadow-md shadow-orange-500/15 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-[10px] text-amber-100 font-bold">每次作答自动累计 · 越靠前越该先练</div>
+            <div class="text-lg font-black font-kuaile mt-0.5 flex items-center gap-1.5">
+              <span>📕 错题本 · 弱项雷达</span>
+            </div>
+          </div>
+          <span class="text-3xl">🎯</span>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 bg-black/15 rounded-xl p-2 text-center text-white/90">
+          <div>
+            <div class="text-[9px] text-amber-100">当前错题</div>
+            <div class="text-sm font-black font-num mt-0.5"><span id="wb-stat-wrong">0</span> 条</div>
+          </div>
+          <div>
+            <div class="text-[9px] text-amber-100">未练优先</div>
+            <div class="text-sm font-black font-num mt-0.5"><span id="wb-stat-untested">0</span> 条</div>
+          </div>
+          <div>
+            <div class="text-[9px] text-amber-100">待巩固</div>
+            <div class="text-sm font-black font-num mt-0.5"><span id="wb-stat-weak">0</span> 条</div>
+          </div>
+          <div>
+            <div class="text-[9px] text-amber-100">已熟练</div>
+            <div class="text-sm font-black font-num mt-0.5"><span id="wb-stat-mastered">0</span> 条</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="launchWrongBookDrill()" id="wrongbook-drill-btn" class="w-full rounded-2xl p-3 bg-gradient-to-r from-rose-500 to-orange-500 text-white shadow-sm active:scale-[0.98] transition flex items-center justify-between gap-3 text-left">
+        <div>
+          <div class="text-sm font-black">🎯 开始错题强化练习</div>
+          <div class="text-[10px] text-rose-50 mt-0.5">优先当前错题；不足 10 题时自动补齐低熟练度口诀</div>
+        </div>
+        <span class="text-xl shrink-0">›</span>
+      </button>
+
+      <div class="flex gap-1 p-1 bg-white rounded-xl border border-amber-200/80 text-xs font-bold shadow-xs">
+        <button type="button" id="wb-tab-wrong" onclick="switchWrongBookSubTab('wrong')" class="flex-1 py-1.5 rounded-lg bg-amber-500 text-white shadow-xs transition">
+          当前错题 <span id="wb-tab-wrong-count" class="font-num">(0)</span>
+        </button>
+        <button type="button" id="wb-tab-rank" onclick="switchWrongBookSubTab('rank')" class="flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition">
+          熟练度排行
+        </button>
+      </div>
+
+      <div id="wrongbook-wrong-panel" class="space-y-2">
+        <div class="bg-white rounded-xl p-2.5 border border-amber-200/80 shadow-xs space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <div class="font-black text-slate-700">待订正口诀</div>
+            <div class="text-[10px] text-slate-400">连续答对 3 次自动移出</div>
+          </div>
+          <div id="wrongbook-list" class="space-y-1.5"></div>
+        </div>
+      </div>
+
+      <div id="wrongbook-rank-panel" class="hidden space-y-2">
+        <div class="bg-amber-50/90 rounded-xl p-2.5 border border-amber-200/80 text-[10.5px] text-amber-900 leading-relaxed">
+          <span class="font-black">排名规则：</span>未练口诀最优先；已练口诀按综合分从低到高排列。综合分由错误率（70%）与反应速度（30%）计算，错误越多、耗时越长，排名越靠前。
+        </div>
+        <div id="ranking-list" class="space-y-1.5 pb-6"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Medals & Trophy Cabinet (勋章墙与成就荣誉室) -->
     <section id="view-medals" class="hidden space-y-2.5">
       <!-- Player Profile Stats Card -->
       <div class="bg-gradient-to-r from-amber-500 via-orange-500 to-rose-500 rounded-2xl p-3.5 text-white shadow-sm relative overflow-hidden">
@@ -532,6 +613,9 @@
         <button onclick="closeResultModalGoMedals()" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs active:scale-95 border border-slate-200">
           查看勋章墙
         </button>
+        <button onclick="closeResultModalGoWrongBook()" class="col-span-2 py-2 rounded-xl bg-rose-50 text-rose-700 font-bold text-xs active:scale-95 border border-rose-200 flex items-center justify-center gap-1">
+          <span>📕</span> 查看错题本与熟练度排行
+        </button>
       </div>
 
     </div>
@@ -633,32 +717,38 @@
     /* =========================================================
        2. MUSCLE MEMORY BADGE REWARDS & STORAGE MECHANISMS
        ========================================================= */
+    const TIMING_STANDARDS = {
+      optimalSec: 3.5,
+      proficientSec: 5.0,
+      gaugeMaxSec: 5.5
+    };
+
     const BADGES = [
       {
         id: 'speed_lightning',
         category: 'speed',
         icon: '⚡',
         name: '闪电侠',
-        desc: '单次测验平均答题速度 < 1.5 秒',
-        condition: '速度 < 1.5s',
-        check: (stats, current) => current && current.avgSpeed < 1.5 && current.accuracy >= 90
+        desc: '单次测验平均答题速度 ≤ 3.5 秒且正确率达到 90%',
+        condition: '速度 ≤ 3.5s + 正确率 ≥90%',
+        check: (stats, current) => current && current.avgSpeed <= TIMING_STANDARDS.optimalSec && current.accuracy >= 90
       },
       {
         id: 'speed_sonic',
         category: 'speed',
         icon: '🌪️',
         name: '音速神童',
-        desc: '单次测验平均答题速度 < 2.0 秒 (肌肉记忆线)',
-        condition: '速度 < 2.0s',
-        check: (stats, current) => current && current.avgSpeed < 2.0 && current.accuracy >= 80
+        desc: '单次测验平均答题速度 ≤ 3.5 秒 (最优肌肉记忆线)',
+        condition: '速度 ≤ 3.5s',
+        check: (stats, current) => current && current.avgSpeed <= TIMING_STANDARDS.optimalSec && current.accuracy >= 80
       },
       {
         id: 'speed_ten_fast',
         category: 'speed',
         icon: '🏎️',
         name: '疾风骤雨',
-        desc: '连续答对 10 道题且每题均在 2 秒内',
-        condition: '连对10题极速',
+        desc: '连续答对 10 道题且每题均在 3.5 秒内',
+        condition: '连对10题 ≤3.5s',
         check: (stats, current) => current && current.fastStreak >= 10
       },
       {
@@ -684,7 +774,7 @@
         category: 'accuracy',
         icon: '🛡️',
         name: '零失误铜墙',
-        desc: '没有一题答错且未出现 4 秒以上长思考',
+        desc: '没有一题答错且未出现超过 5 秒的长思考',
         condition: '无错题 + 无迟疑',
         check: (stats, current) => current && current.mistakes === 0 && current.slowCount === 0 && current.totalQ >= 10
       },
@@ -738,29 +828,111 @@
         category: 'speed',
         icon: '👑',
         name: '九九乘法大宗师',
-        desc: '通关 45 题全口诀测试，满分 100 且平均速度 < 1.8 秒',
-        condition: '45题全满分且 < 1.8s',
-        check: (stats, current) => current && current.totalQ === 45 && current.score === 100 && current.avgSpeed < 1.8
+        desc: '通关 45 题全口诀测试，满分 100 且平均速度 ≤ 3.5 秒',
+        condition: '45题全满分且 ≤3.5s',
+        check: (stats, current) => current && current.totalQ === 45 && current.score === 100 && current.avgSpeed <= TIMING_STANDARDS.optimalSec
       }
     ];
 
     const STORAGE_KEY = 'MULT_APP_MUSCLE_MEMORY_V1';
+    const MASTERY_RECOVERY_STREAK = 3;
 
-    function loadSavedStats() {
-      const defaultData = {
+    function createDefaultStats() {
+      return {
         totalTestsCompleted: 0,
         totalQuestionsAnswered: 0,
         streakDays: 1,
         lastActiveDate: new Date().toISOString().slice(0, 10),
         bestAvgSpeed: null,
         muscleMemoryCount: 0,
-        unlockedBadges: {}
+        unlockedBadges: {},
+        mastery: {}
       };
+    }
+
+    function normalizeMasteryMap(raw) {
+      const clean = {};
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return clean;
+
+      ALL_45_FORMULAS.forEach(formula => {
+        const rec = raw[formula.key];
+        if (!rec || typeof rec !== 'object') return;
+
+        const attempts = Math.max(0, Math.floor(Number(rec.attempts) || 0));
+        if (attempts === 0) return;
+
+        const correct = Math.min(attempts, Math.max(0, Math.floor(Number(rec.correct) || 0)));
+        const wrong = Math.min(attempts, Math.max(0, Math.floor(Number(rec.wrong) || 0)));
+        const rawTime = Number(rec.totalTime);
+        const totalTime = Number.isFinite(rawTime) && rawTime > 0 ? rawTime : 0;
+        const consecutiveCorrect = Math.min(
+          correct,
+          Math.max(0, Math.floor(Number(rec.consecutiveCorrect) || 0))
+        );
+
+        clean[formula.key] = {
+          attempts,
+          correct,
+          wrong,
+          totalTime: Math.round(totalTime * 1000) / 1000,
+          consecutiveCorrect,
+          lastPracticedAt: typeof rec.lastPracticedAt === 'string' ? rec.lastPracticedAt : null
+        };
+      });
+
+      return clean;
+    }
+
+    function createEmptyMasteryRecord() {
+      return {
+        attempts: 0,
+        correct: 0,
+        wrong: 0,
+        totalTime: 0,
+        consecutiveCorrect: 0,
+        lastPracticedAt: null
+      };
+    }
+
+    function getFormulaMastery(key) {
+      const rec = userStats && userStats.mastery ? userStats.mastery[key] : null;
+      if (!rec || typeof rec !== 'object') return createEmptyMasteryRecord();
+      return { ...createEmptyMasteryRecord(), ...rec };
+    }
+
+    function recordFormulaAttempt(formula, isCorrect, latency) {
+      if (!userStats.mastery || typeof userStats.mastery !== 'object' || Array.isArray(userStats.mastery)) {
+        userStats.mastery = {};
+      }
+      const prev = getFormulaMastery(formula.key);
+      const attempts = prev.attempts + 1;
+      const safeLatency = Number.isFinite(latency) && latency > 0 ? latency : 0;
+
+      userStats.mastery[formula.key] = {
+        attempts,
+        correct: prev.correct + (isCorrect ? 1 : 0),
+        wrong: prev.wrong + (isCorrect ? 0 : 1),
+        totalTime: Math.round((prev.totalTime + safeLatency) * 1000) / 1000,
+        consecutiveCorrect: isCorrect ? Math.min(attempts, prev.consecutiveCorrect + 1) : 0,
+        lastPracticedAt: new Date().toISOString()
+      };
+    }
+
+    function loadSavedStats() {
+      const defaultData = createDefaultStats();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return defaultData;
         const parsed = JSON.parse(raw);
-        return { ...defaultData, ...parsed };
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return defaultData;
+        return {
+          ...defaultData,
+          ...parsed,
+          unlockedBadges: parsed.unlockedBadges && typeof parsed.unlockedBadges === 'object' && !Array.isArray(parsed.unlockedBadges)
+            ? parsed.unlockedBadges
+            : {},
+          mastery: normalizeMasteryMap(parsed.mastery)
+        };
       } catch (e) {
         return defaultData;
       }
@@ -790,6 +962,167 @@
       }
     }
     checkDayStreak();
+
+    /* =========================================================
+       2.0 MASTERY RANKING, WRONG BOOK & SMART QUESTION POOL
+       ========================================================= */
+    function getMasteryProfile(formula) {
+      const record = getFormulaMastery(formula.key);
+      if (record.attempts === 0) {
+        return {
+          formula,
+          key: formula.key,
+          record,
+          tested: false,
+          score: null,
+          avgTime: null,
+          errorRate: null,
+          label: '未练优先',
+          tone: 'sky'
+        };
+      }
+
+      const avgTime = record.totalTime / record.attempts;
+      const errorRate = record.wrong / record.attempts;
+      const adjustedErrorRate = (record.wrong + 1) / (record.attempts + 2);
+      const speedPenalty = Math.min(1, Math.max(0, (avgTime - TIMING_STANDARDS.optimalSec) / 1.5));
+      const score = Math.max(0, Math.min(100, Math.round(100 * (1 - 0.7 * adjustedErrorRate - 0.3 * speedPenalty))));
+
+      let label = '已熟练';
+      let tone = 'emerald';
+      if (score < 60) {
+        label = '待加强';
+        tone = 'rose';
+      } else if (score < 80) {
+        label = '需巩固';
+        tone = 'amber';
+      } else if (score < 90) {
+        label = '较熟练';
+        tone = 'sky';
+      }
+
+      return {
+        formula,
+        key: formula.key,
+        record,
+        tested: true,
+        score,
+        avgTime,
+        errorRate,
+        label,
+        tone
+      };
+    }
+
+    function getRankedFormulas() {
+      return ALL_45_FORMULAS
+        .map((formula, index) => ({ ...getMasteryProfile(formula), order: index }))
+        .sort((a, b) => {
+          if (a.tested !== b.tested) return a.tested ? 1 : -1;
+          if (!a.tested) return a.order - b.order;
+          if (a.score !== b.score) return a.score - b.score;
+          if (a.record.wrong !== b.record.wrong) return b.record.wrong - a.record.wrong;
+          if (a.avgTime !== b.avgTime) return b.avgTime - a.avgTime;
+          return a.order - b.order;
+        });
+    }
+
+    function getWrongBookProfiles() {
+      return getRankedFormulas()
+        .filter(p => p.tested && p.record.wrong > 0 && p.record.consecutiveCorrect < MASTERY_RECOVERY_STREAK)
+        .sort((a, b) => {
+          if (a.record.wrong !== b.record.wrong) return b.record.wrong - a.record.wrong;
+          if (a.score !== b.score) return a.score - b.score;
+          if (a.avgTime !== b.avgTime) return b.avgTime - a.avgTime;
+          return a.order - b.order;
+        });
+    }
+
+    function getLearningSummary() {
+      const allProfiles = ALL_45_FORMULAS.map(getMasteryProfile);
+      const wrongProfiles = getWrongBookProfiles();
+      const practiced = allProfiles.filter(p => p.tested);
+      const untestedCount = allProfiles.length - practiced.length;
+      return {
+        allProfiles,
+        wrongProfiles,
+        practicedCount: practiced.length,
+        untestedCount,
+        weakCount: practiced.filter(p => p.score < 80).length,
+        masteredCount: practiced.filter(p => p.score >= 90).length
+      };
+    }
+
+    function shuffleArray(items) {
+      const arr = [...items];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function buildWeightedInfiniteQueue(excludeKey) {
+      let pool = ALL_45_FORMULAS.map(formula => {
+        const profile = getMasteryProfile(formula);
+        const weight = profile.tested ? 1 + (100 - profile.score) * 0.04 : 6;
+        return { formula, weight };
+      });
+
+      if (excludeKey && pool.length > 1) {
+        pool = pool.filter(entry => entry.formula.key !== excludeKey);
+      }
+
+      const queue = [];
+      while (pool.length > 0) {
+        const totalWeight = pool.reduce((sum, entry) => sum + entry.weight, 0);
+        let target = Math.random() * totalWeight;
+        let pickedIndex = pool.length - 1;
+        for (let i = 0; i < pool.length; i++) {
+          target -= pool[i].weight;
+          if (target <= 0) {
+            pickedIndex = i;
+            break;
+          }
+        }
+        queue.push(pool[pickedIndex].formula);
+        pool.splice(pickedIndex, 1);
+      }
+      return queue;
+    }
+
+    function buildStandardQuizQuestions(limit) {
+      if (limit === 0) return buildWeightedInfiniteQueue(null);
+
+      const ranked = getRankedFormulas();
+      const untested = shuffleArray(ranked.filter(p => !p.tested).map(p => p.formula));
+      const testedWeakFirst = ranked.filter(p => p.tested).map(p => p.formula);
+      const prioritized = [...untested, ...testedWeakFirst];
+
+      return limit > 0 ? prioritized.slice(0, limit) : prioritized;
+    }
+
+    function buildWrongBookDrillQuestions(limit) {
+      const wrongProfiles = getWrongBookProfiles();
+      const picked = wrongProfiles.slice(0, limit).map(p => p.formula);
+      const selectedKeys = new Set(picked.map(f => f.key));
+
+      if (picked.length >= limit) return picked;
+
+      const ranked = getRankedFormulas();
+      const weakTested = ranked.filter(p => p.tested && p.score < 90).map(p => p.formula);
+      const untested = shuffleArray(ranked.filter(p => !p.tested).map(p => p.formula));
+      const strongTested = ranked.filter(p => p.tested && p.score >= 90).map(p => p.formula);
+      const fillers = [...weakTested, ...untested, ...strongTested];
+
+      for (const formula of fillers) {
+        if (picked.length >= limit) break;
+        if (selectedKeys.has(formula.key)) continue;
+        selectedKeys.add(formula.key);
+        picked.push(formula);
+      }
+      return picked;
+    }
 
     /* =========================================================
        2.1 GEEK DATA BACKUP & SYNC CODE (换机同步引擎)
@@ -837,10 +1170,18 @@
           throw new Error('格式不符合要求');
         }
 
-        userStats = { ...userStats, ...imported };
+        userStats = {
+          ...createDefaultStats(),
+          ...imported,
+          unlockedBadges: imported.unlockedBadges && typeof imported.unlockedBadges === 'object' && !Array.isArray(imported.unlockedBadges)
+            ? imported.unlockedBadges
+            : {},
+          mastery: normalizeMasteryMap(imported.mastery)
+        };
         saveStats(userStats);
         refreshMedalsWallUI();
-        alert('🎉 恭喜！战绩与勋章已成功恢复到当前设备！');
+        refreshWrongBookUI();
+        alert('🎉 恭喜！战绩、错题本与勋章已成功恢复到当前设备！');
         closeBackupModal();
       } catch (e) {
         alert('❌ 备份码无效或已损坏，请确保完整复制了上一台设备的备份代码！');
@@ -1016,6 +1357,8 @@
        4. MUSCLE MEMORY TIMED QUIZ CONTROLLER
        ========================================================= */
     let selectedQuizLimit = 10;
+    let activeQuizLimit = 10;
+    let activeQuizSource = 'standard';
     let quizQuestionsList = [];
     let currentQuestionIdx = 0;
     let quizInputBuffer = '';
@@ -1042,23 +1385,17 @@
       btn.className = 'quiz-mode-pill p-2.5 rounded-xl border-2 border-amber-500 bg-amber-50/80 text-amber-900 transition active:scale-95';
     }
 
-    function startQuizChallenge() {
+    function startQuizChallenge(source) {
+      activeQuizSource = source || 'standard';
+      activeQuizLimit = activeQuizSource === 'wrongbook' ? 10 : selectedQuizLimit;
+
       stopTableContinuous();
       document.getElementById('quiz-config-card').classList.add('hidden');
       document.getElementById('quiz-active-card').classList.remove('hidden');
 
-      let pool = [...ALL_45_FORMULAS];
-      pool.sort(() => Math.random() - 0.5);
-
-      if (selectedQuizLimit === 10) {
-        quizQuestionsList = pool.slice(0, 10);
-      } else if (selectedQuizLimit === 20) {
-        quizQuestionsList = pool.slice(0, 20);
-      } else if (selectedQuizLimit === 45) {
-        quizQuestionsList = pool;
-      } else {
-        quizQuestionsList = pool;
-      }
+      quizQuestionsList = activeQuizSource === 'wrongbook'
+        ? buildWrongBookDrillQuestions(activeQuizLimit)
+        : buildStandardQuizQuestions(activeQuizLimit);
 
       currentQuestionIdx = 0;
       quizComboStreak = 0;
@@ -1086,7 +1423,7 @@
       document.getElementById('q-factor-a').textContent = q.a;
       document.getElementById('q-factor-b').textContent = q.b;
 
-      const totalTxt = selectedQuizLimit > 0 ? selectedQuizLimit : '∞';
+      const totalTxt = activeQuizLimit > 0 ? activeQuizLimit : '∞';
       document.getElementById('quiz-progress-label').textContent = `第 ${currentQuestionIdx + 1} / ${totalTxt} 题`;
 
       questionStartTime = performance.now();
@@ -1107,13 +1444,13 @@
       const bar = document.getElementById('quiz-latency-bar');
       label.textContent = `${sec.toFixed(1)}s`;
 
-      const pct = Math.min(100, (sec / 4.0) * 100);
+      const pct = Math.min(100, (sec / TIMING_STANDARDS.gaugeMaxSec) * 100);
       bar.style.width = `${pct}%`;
 
-      if (sec < 2.0) {
+      if (sec <= TIMING_STANDARDS.optimalSec) {
         label.className = 'font-mono font-black text-emerald-600 text-xs';
         bar.className = 'h-full bg-emerald-500 rounded-full transition-all duration-75';
-      } else if (sec < 3.5) {
+      } else if (sec <= TIMING_STANDARDS.proficientSec) {
         label.className = 'font-mono font-black text-amber-500 text-xs';
         bar.className = 'h-full bg-amber-500 rounded-full transition-all duration-75';
       } else {
@@ -1158,7 +1495,7 @@
         quizComboStreak += 1;
         document.getElementById('quiz-combo-count').textContent = quizComboStreak;
 
-        if (latency < 2.0) {
+        if (latency <= TIMING_STANDARDS.optimalSec) {
           userStats.muscleMemoryCount += 1;
           if (quizComboStreak > maxFastStreakSession) {
             maxFastStreakSession = quizComboStreak;
@@ -1167,11 +1504,13 @@
 
         slot.className = 'w-14 h-10 bg-emerald-100 border-2 border-emerald-500 rounded-xl flex items-center justify-center text-emerald-700 text-2xl font-black';
         
-        let speedText = latency < 2.0 ? '⚡ 肌肉记忆达成!' : (latency < 3.5 ? '👍 反应良好' : '稍有迟疑');
+        let speedText = latency <= TIMING_STANDARDS.optimalSec
+          ? '⚡ 肌肉记忆达成!'
+          : (latency <= TIMING_STANDARDS.proficientSec ? '👍 反应良好' : '稍有迟疑');
         feedback.innerHTML = `<span class="text-emerald-600 font-bold">🎉 正确！${speedText} (${latency.toFixed(1)}s)</span>`;
         speakImmediate(q.phrase);
 
-        if (latency >= 3.0) {
+        if (latency > TIMING_STANDARDS.proficientSec) {
           sessionResults.slowItems.push({ ...q, latency: latency });
         }
       } else {
@@ -1183,13 +1522,18 @@
         speakImmediate(`不对哦，${q.phrase}`);
       }
 
+      recordFormulaAttempt(q, isCorrect, latency);
+      saveStats(userStats);
+
       setTimeout(() => {
         currentQuestionIdx++;
-        if (selectedQuizLimit > 0 && currentQuestionIdx >= selectedQuizLimit) {
+        if (activeQuizLimit > 0 && currentQuestionIdx >= activeQuizLimit) {
           finishQuizAndCelebrate();
         } else {
           if (currentQuestionIdx >= quizQuestionsList.length) {
-            quizQuestionsList.sort(() => Math.random() - 0.5);
+            if (activeQuizLimit === 0) {
+              quizQuestionsList = buildWeightedInfiniteQueue(q.key);
+            }
             currentQuestionIdx = 0;
           }
           loadQuizQuestion();
@@ -1202,6 +1546,8 @@
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.getElementById('quiz-active-card').classList.add('hidden');
       document.getElementById('quiz-config-card').classList.remove('hidden');
+      refreshMedalsWallUI();
+      refreshWrongBookUI();
     }
 
     /* =========================================================
@@ -1253,11 +1599,11 @@
       const evalText = document.getElementById('result-eval-text');
       const medalEmoji = document.getElementById('result-medal-emoji');
 
-      if (score === 100 && avgSpeed < 2.0) {
+      if (score === 100 && avgSpeed <= TIMING_STANDARDS.optimalSec) {
         medalEmoji.textContent = '👑';
         titleGrade.textContent = '🔥 肌肉记忆达成！';
-        evalText.textContent = '平均速度在 2 秒内且完全零失误，条件反射已就绪！';
-      } else if (score >= 90 && avgSpeed < 3.0) {
+        evalText.textContent = '平均速度在 3.5 秒内且完全零失误，条件反射已就绪！';
+      } else if (score >= 90 && avgSpeed <= TIMING_STANDARDS.proficientSec) {
         medalEmoji.textContent = '⚡';
         titleGrade.textContent = '熟练掌握 · 表现出色！';
         evalText.textContent = '反应速度非常敏捷，继续保持巩固大脑肌肉记忆！';
@@ -1328,6 +1674,7 @@
       modal.querySelector('.bg-white').classList.remove('scale-95');
 
       refreshMedalsWallUI();
+      refreshWrongBookUI();
     }
 
     function closeResultModalAndReplay() {
@@ -1337,7 +1684,7 @@
 
       document.getElementById('quiz-active-card').classList.add('hidden');
       document.getElementById('quiz-config-card').classList.remove('hidden');
-      startQuizChallenge();
+      startQuizChallenge(activeQuizSource);
     }
 
     function closeResultModalGoMedals() {
@@ -1348,6 +1695,17 @@
       document.getElementById('quiz-active-card').classList.add('hidden');
       document.getElementById('quiz-config-card').classList.remove('hidden');
       switchMainTab('medals');
+    }
+
+    function closeResultModalGoWrongBook() {
+      const modal = document.getElementById('quiz-result-modal');
+      modal.classList.add('opacity-0', 'pointer-events-none');
+      modal.querySelector('.bg-white').classList.add('scale-95');
+
+      document.getElementById('quiz-active-card').classList.add('hidden');
+      document.getElementById('quiz-config-card').classList.remove('hidden');
+      currentWrongBookSubTab = 'wrong';
+      switchMainTab('wrongbook');
     }
 
     /* =========================================================
@@ -1429,36 +1787,217 @@
     }
 
     /* =========================================================
+       6.1 WRONG BOOK & MASTERY RANKING RENDERING
+       ========================================================= */
+    let currentWrongBookSubTab = 'wrong';
+
+    function getMasteryToneClasses(tone) {
+      const tones = {
+        sky: {
+          badge: 'bg-sky-100 text-sky-700 border-sky-200',
+          bar: 'bg-sky-500',
+          score: 'text-sky-600'
+        },
+        rose: {
+          badge: 'bg-rose-100 text-rose-700 border-rose-200',
+          bar: 'bg-rose-500',
+          score: 'text-rose-600'
+        },
+        amber: {
+          badge: 'bg-amber-100 text-amber-800 border-amber-200',
+          bar: 'bg-amber-500',
+          score: 'text-amber-600'
+        },
+        emerald: {
+          badge: 'bg-emerald-100 text-emerald-700 border-emerald-200',
+          bar: 'bg-emerald-500',
+          score: 'text-emerald-600'
+        }
+      };
+      return tones[tone] || tones.amber;
+    }
+
+    function renderWrongBookList(wrongProfiles) {
+      const list = document.getElementById('wrongbook-list');
+      list.innerHTML = '';
+
+      if (wrongProfiles.length === 0) {
+        list.innerHTML = `
+          <div class="text-center py-5 px-3 bg-emerald-50/70 rounded-xl border border-dashed border-emerald-200">
+            <div class="text-2xl">🌟</div>
+            <div class="text-xs font-black text-emerald-700 mt-1">当前没有待订正错题</div>
+            <div class="text-[10px] text-emerald-600/80 mt-1">去冲关测验挑战一下，未练口诀和弱项会优先出现。</div>
+          </div>
+        `;
+        return;
+      }
+
+      wrongProfiles.forEach(profile => {
+        const f = profile.formula;
+        const rec = profile.record;
+        const errorPct = Math.round(profile.errorRate * 100);
+        const recoveryPct = Math.min(100, Math.round((rec.consecutiveCorrect / MASTERY_RECOVERY_STREAK) * 100));
+        const row = document.createElement('div');
+        row.className = 'p-2.5 rounded-xl border border-rose-200/80 bg-rose-50/40';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-num font-black text-sm text-slate-800">${f.a} × ${f.b} = ${f.prod}</span>
+                <span class="text-[11px] text-amber-700 font-kuaile">${f.phrase}</span>
+                <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full border bg-rose-100 text-rose-700 border-rose-200">待订正</span>
+              </div>
+              <div class="mt-1 text-[10px] text-slate-500 flex flex-wrap gap-x-2 gap-y-0.5">
+                <span>错 <b class="text-rose-600 font-num">${rec.wrong}</b> 次</span>
+                <span>错误率 <b class="font-num">${errorPct}%</b></span>
+                <span>平均 <b class="font-num">${profile.avgTime.toFixed(1)}s</b></span>
+                <span>已练 ${rec.attempts} 次</span>
+              </div>
+            </div>
+            <button type="button" onclick="speakImmediate('${f.phrase}')" class="px-2 py-1.5 rounded-lg bg-white shadow-xs text-xs font-bold shrink-0 border border-rose-200 active:scale-90">
+              🔊
+            </button>
+          </div>
+          <div class="mt-1.5 flex items-center gap-1.5">
+            <span class="text-[9px] font-bold text-slate-500 shrink-0">连续答对 ${rec.consecutiveCorrect}/${MASTERY_RECOVERY_STREAK}</span>
+            <div class="flex-1 h-1.5 bg-white rounded-full overflow-hidden border border-rose-100">
+              <div class="h-full bg-emerald-500 rounded-full transition-all" style="width: ${recoveryPct}%"></div>
+            </div>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function renderRankingList() {
+      const list = document.getElementById('ranking-list');
+      const ranked = getRankedFormulas();
+      list.innerHTML = '';
+
+      ranked.forEach((profile, index) => {
+        const f = profile.formula;
+        const rec = profile.record;
+        const tone = getMasteryToneClasses(profile.tone);
+        const rankClass = index < 3
+          ? 'bg-rose-100 text-rose-600 border-rose-200'
+          : 'bg-slate-100 text-slate-500 border-slate-200';
+        const details = profile.tested
+          ? `综合分 <b class="${tone.score} font-num">${profile.score}</b> / 100 · 错 ${rec.wrong}/${rec.attempts} 次 · 平均 ${profile.avgTime.toFixed(1)}s`
+          : '尚未练习 · 下次测验最高优先级';
+        const scoreTrack = profile.tested
+          ? `<div class="h-1.5 bg-white rounded-full overflow-hidden border border-slate-100"><div class="h-full ${tone.bar} rounded-full" style="width: ${profile.score}%"></div></div>`
+          : '<div class="h-1.5 bg-sky-50 rounded-full border border-dashed border-sky-300"></div>';
+        const scoreLabel = profile.tested ? `${profile.score}` : '--';
+
+        const row = document.createElement('div');
+        row.className = `p-2.5 rounded-xl border flex items-center gap-2 shadow-xs ${
+          profile.tested ? 'bg-white border-amber-100' : 'bg-sky-50/50 border-sky-200/80'
+        }`;
+        row.innerHTML = `
+          <div class="w-6 h-6 rounded-full border flex items-center justify-center font-num font-black text-[11px] shrink-0 ${rankClass}">${index + 1}</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-num font-black text-sm text-slate-800">${f.a} × ${f.b} = ${f.prod}</span>
+              <span class="text-[11px] text-amber-700 font-kuaile">${f.phrase}</span>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full border ${tone.badge}">${profile.label}</span>
+            </div>
+            <div class="mt-1 text-[10px] text-slate-500 leading-relaxed">${details}</div>
+            <div class="mt-1 flex items-center gap-1.5">
+              ${scoreTrack}
+              <span class="text-[9px] font-num font-bold text-slate-400 w-6 text-right shrink-0">${scoreLabel}</span>
+            </div>
+          </div>
+          <button type="button" onclick="speakImmediate('${f.phrase}')" class="px-2 py-1.5 rounded-lg bg-white shadow-xs text-xs font-bold shrink-0 border border-slate-200 active:scale-90">
+            🔊
+          </button>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    function applyWrongBookSubTabUI() {
+      const showWrong = currentWrongBookSubTab === 'wrong';
+      document.getElementById('wrongbook-wrong-panel').classList.toggle('hidden', !showWrong);
+      document.getElementById('wrongbook-rank-panel').classList.toggle('hidden', showWrong);
+
+      const wrongBtn = document.getElementById('wb-tab-wrong');
+      const rankBtn = document.getElementById('wb-tab-rank');
+      wrongBtn.className = showWrong
+        ? 'flex-1 py-1.5 rounded-lg bg-amber-500 text-white shadow-xs transition'
+        : 'flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+      rankBtn.className = !showWrong
+        ? 'flex-1 py-1.5 rounded-lg bg-amber-500 text-white shadow-xs transition'
+        : 'flex-1 py-1.5 rounded-lg text-slate-500 hover:text-slate-800 transition';
+    }
+
+    function switchWrongBookSubTab(tab) {
+      currentWrongBookSubTab = tab === 'rank' ? 'rank' : 'wrong';
+      applyWrongBookSubTabUI();
+    }
+
+    function refreshWrongBookUI() {
+      const summary = getLearningSummary();
+
+      document.getElementById('header-practiced-count').textContent = summary.practicedCount;
+      document.getElementById('wb-stat-wrong').textContent = summary.wrongProfiles.length;
+      document.getElementById('wb-stat-untested').textContent = summary.untestedCount;
+      document.getElementById('wb-stat-weak').textContent = summary.weakCount;
+      document.getElementById('wb-stat-mastered').textContent = summary.masteredCount;
+      document.getElementById('wrongbook-count-dot').textContent = summary.wrongProfiles.length;
+      document.getElementById('wb-tab-wrong-count').textContent = `(${summary.wrongProfiles.length})`;
+
+      const drillBtn = document.getElementById('wrongbook-drill-btn');
+      drillBtn.classList.toggle('opacity-60', summary.wrongProfiles.length === 0);
+
+      renderWrongBookList(summary.wrongProfiles);
+      renderRankingList();
+      applyWrongBookSubTabUI();
+    }
+
+    function launchWrongBookDrill() {
+      if (getWrongBookProfiles().length === 0) {
+        alert('当前没有待订正错题，先去冲关测验挑战吧！');
+        switchMainTab('quiz');
+        return;
+      }
+      switchMainTab('quiz');
+      startQuizChallenge('wrongbook');
+    }
+
+    /* =========================================================
        7. MAIN NAVIGATION TAB SWITCHER
        ========================================================= */
     function switchMainTab(tab) {
       stopTableContinuous();
       const viewTable = document.getElementById('view-table');
       const viewQuiz = document.getElementById('view-quiz');
+      const viewWrongBook = document.getElementById('view-wrongbook');
       const viewMedals = document.getElementById('view-medals');
 
       const btnTable = document.getElementById('nav-btn-table');
       const btnQuiz = document.getElementById('nav-btn-quiz');
+      const btnWrongBook = document.getElementById('nav-btn-wrongbook');
       const btnMedals = document.getElementById('nav-btn-medals');
 
       const tabs = [
         { id: 'table', view: viewTable, btn: btnTable },
         { id: 'quiz', view: viewQuiz, btn: btnQuiz },
+        { id: 'wrongbook', view: viewWrongBook, btn: btnWrongBook },
         { id: 'medals', view: viewMedals, btn: btnMedals }
       ];
 
       tabs.forEach(t => {
-        if (t.id === tab) {
-          t.view.classList.remove('hidden');
-          t.btn.className = 'px-2.5 py-1 rounded-lg bg-white text-amber-700 shadow-sm transition';
-        } else {
-          t.view.classList.add('hidden');
-          t.btn.className = 'px-2.5 py-1 rounded-lg text-slate-500 hover:text-slate-800 transition flex items-center gap-0.5';
-        }
+        const isActive = t.id === tab;
+        t.view.classList.toggle('hidden', !isActive);
+        t.btn.className = `nav-tab-btn px-1.5 py-1.5 rounded-lg transition flex items-center justify-center gap-0.5 ${
+          isActive ? 'bg-white text-amber-700 shadow-sm' : 'text-slate-500 hover:text-slate-800'
+        }`;
       });
 
       if (tab === 'medals') {
         refreshMedalsWallUI();
+      } else if (tab === 'wrongbook') {
+        refreshWrongBookUI();
       }
     }
 
@@ -1466,6 +2005,7 @@
       renderTableSteppedGrid();
       selectCellAndSpeak(ALL_45_FORMULAS[0]);
       refreshMedalsWallUI();
+      refreshWrongBookUI();
     });
   </script>
 </body>
